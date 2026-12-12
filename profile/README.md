@@ -1,35 +1,29 @@
-# ZARC Labs
+# ZARC Labs | Automotive software engineering
 
-**Open engineering for the next generation of automotive and intelligent embedded systems.**
+ZARC Labs develops public engineering projects for software-defined vehicles (SDVs), embedded systems, vendor-neutral engineering interfaces and vehicle software verification.
 
-ZARC Labs develops **ZARC (Zephyr Automotive Real-Time Control)**, an MIT-licensed, vendor-neutral real-time software architecture designed to help engineers build modular, observable and evolvable embedded systems.
+## Explore our projects
 
-[Project website](https://zarc-labs.github.io/ZARC/) · [Source code](https://github.com/zarc-labs/ZARC) · [Requirements baseline](https://github.com/zarc-labs/ZARC/releases/tag/requirements-v1.0.0) · [Implementation status](https://github.com/zarc-labs/ZARC/blob/main/docs/IMPLEMENTATION-STATUS.md)
+| Project | Purpose | Start here |
+| --- | --- | --- |
+| [ZARC](https://github.com/zarc-labs/ZARC) | Vendor-neutral automotive engineering evidence exchange, portable runtime development and verification | [Engineering portal](https://zarc-labs.github.io/ZARC/) · [5.0.0 requirements](https://github.com/zarc-labs/ZARC/tree/main/docs/requirements/5.0.0) · [Architecture](https://github.com/zarc-labs/ZARC/tree/main/docs/architecture/5.0.0) |
+| [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | Local-first visual vehicle engineering, synthetic vehicle simulation, signal analysis and extension development | [Getting started](https://github.com/zarc-labs/ZARC-Studio#readme) · [Feature status](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/feature-status.md) · [Architecture](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/architecture.md) |
 
-## Our focus
+## Engineering focus
 
-| Area | Engineering objective |
-|---|---|
-| Edge & companion controllers | Modular real-time software and portable interfaces |
-| Zonal & integrated controllers | Scalable architecture for evolving vehicle systems |
-| Open engineering | Transparent requirements, design decisions and verification evidence |
-| Lifecycle sustainability | Vendor independence, maintainability and interoperability |
+- Software-defined vehicles, embedded software and portable runtime interfaces.
+- Automotive systems engineering, requirements traceability and supplier interoperability.
+- Virtual vehicle engineering, vehicle signals, electrical/electronic (E/E) architecture exploration and reproducible software verification.
+- Transparent development, documented limitations and independent evaluation.
 
-## Partner with us
+## Collaborate with us
 
-We welcome conversations with automotive OEMs, suppliers, semiconductor vendors, research institutions and the embedded open-source community.
+We welcome automotive manufacturers, suppliers, semiconductor vendors, research institutions and developers interested in requirements review, interoperability, verification, development hardware, test infrastructure and documentation.
 
-Sponsorship and in-kind collaboration could support:
+Start with the [ZARC contribution guide](https://github.com/zarc-labs/ZARC/blob/main/CONTRIBUTING.md), [ZARC issues](https://github.com/zarc-labs/ZARC/issues) or [ZARC Studio issues](https://github.com/zarc-labs/ZARC-Studio/issues).
 
-- Independent validation, testing and reproducible engineering evidence.
-- Development hardware, test infrastructure and continuous integration.
-- Documentation, interoperability demonstrations and contributor onboarding.
-- Research and engineering work toward a sustainable open-source platform.
+## Project status and trust
 
-**Interested in supporting ZARC?** Start a conversation in our [project discussions](https://github.com/zarc-labs/ZARC/discussions). Researchers and developers can also explore our [contribution guide](https://github.com/zarc-labs/ZARC/blob/main/CONTRIBUTING.md).
+ZARC 5.0.0 engineering deliverables have a recorded maintainer decision; formal requirements signing, independent review and formal freeze remain outstanding. ZARC Studio is a separate development candidate, not an approved baseline or a claim of ZARC conformance. Neither project claims production qualification, certification, physical validation or partner endorsement. Consult each repository for current status and applicable licensing.
 
-## Transparent by design
-
-ZARC is under active development. Our public requirements baseline, architecture documentation and implementation status provide a foundation for evaluation and collaboration. We do not claim production qualification, certification or partner endorsement.
-
-**License:** [MIT](https://github.com/zarc-labs/ZARC/blob/main/LICENSE) · **Project:** [ZARC](https://github.com/zarc-labs/ZARC)
+[ZARC license (MIT)](https://github.com/zarc-labs/ZARC/blob/main/LICENSE) · [ZARC verification status](https://github.com/zarc-labs/ZARC/blob/main/docs/verification/integration-status.md) · [Studio verification](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/verification.md)
