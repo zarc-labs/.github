@@ -26,4 +26,7 @@ Start with the [ZARC contribution guide](https://github.com/zarc-labs/ZARC/blob/
 
 ZARC 5.0.0 engineering deliverables have a recorded maintainer decision; formal requirements signing, independent review and formal freeze remain outstanding. ZARC Studio is a separate development candidate, not an approved baseline or a claim of ZARC conformance. Neither project claims production qualification, certification, physical validation or partner endorsement. Consult each repository for current status and applicable licensing.
 
-[ZARC license (MIT)](https://github.com/zarc-labs/ZARC/blob/main/LICENSE) · [ZARC verification status](https://github.com/zarc-labs/ZARC/blob/main/docs/verification/integration-status.md) · [Studio verification](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/verification.md)
+[ZARC licensing (Apache-2.0 default; legacy notices retained)](https://github.com/zarc-labs/ZARC/blob/main/LICENSING.md) · [ZARC verification status](https://github.com/zarc-labs/ZARC/blob/main/docs/verification/integration-status.md) · [Studio verification](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/verification.md)
+
+
+Organization-owned content that is eligible for licensing uses [Apache-2.0](../LICENSE). Existing third-party and historical grants remain applicable; each project defines its own licensing scope.
