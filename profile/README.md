@@ -23,6 +23,17 @@ We welcome automotive manufacturers, suppliers, semiconductor vendors, research 
 
 Start with the [ZARC contribution guide](https://github.com/zarc-labs/ZARC/blob/main/CONTRIBUTING.md), [ZARC issues](https://github.com/zarc-labs/ZARC/issues), [ZARC Studio issues](https://github.com/zarc-labs/ZARC-Studio/issues) or [OAIF issues](https://github.com/zarc-labs/OAIF/issues).
 
+Organization-wide matters use this profile repository: [contributing guide](../CONTRIBUTING.md) · [security reporting routes](../SECURITY.md).
+
+## Organization structure and shared engineering status
+
+Current, verified status of organization-level engineering infrastructure (measured 2026-12-17):
+
+- **No organization teams exist.** The owner is the sole maintainer of ZARC, ZARC-Studio, OAIF, and this profile repository, and performs review and merge decisions directly.
+- The `CODEOWNERS` files in ZARC and ZARC-Studio reference `@zarc-labs/maintainers`, which does not exist as an organization team; those ownership rules currently do not route review to any team. Resolving this (creating a team or rewriting the files) is an owner decision and remains pending.
+- **Shared CI reuse does not exist yet.** Each repository carries self-contained GitHub Actions workflows; no repository currently calls reusable workflows from `zarc-labs/.github`. Whether to introduce shared workflow templates or reusable-workflow reuse is a pending governance decision.
+- SPDX license-header coverage on workflow files is inconsistent across the estate: ZARC 57/57 files covered, ZARC-Studio 10/23, OAIF 0/1 (all covered files use `MIT` on line 1). Normalization is pending and must follow each repository's own licensing policy.
+
 ## Project status and trust
 
 ZARC 5.0.0 engineering deliverables have a recorded maintainer decision; formal requirements signing, independent review and formal freeze remain outstanding. ZARC Studio is a separate development candidate, not an approved baseline or a claim of ZARC conformance. OAIF has an approved project direction, but no approved normative specification or production release. ZARC retains its present contract authority until an approved OAIF cutover; Studio is the engineering workbench. None of the three projects claims production qualification, certification, physical validation or partner endorsement. The OAIF experimental candidate retains its original MIT license; the Apache-2.0 default applies to eligible new OAIF material only. Consult each repository for current status and applicable licensing.

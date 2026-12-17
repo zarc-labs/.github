@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ZARC issues
+    url: https://github.com/zarc-labs/ZARC/issues
+    about: ZARC engineering, requirements, and verification matters.
+  - name: ZARC-Studio issues
+    url: https://github.com/zarc-labs/ZARC-Studio/issues
+    about: ZARC Studio development candidate matters.
+  - name: OAIF issues
+    url: https://github.com/zarc-labs/OAIF/issues
+    about: OAIF specification, conformance, and documentation matters.
+  - name: Security reporting
+    url: https://github.com/zarc-labs/.github/blob/main/SECURITY.md
+    about: Do not open public issues for vulnerabilities; see the per-repository reporting routes.
