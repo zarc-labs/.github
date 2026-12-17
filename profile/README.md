@@ -16,6 +16,7 @@ ZARC Labs develops public engineering projects for software-defined vehicles (SD
 - Automotive systems engineering, requirements traceability and supplier interoperability.
 - Virtual vehicle engineering, vehicle signals, electrical/electronic (E/E) architecture exploration and reproducible software verification.
 - Transparent development, documented limitations and independent evaluation.
+- Engineering processes informed by, but not certified against, ISO 26262 / ASPICE.
 
 ## Collaborate with us
 
@@ -27,12 +28,11 @@ Organization-wide matters use this profile repository: [contributing guide](../C
 
 ## Organization structure and shared engineering status
 
-Current, verified status of organization-level engineering infrastructure (measured 2026-12-17):
+Single-maintainer project in formation: a closed `maintainers` organization team has been created and referenced by `CODEOWNERS`, but it currently has one member, and review routing and team structure are being formalized — see [SECURITY.md](../SECURITY.md) for reporting routes.
 
-- **No organization teams exist.** The owner is the sole maintainer of ZARC, ZARC-Studio, OAIF, and this profile repository, and performs review and merge decisions directly.
-- The `CODEOWNERS` files in ZARC and ZARC-Studio reference `@zarc-labs/maintainers`, which does not exist as an organization team; those ownership rules currently do not route review to any team. Resolving this (creating a team or rewriting the files) is an owner decision and remains pending.
-- **Shared CI reuse does not exist yet.** Each repository carries self-contained GitHub Actions workflows; no repository currently calls reusable workflows from `zarc-labs/.github`. Whether to introduce shared workflow templates or reusable-workflow reuse is a pending governance decision.
-- SPDX license-header coverage on workflow files is now complete within each repository, with differing identifiers across the estate (measured 2026-12-17): ZARC 57/57 (`MIT`), ZARC-Studio 23/23 (10 `MIT` + 13 `Apache-2.0`), OAIF 1/1 (`Apache-2.0`). Cross-repository normalization remains pending and must follow each repository's own licensing policy (tracked as ZARC issue #1370).
+Shared engineering infrastructure (reusable workflow templates, license-header normalization) is not yet provided estate-wide; each repository carries self-contained workflows and follows its own licensing policy. Current status is documented in [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+Documentation is maintained in English; translations are welcome and non-normative.
 
 ## Project status and trust
 
