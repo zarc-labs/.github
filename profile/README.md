@@ -32,7 +32,7 @@ Current, verified status of organization-level engineering infrastructure (measu
 - **No organization teams exist.** The owner is the sole maintainer of ZARC, ZARC-Studio, OAIF, and this profile repository, and performs review and merge decisions directly.
 - The `CODEOWNERS` files in ZARC and ZARC-Studio reference `@zarc-labs/maintainers`, which does not exist as an organization team; those ownership rules currently do not route review to any team. Resolving this (creating a team or rewriting the files) is an owner decision and remains pending.
 - **Shared CI reuse does not exist yet.** Each repository carries self-contained GitHub Actions workflows; no repository currently calls reusable workflows from `zarc-labs/.github`. Whether to introduce shared workflow templates or reusable-workflow reuse is a pending governance decision.
-- SPDX license-header coverage on workflow files is inconsistent across the estate: ZARC 57/57 files covered, ZARC-Studio 10/23, OAIF 0/1 (all covered files use `MIT` on line 1). Normalization is pending and must follow each repository's own licensing policy.
+- SPDX license-header coverage on workflow files is now complete within each repository, with differing identifiers across the estate (measured 2026-12-17): ZARC 57/57 (`MIT`), ZARC-Studio 23/23 (10 `MIT` + 13 `Apache-2.0`), OAIF 1/1 (`Apache-2.0`). Cross-repository normalization remains pending and must follow each repository's own licensing policy (tracked as ZARC issue #1370).
 
 ## Project status and trust
 
