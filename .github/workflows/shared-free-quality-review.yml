@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Shared free quality review
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Advisory tracked-source checks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          counts = {"python": 0, "json": 0, "javascript": 0, "shellcheck": 0,
+                    "yamllint": 0, "clang-format": 0, "skipped": 0, "findings": 0}
+          node = shutil.which("node")
+          shellcheck = shutil.which("shellcheck")
+          yamllint = shutil.which("yamllint")
+          clang_format = shutil.which("clang-format-18") or shutil.which("clang-format")
+          has_clang_style = any(Path(name).is_file() for name in (".clang-format", "_clang-format"))
+          has_yaml_style = any(Path(name).is_file() for name in (".yamllint", ".yamllint.yml", ".yamllint.yaml"))
+          findings = []
+          for raw in paths:
+              if not raw:
+                  continue
+              path = Path(os.fsdecode(raw))
+              if path.suffix not in {".py", ".json", ".mjs", ".cjs", ".sh", ".yaml", ".yml",
+                                     ".c", ".h", ".cpp", ".hpp", ".cc", ".cxx"}:
+                  continue
+              if not path.is_file() or path.is_symlink() or path.stat().st_size > 2_000_000:
+                  counts["skipped"] += 1
+                  continue
+              try:
+                  if path.suffix == ".py":
+                      counts["python"] += 1
+                      ast.parse(path.read_bytes(), filename=str(path))
+                  elif path.suffix == ".json":
+                      counts["json"] += 1
+                      json.loads(path.read_bytes())
+                  else:
+                      category, command = None, None
+                      if path.suffix in {".mjs", ".cjs"} and node:
+                          category, command = "javascript", [node, "--check"]
+                      elif path.suffix == ".sh" and shellcheck:
+                          category, command = "shellcheck", [shellcheck, "--norc"]
+                      elif path.suffix in {".yaml", ".yml"} and yamllint and has_yaml_style:
+                          category, command = "yamllint", [yamllint, "--strict"]
+                      elif path.suffix in {".c", ".h", ".cpp", ".hpp", ".cc", ".cxx"} and clang_format and has_clang_style:
+                          category, command = "clang-format", [clang_format, "--dry-run", "--Werror", "--style=file"]
+                      if command is None or counts[category] >= 500:
+                          counts["skipped"] += 1
+                          continue
+                      counts[category] += 1
+                      result = subprocess.run(command + [str(path.resolve())],
+                                              capture_output=True, timeout=15)
+                      if result.returncode:
+                          raise ValueError(category + " reported a finding")
+              except (OSError, ValueError, SyntaxError, subprocess.TimeoutExpired) as exc:
+                  counts["findings"] += 1
+                  if len(findings) < 50:
+                      findings.append((str(path), type(exc).__name__))
+
+          diff = subprocess.run(["git", "diff", "--check", "HEAD^", "HEAD"],
+                                capture_output=True)
+          whitespace = "clean" if diff.returncode == 0 else "review needed or unavailable"
+          lines = ["## Advisory source quality review", "",
+                   "Tracked Python AST, JSON, JavaScript and optional runner lint/format checks.",
+                   "External-process checks are capped at 500 files per category; YAML and C/C++ formatting require existing root style configuration.",
+                   "Findings can include intentional negative fixtures; no source is executed.",
+                   "This is not a test, acceptance or release decision.", "",
+                   f"Whitespace check: {whitespace}.", ""]
+          lines.extend(f"- {key}: {value}" for key, value in counts.items())
+          lines.append(f"- Node available: {bool(node)}")
+          lines.append(f"- ShellCheck available: {bool(shellcheck)}")
+          lines.append(f"- yamllint available/configured: {bool(yamllint)}/{has_yaml_style}")
+          lines.append(f"- clang-format available/configured: {bool(clang_format)}/{has_clang_style}")
+          report = "\n".join(lines) + "\n"
+          print(report)
+          print("First 50 source findings (path and category):")
+          for finding in findings:
+              print(repr(finding))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write(report)
+          PY
