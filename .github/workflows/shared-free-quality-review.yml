@@ -32,6 +32,7 @@ jobs:
           paths = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
           counts = {"python": 0, "json": 0, "javascript": 0, "skipped": 0, "findings": 0}
           node = shutil.which("node")
+          findings = []
           for raw in paths:
               if not raw:
                   continue
@@ -56,8 +57,10 @@ jobs:
                           raise ValueError("Node syntax check reported a finding")
                   else:
                       counts["skipped"] += 1
-              except (OSError, ValueError, SyntaxError, subprocess.TimeoutExpired):
+              except (OSError, ValueError, SyntaxError, subprocess.TimeoutExpired) as exc:
                   counts["findings"] += 1
+                  if len(findings) < 50:
+                      findings.append((str(path), type(exc).__name__))
 
           diff = subprocess.run(["git", "diff", "--check", "HEAD^", "HEAD"],
                                 capture_output=True)
@@ -71,6 +74,9 @@ jobs:
           lines.append(f"- Node available: {bool(node)}")
           report = "\n".join(lines) + "\n"
           print(report)
+          print("First 50 source findings (path and category):")
+          for finding in findings:
+              print(repr(finding))
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write(report)
           PY
