@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Shared free quality review
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout reviewed revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Advisory tracked-source checks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          counts = {"python": 0, "json": 0, "javascript": 0, "skipped": 0, "findings": 0}
+          node = shutil.which("node")
+          for raw in paths:
+              if not raw:
+                  continue
+              path = Path(os.fsdecode(raw))
+              if path.suffix not in {".py", ".json", ".mjs", ".cjs"}:
+                  continue
+              if not path.is_file() or path.is_symlink() or path.stat().st_size > 2_000_000:
+                  counts["skipped"] += 1
+                  continue
+              try:
+                  if path.suffix == ".py":
+                      counts["python"] += 1
+                      ast.parse(path.read_bytes(), filename=str(path))
+                  elif path.suffix == ".json":
+                      counts["json"] += 1
+                      json.loads(path.read_bytes())
+                  elif node:
+                      counts["javascript"] += 1
+                      result = subprocess.run([node, "--check", str(path.resolve())],
+                                              capture_output=True, timeout=15)
+                      if result.returncode:
+                          raise ValueError("Node syntax check reported a finding")
+                  else:
+                      counts["skipped"] += 1
+              except (OSError, ValueError, SyntaxError, subprocess.TimeoutExpired):
+                  counts["findings"] += 1
+
+          diff = subprocess.run(["git", "diff", "--check", "HEAD^", "HEAD"],
+                                capture_output=True)
+          whitespace = "clean" if diff.returncode == 0 else "review needed or unavailable"
+          lines = ["## Advisory source quality review", "",
+                   "Tracked Python AST, JSON and JavaScript syntax checks only.",
+                   "Findings can include intentional negative fixtures; no source is executed.",
+                   "This is not a test, acceptance or release decision.", "",
+                   f"Whitespace check: {whitespace}.", ""]
+          lines.extend(f"- {key}: {value}" for key, value in counts.items())
+          lines.append(f"- Node available: {bool(node)}")
+          report = "\n".join(lines) + "\n"
+          print(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write(report)
+          PY
