@@ -27,8 +27,9 @@ zero-additional-cost shared engineering checks, and the advisory workflow above 
 Each estate repository still runs its own self-contained verification independently, and no
 repository's required verdict depends on anything hosted here.
 
-Measured on 2026-12-19 at `origin/main` of ZARC `708d578848f4400a84c175481a7f8ed420773a37`,
-ZARC-Studio `539d1196a5d22b25d22a75361821060807714752` and OAIF `beff1eed362a4e069cb304caf077cb6dc6f8745f`:
+Measured on 2026-12-19 at 04:05Z at `origin/main` of ZARC `708d578848f4400a84c175481a7f8ed420773a37`,
+ZARC-Studio `539d1196a5d22b25d22a75361821060807714752` and OAIF `6e72b8bace246a6a2699219bb60d5803a1641aa8`
+(OAIF's tip moved twice since the earlier pass in this section; the caller file is unchanged at each):
 
 - All three product repositories carry exactly one caller, at the same path
   `.github/workflows/shared-free-quality-review.yml`, and each pins it by full commit SHA to
