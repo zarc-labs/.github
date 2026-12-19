@@ -14,7 +14,12 @@ Start with the [organization profile](profile/README.md).
 
 This repository hosts one workflow: `.github/workflows/shared-free-quality-review.yml`, a manually
 dispatched, read-only advisory quality check. It is `workflow_dispatch`-only, so it cannot gate or
-alter any repository's verification verdict, and it is the only workflow published here.
+alter any repository's verification verdict, and it is the only workflow published here. Measured at
+`main` on 2026-12-19, `.github/workflows/` contains that single file (5190 bytes, blob
+`3c0094d9d590e6c8cb2e30a5226bbe1e4ccbebe8`). The Actions API also lists a second entry, "One-time
+verified merged branch cleanup", whose file no longer exists in any branch tree; that entry is
+leftover workflow metadata, not a published workflow, and the same lingering-entry effect is
+observed in the OAIF repository.
 
 That supersedes an earlier record rather than contradicting it. Issue #6 verified that no repository
 referenced an org workflow and that sharing was not adopted; issue #11 then requested
@@ -22,19 +27,23 @@ zero-additional-cost shared engineering checks, and the advisory workflow above 
 Each estate repository still runs its own self-contained verification independently, and no
 repository's required verdict depends on anything hosted here.
 
-Measured on 2026-12-19 at `origin/main` of ZARC `4acf89859f2972c096fc9a5a772660f6811e62e6`,
-ZARC-Studio `539d1196a5d22b25d22a75361821060807714752` and OAIF `932cdee7d47ff94adbf844ca27daca90bb932a30`:
+Measured on 2026-12-19 at `origin/main` of ZARC `708d578848f4400a84c175481a7f8ed420773a37`,
+ZARC-Studio `539d1196a5d22b25d22a75361821060807714752` and OAIF `beff1eed362a4e069cb304caf077cb6dc6f8745f`:
 
-- ZARC and ZARC-Studio each carry exactly one caller, at the same path
+- All three product repositories carry exactly one caller, at the same path
   `.github/workflows/shared-free-quality-review.yml`, and each pins it by full commit SHA to
   `zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19`.
-  OAIF carries no caller; its only workflow at that revision is `.github/workflows/verify.yml`.
-  Remaining OAIF adoption is tracked in zarc-labs/.github#11 rather than asserted as complete.
+  OAIF's caller landed in zarc-labs/OAIF#226, so the adoption requested in issue #11 is complete and no
+  repository's adoption remains outstanding. The ZARC-Studio and OAIF callers are byte-identical
+  (blob `83e1acfc4090cc937a9aee4be9be56b4acffce06`, 264 bytes); the ZARC caller delegates to the same
+  pinned revision and additionally carries dispatch-only explanatory prose
+  (blob `5a0a23e30dce4b07b129371680fc9a4e8d04e2d3`).
 - Every other `uses:` reference is either a same-repository reusable workflow
   (`./.github/workflows/*.yml`) or a third-party action pinned to a full 40-hex commit SHA.
   Anchored reference counts at those revisions: ZARC 273 (59 same-repo, 1 org, 213 third-party),
-  ZARC-Studio 125 (24 same-repo, 1 org, 100 third-party), OAIF 2 (0 same-repo, 0 org, 2 third-party).
-  Zero unpinned references in all three repositories.
+  ZARC-Studio 125 (24 same-repo, 1 org, 100 third-party), OAIF 8 (0 same-repo, 1 org, 7 third-party).
+  Zero unpinned third-party references in all three repositories; the only references without a
+  commit SHA are the same-repository workflow calls, which GitHub resolves inside the same checkout.
 
 Verification stays content-specific per repository — OAIF's conformance grammar and binary vectors,
 ZARC's platform matrix and cross-repo duplication baseline, ZARC-Studio's regeneration chain and
@@ -54,4 +63,5 @@ after that normalization, so none was ever a supply-chain defect.
 Further org-wide CI beyond this read-only advisory check remains an open scope question. No decision
 to adopt more shared CI has been taken, and none should be inferred from this section.
 
-Provenance: DELEGATED_AGENT_EXECUTED_2026-12-18
+Provenance: DELEGATED_AGENT_EXECUTED_2026-12-18, measurements refreshed by
+DELEGATED_AGENT_ESTATE_CONSOLIDATION_2026-12-19
