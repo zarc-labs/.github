@@ -35,28 +35,32 @@ zero-additional-cost shared engineering checks, and the advisory workflow above 
 Each estate repository still runs its own self-contained verification independently, and no
 repository's required verdict depends on anything hosted here.
 
-Measured on 2026-12-19 at 11:20Z at `origin/main` of ZARC `708d578848f4400a84c175481a7f8ed420773a37`,
-ZARC-Studio `539d1196a5d22b25d22a75361821060807714752` and OAIF `eb13d1b58255692efd59f9bc05216fd3713722ec`
-(OAIF's tip has moved again since the earlier pass in this section, from `6e72b8bace246a6a2699219bb60d5803a1641aa8`;
-the caller file is unchanged at each — same blob `83e1acfc4090cc937a9aee4be9be56b4acffce06`):
+Measured on 2026-12-20 at `origin/main` of ZARC `a47c7b3d35bf0d994e8e7ca3cf392ce9650a7b92`,
+ZARC-Studio `89488aa12039b866cdf0a2eb81c331fd1f3d40f2` and OAIF `02753d8d63fcf219393ca31e1faf582eb343d764`
+(all three tips have moved since the 2026-12-19 pass recorded here, and `pre-main` now names the same
+commit as `main` in each repository, so one measurement covers both branches; the caller files have moved
+with the tips and are no longer one shared blob):
 
 - All three product repositories carry exactly one caller, at the same path
   `.github/workflows/shared-free-quality-review.yml`, and each pins it by full commit SHA to
   `zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19`.
   OAIF's caller landed in zarc-labs/OAIF#226, so the adoption requested in issue #11 is complete and no
-  repository's adoption remains outstanding. The ZARC-Studio and OAIF callers are byte-identical
-  (blob `83e1acfc4090cc937a9aee4be9be56b4acffce06`, 264 bytes); the ZARC caller delegates to the same
-  pinned revision and additionally carries dispatch-only explanatory prose
-  (blob `5a0a23e30dce4b07b129371680fc9a4e8d04e2d3`).
+  repository's adoption remains outstanding. All three delegate to the same pinned revision, and no two
+  callers are now byte-identical: the ZARC-Studio file is the bare form (blob
+  `83e1acfc4090cc937a9aee4be9be56b4acffce06`, 264 bytes), while the ZARC file (blob
+  `62adf643890cc62d2dc26d59420e6c93f200a9e7`, 1572 bytes) and the OAIF file (blob
+  `c5884f1f403f9124dfb2a776dd3224ff970fc961`, 2552 bytes) each carry their own dispatch-only
+  explanatory prose.
 - Every other `uses:` reference is either a same-repository reusable workflow
   (`./.github/workflows/*.yml`) or a third-party action pinned to a full 40-hex commit SHA.
-  Anchored reference counts at those revisions, re-measured 2026-12-19 at 11:20Z and unchanged:
-  ZARC 273 (59 same-repo, 1 org, 213 third-party), ZARC-Studio 125 (24 same-repo, 1 org,
-  100 third-party), OAIF 8 (0 same-repo, 1 org, 7 third-party). Zero unpinned third-party references
+  Anchored reference counts at those revisions, re-measured 2026-12-20:
+  ZARC 273 (59 same-repo, 1 org, 213 third-party), ZARC-Studio 129 (25 same-repo, 1 org,
+  103 third-party), OAIF 9 (0 same-repo, 1 org, 8 third-party). Zero unpinned third-party references
   in all three repositories; the only references without a commit SHA are the same-repository workflow
   calls, which GitHub resolves inside the same checkout. Re-derive the floating-pin test with
   `git -C <repo> grep -hoE "^[[:space:]]*-?[[:space:]]*uses:[[:space:]]*[^ {]+" origin/main -- .github/workflows | sed -E 's/.*uses:[[:space:]]*//' | grep -v '^\./' | grep -vE '@[0-9a-f]{40}$'`,
-  run at both `main` and `pre-main` of all three repositories: it returns nothing in every case, so
+  run at both `main` and `pre-main` of all three repositories (the two branches currently name the same
+  commit in each, so one measurement per repository covers both): it returns nothing in every case, so
   there is **no floating branch-pin in the estate**. The only non-SHA `uses:`-shaped text in the whole
   set is prose inside a comment in ZARC `verify-j1939-virtual.yml:45`, which the anchored pattern
   excludes and which GitHub never resolves.
@@ -108,55 +112,62 @@ gates, because the authority does not live here and this repository cannot be ci
 **There is no pin register in this repository.** `git ls-files` returns 10 files and none is a
 register; `git log --all --oneline -- '**zarc-studio-pin.json'` is empty, so no revision of this
 repository has ever carried that path. The single canonical register is
-`.github/zarc-studio-pin.json` **in `zarc-labs/ZARC`** (identical at ZARC `main 708d578848f4400a84c175481a7f8ed420773a37`
-and `pre-main 793ef67a43e89989da5aab3db5c765eb5babeacd`). Re-derive with
+`.github/zarc-studio-pin.json` **in `zarc-labs/ZARC`** (identical at ZARC `main` and `pre-main`, which
+both name `a47c7b3d35bf0d994e8e7ca3cf392ce9650a7b92` at measurement time). Re-derive with
 `MSYS_NO_PATHCONV=1 git -C ZARC show origin/pre-main:.github/zarc-studio-pin.json`.
 
 Per field, measured against `.github/scripts/verify-studio-pin.sh` at the same revision:
 
 | Field | What it gates |
 | --- | --- |
-| `studio_commit` = `ff791807d560bf997780f740a1fa5927b6fa16d4` | The Studio tree three ZARC jobs check out and run against with severity `error`: `verify-repository-inventory.yml`, `verify-studio-paired-native.yml` and the `verify-cross-repo-duplication` job of `verify-offline-review-gates.yml`. It is also the `ref:` of those Studio checkouts and the value the H-10 control asserts equals `git -C studio rev-parse HEAD`. |
+| `studio_commit` = `fbc8c8dc0ed481b3e023985865a0938e8145cd10` | The Studio tree three ZARC jobs check out and run against with severity `error`: `verify-repository-inventory.yml`, `verify-studio-paired-native.yml` and the `verify-cross-repo-duplication` job of `verify-offline-review-gates.yml`. It is also the `ref:` of those Studio checkouts and the value the H-10 control asserts equals `git -C studio rev-parse HEAD`. |
 | `max_commits_behind_main` = `50` | The lag tolerance shared by all four jobs, measured against Studio **`main`**, not `pre-main`. Exceeding it is an `::error::` for `severity=error` and an `::warning::` for `severity=warn`. |
-| `frozen_baselines["verify-studio-journeys.yml:legacy-browser"]` = `9ba97ed85997a7c002fce5f4be40e25dc737a5fb` | The Studio tree `verify-studio-journeys.yml` checks out instead of `studio_commit` (its legacy/portal tree was retired by Studio `122205d0`, so no current `main` revision can supply those scripts). Invoked with severity `warn`, so drift cannot fail a job. Measured lag against Studio `main` at this revision: **2509**. |
+| `frozen_baselines["verify-studio-journeys.yml:legacy-browser"]` = `9ba97ed85997a7c002fce5f4be40e25dc737a5fb` | The Studio tree `verify-studio-journeys.yml` checks out instead of `studio_commit` (its legacy/portal tree was retired by Studio `122205d0`, so no current `main` revision can supply those scripts). Invoked with severity `warn`, so drift cannot fail a job. Measured lag against Studio `main` at this revision: **2628**. |
 
-The gate is ancestry plus lag only. `verify-studio-pin.sh` performs a `merge-base --is-ancestor
-<studio_commit> FETCH_HEAD` test against Studio `main` and a `rev-list --count`; it never calls the
-Actions API, and no consumer of the register queries a workflow run. **A green verdict is not part of
-the rule encoded in the register**, whatever is expected of it in prose elsewhere.
+The gate encoded in the script is ancestry plus lag only. `verify-studio-pin.sh` performs a
+`merge-base --is-ancestor <studio_commit> FETCH_HEAD` test against Studio `main` and a `rev-list --count`;
+it never calls the Actions API, and **a green verdict is not part of the rule encoded in the register**,
+whatever is expected of it in prose elsewhere. ZARC enforces greenness separately, beside that rule:
+`.github/scripts/verify_studio_pin_green.py` queries the Actions API for the pinned revision, and
+`verify-offline-review-gates.yml`, `verify-repository-inventory.yml` and `verify-studio-paired-native.yml`
+each run it as an additional step (`verify-studio-journeys.yml` audits a frozen historical baseline and
+warns by design); `tests/test_studio_pin_shared_gate.py` pins that fan-out.
 
-Measured results for the pinned revision, 2026-12-19 at 11:20Z:
+Measured results for the pinned revision, 2026-12-20:
 
-- ancestor of Studio `main 539d1196a5d22b25d22a75361821060807714752`: **yes**; lag **14** of 50 — inside tolerance.
-- `gh api "repos/zarc-labs/ZARC-Studio/actions/runs?head_sha=ff791807d560bf997780f740a1fa5927b6fa16d4"`:
-  3 runs, all `completed/success`, including "Consolidated main verification" #116. So the pinned
+- ancestor of Studio `main 89488aa12039b866cdf0a2eb81c331fd1f3d40f2`: **yes**; lag **23** of 50 — inside tolerance.
+- `gh api "repos/zarc-labs/ZARC-Studio/actions/runs?head_sha=fbc8c8dc0ed481b3e023985865a0938e8145cd10"`:
+  4 runs, all `completed/success`, including "Consolidated main verification" #134. So the pinned
   revision is green on its own terms as well.
-- Against Studio `pre-main 2da64103e88041ce6cd79aff352b36380ff472d6` the lag is **83**, which exceeds
-  the tolerance, and those runs are **not** green: "Consolidated main verification" #127 `failure`,
-  #128 `cancelled`, "Foundation checks" #3408 `failure`. `pre-main` is therefore not a valid
-  destination for this pin on either count, and the register does not measure against it anyway.
+- Studio `pre-main` now names the same commit as `main` (`89488aa1...` at measurement time, via
+  `git ls-remote --heads`), so the divergent-pre-main measurement recorded on 2026-12-19
+  (`2da64103e8`, lag 83, red runs) no longer describes a live branch; the register measures against
+  `main` in any case.
 
 Consequence, stated plainly: **the register needs no update and was not changed by this
-repository.** It is already an ancestor, inside tolerance, and green. Moving `studio_commit` to
-`2da64103e8` would push it past `max_commits_behind_main`, pin a red revision, and retarget a gate
-that measures `main` — and ZARC `pre-main 793ef67a43` is itself carried by a `Consolidated main
-verification` run that was still `pending` at measurement time, so the Studio ladder it depends on is
-in flight. Separately, this worktree could not have edited the register even if a change were warranted:
-the file is in ZARC, and the delegated scope here is this repository only.
+repository.** It is already an ancestor, inside tolerance, and green. ZARC `pre-main` —
+`a47c7b3d35bf0d994e8e7ca3cf392ce9650a7b92`, equal to `main` at measurement time — is itself carried
+by `Consolidated main verification` runs #143 `pending` and #144 `in_progress` at measurement time,
+so the ladder is in flight; that is a reason to leave the pin alone from here, and in any case this
+worktree could not have edited the register even if a change were warranted: the file is in ZARC, and
+the delegated scope here is this repository only.
 
 Two related registers are deliberately left alone. `docs/governance/component-ownership-registry.json`
 (in ZARC) carries a `bound_revisions` block whose `zarc_studio_main` is `9944724da405417140c670660f76036323dab529`
-— a still-ancestor commit now **196** behind Studio `main`. It is a dated binding snapshot, not a live
+— a still-ancestor commit now **315** behind Studio `main`. It is a dated binding snapshot, not a live
 pin, and advancing it mechanically would destroy what it records; the register's own `recorded`
-field is `2026-12-18`. Duplication was checked for and not found on the Studio-pin axis: within ZARC
-`pre-main`, the string `ff791807d560bf997780f740a1fa5927b6fa16d4` appears in exactly one non-historical
-file, the register itself, which is the outcome `tests/test_studio_pin_shared_gate.py` is cited as
-protecting. No third Studio-pin register was added here.
+field is `2026-12-18`. Duplication was re-checked on the Studio-pin axis: within ZARC `main`, the live
+pinned revision `fbc8c8dc0ed481b3e023985865a0938e8145cd10` appears in exactly two files — the register
+itself and `docs/governance/prog-e/duplication-cross-repo-baseline.json`, where it is a dated scan-pin
+record of the 2026-12-19 duplication extension, not a second live pin — and the earlier pin
+`ff791807d560bf997780f740a1fa5927b6fa16d4` survives only in dated governance records and
+`tests/test_studio_pin_shared_gate.py`. No third Studio-pin register was added here.
 
 Further org-wide CI beyond this read-only advisory check remains an open scope question. No decision
 to adopt more shared CI has been taken, and none should be inferred from this section.
 
 Provenance: DELEGATED_AGENT_EXECUTED_2026-12-18, measurements refreshed by
-DELEGATED_AGENT_ESTATE_CONSOLIDATION_2026-12-19 and DELEGATED_AGENT_CROSSREPO_AUTHORITY_AUDIT_2026-12-19.
+DELEGATED_AGENT_ESTATE_CONSOLIDATION_2026-12-19 and DELEGATED_AGENT_CROSSREPO_AUTHORITY_AUDIT_2026-12-19,
+and stale claims re-measured by DELEGATED_AGENT_DOTGITHUB_DOCS_REFRESH_2026-12-20.
 Agent authorship is a provenance label, not an independent human review; no reviewer, approver or
 review date is recorded here because none was supplied.

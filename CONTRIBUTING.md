@@ -17,10 +17,10 @@ This repository holds the organization profile and community information. Organi
 ## Shared engineering status
 
 - Each repository carries **self-contained GitHub Actions workflows** for everything it needs to
-  reach its own verdict. One shared workflow is consumed: measured on 2026-12-19 at 11:20Z, ZARC
-  `main 708d578848f4400a84c175481a7f8ed420773a37` and `pre-main 793ef67a43e89989da5aab3db5c765eb5babeacd`,
-  ZARC-Studio `main 539d1196a5d22b25d22a75361821060807714752` / `pre-main 2da64103e88041ce6cd79aff352b36380ff472d6`
-  and OAIF `main == pre-main eb13d1b58255692efd59f9bc05216fd3713722ec` each call
+  reach its own verdict. One shared workflow is consumed: measured on 2026-12-20, ZARC
+  `main` == `pre-main` `a47c7b3d35bf0d994e8e7ca3cf392ce9650a7b92`,
+  ZARC-Studio `main` == `pre-main` `89488aa12039b866cdf0a2eb81c331fd1f3d40f2`
+  and OAIF `main` == `pre-main` `02753d8d63fcf219393ca31e1faf582eb343d764` each call
   `.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19` from this
   repository, and nothing else published here. Re-derive with
   `git -C <repo> grep -n "zarc-labs/.github" origin/<branch> -- .github/workflows`. That caller is
@@ -28,7 +28,7 @@ This repository holds the organization profile and community information. Organi
   introduce further shared workflow templates is still a pending governance decision, not an available
   service. This corrects an earlier statement here that no repository yet consumed an org reusable
   workflow; it had been overtaken by the adoption recorded in [README.md](README.md).
-- SPDX license-header coverage on workflow files is **complete in ZARC and ZARC-Studio but not in OAIF**, measured 2026-12-19 at 11:20Z with `git -C <repo> ls-tree -r --name-only origin/main .github/workflows` against `git -C <repo> grep -l "SPDX-License-Identifier:" origin/main -- .github/workflows`: ZARC 59 of 59, ZARC-Studio 26 of 26, this repository 1 of 1, and **OAIF 1 of 3** — its `.github/workflows/publish.yml` and `.github/workflows/verify.yml` carry no SPDX line, only its `shared-free-quality-review.yml` caller does. Identifiers are `Apache-2.0` throughout, except that ZARC additionally uses `MIT` in part of that set, so the divergence this bullet used to describe as estate-wide is in fact within ZARC plus a gap in OAIF. Neither is a defect owned by this repository: header coverage is repository-local, and filling OAIF's gap is an OAIF change, not one that can be made from here. Follow each repository's own licensing policy when adding headers; do not assume one identifier applies estate-wide.
+- SPDX license-header coverage on workflow files is **complete in all four repositories**, measured 2026-12-20 with `git -C <repo> ls-tree -r --name-only origin/main .github/workflows` against `git -C <repo> grep -l "SPDX-License-Identifier:" origin/main -- .github/workflows`: ZARC 59 of 59, ZARC-Studio 27 of 27, this repository 1 of 1, and **OAIF 3 of 3** — its `publish.yml` and `verify.yml` now carry SPDX lines, closing the gap this bullet previously recorded (1 of 3). Identifiers are `Apache-2.0` in ZARC-Studio, OAIF and this repository; ZARC's set is `MIT` in 58 of 59 files, its `shared-free-quality-review.yml` caller being the single `Apache-2.0` exception, so the divergence is within ZARC's own set rather than a gap in OAIF. Neither is a defect owned by this repository: header coverage is repository-local. Follow each repository's own licensing policy when adding headers; do not assume one identifier applies estate-wide.
 
 ## Security
 
