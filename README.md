@@ -210,12 +210,19 @@ previous pass also asserted that `main` and `pre-main` "no longer name the same 
 so that retraction was itself overtaken and is withdrawn. Re-derive the register with
 `git -C ZARC show origin/main:.github/zarc-studio-pin.json`.
 
+**The authority is that file as read at a named ZARC ref — no SHA quoted anywhere in this document is a
+live pin, and this section deliberately refuses to call any SHA "current".** Every value below is a dated
+observation of the register at a ref, with the command that re-measures it; a pass that quotes one of
+these SHAs without running the command is quoting a snapshot, not a pin. This is the standing form of
+finding E-12: a superseded `studio_commit` was once published here as live, and the register moved while
+the document did not.
+
 Per field, measured against `.github/scripts/verify-studio-pin.sh` at the same revision:
 
 | Field | What it gates |
 | --- | --- |
-| `studio_commit` = `5cda3b26631bc2c4fc565116d335d9ab58b26d51` | The Studio tree three ZARC jobs check out and run against with severity `error`: `verify-repository-inventory.yml`, `verify-studio-paired-native.yml` and the `verify-cross-repo-duplication` job of `verify-offline-review-gates.yml`. It is also the `ref:` of those Studio checkouts and the value the H-10 control asserts equals `git -C studio rev-parse HEAD`. This value **moved** twice since this section was written: from `fbc8c8dc0ed481b3e023985865a0938e8145cd10` to `2cb55b137729ce684b75c53cb85be717954790ef` (recorded by the previous pass) and thence to the value above. `2cb55b13…` is now **66** commits behind Studio `main` — past the 50 tolerance, which is why a stale register fails the gate rather than merely reading badly — and survives in **no** ZARC file. `fbc8c8dc…` survives in exactly **1** file, `docs/governance/prog-e/duplication-cross-repo-baseline.json`, as a dated scan-pin record. |
-| `max_commits_behind_main` = `50` | The lag tolerance shared by all four jobs, measured against Studio **`main`**, not `pre-main`. Exceeding it is an `::error::` for `severity=error` and an `::warning::` for `severity=warn`. |
+| `studio_commit` — the field is the pin; at the ref above its value **measured** `5cda3b26631bc2c4fc565116d335d9ab58b26d51` | The Studio tree three ZARC jobs check out and run against with severity `error`: `verify-repository-inventory.yml`, `verify-studio-paired-native.yml` and the `verify-cross-repo-duplication` job of `verify-offline-review-gates.yml`. It is also the `ref:` of those Studio checkouts and the value the H-10 control asserts equals `git -C studio rev-parse HEAD`. This value **moved** twice since this section was written: from `fbc8c8dc0ed481b3e023985865a0938e8145cd10` to `2cb55b137729ce684b75c53cb85be717954790ef` (recorded by the previous pass) and thence to the value above. `2cb55b13…` is now **66** commits behind Studio `main` — past the 50 tolerance, which is why a stale register fails the gate rather than merely reading badly — and survives in **no** ZARC file. `fbc8c8dc…` survives in exactly **1** file, `docs/governance/prog-e/duplication-cross-repo-baseline.json`, as a dated scan-pin record. |
+| `max_commits_behind_main` = `50` | The lag tolerance shared by all four jobs, measured against Studio **`main`**, not `pre-main`. Exceeding it is an `::error::` for `severity=error` and an `::warning::` for `severity=warn`. Value re-read from the register at the ref above, 2026-12-21T21:18Z. |
 | `frozen_baselines["verify-studio-journeys.yml:legacy-browser"]` = `9ba97ed85997a7c002fce5f4be40e25dc737a5fb` | The Studio tree `verify-studio-journeys.yml` checks out instead of `studio_commit` (its legacy/portal tree was retired by Studio `122205d0`, so no current `main` revision can supply those scripts). Invoked with severity `warn`, so drift cannot fail a job. Measured lag against Studio `main` at this revision: **2706**, re-measured 2026-12-21 against Studio `main 6c5e8bd8811b950df7252a5e7bb46bd9cebf5b34` with `gh api repos/zarc-labs/ZARC-Studio/compare/9ba97ed85997a7c002fce5f4be40e25dc737a5fb...main --jq .ahead_by`; the figure is a property of a moving tip, so re-derive it rather than trusting the number. |
 
 The gate encoded in the script is ancestry plus lag only. `verify-studio-pin.sh` performs a
@@ -273,7 +280,13 @@ file, the register itself" was false when next read. Re-derive each with
 The earlier pin `ff791807d560bf997780f740a1fa5927b6fa16d4` survives in **4** files — dated governance
 records `docs/governance/delegated-decisions-2026-12-18.md`, `docs/governance/release-1.0.0-baseline-2026-12-18.md`,
 `docs/governance/prog-e/duplication-cross-repo-baseline.json` and `tests/test_studio_pin_shared_gate.py`
-— measured by the same search. No third Studio-pin register was added here.
+— measured by the same search. That revision is also what the ZARC-Studio `v1.0.0` tag object
+`cd41a66e719867bf0ab287bfec2d82cb34292615` peels to (re-verified 2026-12-21T21:18Z with
+`gh api repos/zarc-labs/ZARC-Studio/git/tags/cd41a66e719867bf0ab287bfec2d82cb34292615 --jq .object.sha`),
+so it is a historical anchor rather than a duplicate of anything live. No pass should state a
+duplication count without naming the revision measured: the 2026-12-20 pass recorded the live pin as
+appearing in two files, which was true while `fbc8c8dc…` was live and the duplication baseline carried
+it, and no longer describes the register. No third Studio-pin register was added here.
 
 Further org-wide CI beyond this read-only advisory check remains an open scope question. No decision
 to adopt more shared CI has been taken, and none should be inferred from this section.
@@ -283,7 +296,8 @@ DELEGATED_AGENT_ESTATE_CONSOLIDATION_2026-12-19 and DELEGATED_AGENT_CROSSREPO_AU
 stale claims re-measured by DELEGATED_AGENT_DOTGITHUB_DOCS_REFRESH_2026-12-20, the 2026-12-21 pass
 re-measured by DELEGATED_AGENT_DOTGITHUB_PROPER_2026-12-21, and the 2026-12-21 correctness pass
 (branch model, Studio register, action pin alignment, signature and coverage counts) by
-DELEGATED_AGENT_OPT_2026-12-21.
+DELEGATED_AGENT_OPT_2026-12-21, and finding E-12 (a superseded `studio_commit` value published as
+live) re-measured and restated by DELEGATED_AGENT_DOTGITHUB_STUDIO_PIN_AUTHORITY_2026-12-21.
 Agent authorship is a provenance label, not an independent human review; no reviewer, approver or
 review date is recorded here because none was supplied.
 A maintenance hazard specific to this file: several of its statements are transcriptions of volatile
