@@ -5,29 +5,54 @@ This repository holds the organization profile and community information. Organi
 ## Current organization shape (honest status)
 
 - The estate consists of [ZARC](https://github.com/zarc-labs/ZARC), [ZARC-Studio](https://github.com/zarc-labs/ZARC-Studio), [OAIF](https://github.com/zarc-labs/OAIF), and this profile repository.
-- The organization has a closed `maintainers` team, currently with a single member; the owner performs review and merge decisions. Re-verified 2026-12-21 (`gh api orgs/zarc-labs/members --jq length` and `gh api orgs/zarc-labs/teams/maintainers/members --jq length` both return `1`; the previous pass measured the same values on 2026-12-19 at 11:20Z). The `CODEOWNERS` files in ZARC, ZARC-Studio **and OAIF** reference `@zarc-labs/maintainers` (re-derive with `git -C <repo> show origin/main:CODEOWNERS`), while this repository carries **no org-level `CODEOWNERS`** at all — `gh api repos/zarc-labs/.github/contents/CODEOWNERS` returns HTTP 404, re-checked 2026-12-21 — so this profile repository has no automatic reviewer and review routing is being formalized as the team grows (see the [organization profile](profile/README.md)).
+- The organization has a closed `maintainers` team, currently with a single member; the owner performs review and merge decisions. Re-verified 2026-12-21 (`gh api orgs/zarc-labs/members --jq length` and `gh api orgs/zarc-labs/teams/maintainers/members --jq length` both return `1`; the previous pass measured the same values on 2026-12-19 at 11:20Z). The `CODEOWNERS` files in ZARC, ZARC-Studio **and OAIF** reference `@zarc-labs/maintainers` (re-derive with `git -C <repo> show origin/main:CODEOWNERS`), while this repository carries **no org-level `CODEOWNERS`** at all — `gh api repos/zarc-labs/.github/contents/CODEOWNERS` returns HTTP 404, re-measured 2026-12-21 at 22:21Z — so GitHub nominates no reviewer here. **The routing clause this line carried is withdrawn, not reworded.** It read that "review routing is being formalized as the team grows": that named no owner, no ticket and no date, so no measurement could have refuted it, and none can now. What replaces it is the platform state, which a reader can falsify in three commands — `gh api repos/zarc-labs/.github/branches/main/protection` reports `required_pull_request_reviews.required_approving_review_count` **1** with `required_status_checks.contexts` **empty**, `strict` false and `enforce_admins` false, and `gh api repos/zarc-labs/.github/rulesets` returns `[]` (all re-read 2026-12-21 at 22:21Z): a pull request here needs one human approval from a person the platform does not nominate, and zero machine checks stand between it and `main`. No artifact in this repository records an owner, ticket or deadline to change that arrangement, and creating one — an org-level `CODEOWNERS`, a team grant — is an owner decision this pass deliberately did not make. The same withdrawn wording is still on the organization profile page at `profile/README.md` ("review routing and team structure are being formalized"); that file is in another lane's unresolved merge and is reported here rather than edited.
 
 ## Where to contribute
 
 - ZARC: follow the [ZARC contribution guide](https://github.com/zarc-labs/ZARC/blob/main/CONTRIBUTING.md), which targets `pre-main` with focused candidate pull requests and records requirements scope, independently derived tests, and actual results.
 - ZARC-Studio: follow the [ZARC-Studio contribution guide](https://github.com/zarc-labs/ZARC-Studio/blob/main/CONTRIBUTING.md).
 - OAIF: follow the [OAIF contribution guide](https://github.com/zarc-labs/OAIF/blob/main/CONTRIBUTING.md).
-- This repository: open an issue first for profile or org-wide changes so the owner can confirm scope before editing.
+- This repository: open an issue first for profile or org-wide changes so scope is agreed before editing. **Nothing enforces that, and the absence is the claim.** Measured 2026-12-21: `.github/ISSUE_TEMPLATE/config.yml:1` sets `blank_issues_enabled: true`, so an issue need not use any template; `.github/ISSUE_TEMPLATE/org-profile.md:29-32` supplies two *required* checkboxes, but those are reporter self-declarations; the branch-protection and ruleset readings in the bullet above show no linked-issue requirement and no blocking check, and GitHub exposes no linked-issue rule at all. A pull request opened here without a preceding issue is therefore accepted by the platform, so this line is a convention with a stated cost (scope may be rejected after the work is done) rather than a gate. Falsify this bullet by producing any ruleset, protection setting or workflow that refuses a PR lacking a linked issue; none existed at the revision measured.
 
 ## Shared engineering status
 
-- Each repository carries **self-contained GitHub Actions workflows** for everything it needs to
-  reach its own verdict. One shared workflow is consumed: at the `main` tips current when this line was
+- **Nothing published here can reach a verdict, and that is a property of the file rather than of intent.**
+  `.github/workflows/shared-free-quality-review.yml` declares only `workflow_call` and `workflow_dispatch`
+  (lines 4-6) — no `push`, `pull_request`, `schedule`, `workflow_run` or `repository_dispatch` — and its
+  only permission is `contents: read` (lines 8-9), so it cannot start on an event that a required status
+  check could hang on and cannot write anything back. On the consumer side one guard is real and is cited
+  instead of assumed: ZARC `tests/test_action_pin_consistency.py:87-93` asserts the admitted call passes no
+  `with:` and no `secrets`, and `:95-132` asserts the full-SHA / one-revision-per-repository /
+  `orgs == ["zarc-labs"]` / path-inside-`.github/workflows/` shape (both read at ZARC
+  `ef19e169e58152ed09201f081409e230d16c466f`; re-derive with
+  `MSYS_NO_PATHCONV=1 git -C ZARC show <revision>:tests/test_action_pin_consistency.py`).
+  **The sentence this bullet opened with is withdrawn.** It read: "Each repository carries **self-contained
+  GitHub Actions workflows** for everything it needs to reach its own verdict." That is a universal over
+  three repositories whose workflow sets and required-check lists this file cannot enumerate, so no
+  measurement obtainable from this repository could have refuted it.
+  Whether each repository's own workflow set is sufficient for its own verdict is that repository's claim to
+  make and test, and is not asserted here. One shared workflow is consumed: at the `main` tips current when this line was
   re-measured on 2026-12-21 — ZARC `cd1940d12c44eac93dfb2e5f6f9e233c2312c22a`, ZARC-Studio
   `6c5e8bd8811b950df7252a5e7bb46bd9cebf5b34`, OAIF `fbdf6ccce781694cf2b264454613baedb583bb62` — each
   repository calls
   `.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19` from this
   repository, and nothing else published here. Those tips move constantly; re-derive both halves with
   `git -C <repo> ls-remote --heads https://github.com/zarc-labs/<repo>` and
-  `git -C <repo> grep -n "zarc-labs/.github" origin/main -- .github/workflows`. That caller is
-  advisory and `workflow_dispatch`-only, so no repository's required verdict depends on it. Whether to
-  introduce further shared workflow templates is still a pending governance decision, not an available
-  service. This corrects an earlier statement here that no repository yet consumed an org reusable
+  `git -C <repo> grep -n "zarc-labs/.github" origin/main -- .github/workflows`. This pass has direct
+  evidence of the decay beside its own line: a local `origin/main` ref for ZARC named
+  `ef19e169e58152ed09201f081409e230d16c466f` (line above, where the pin test was read) while the tip recorded
+  in this bullet is `cd1940d1…`, and the REST quota was exhausted before the live tip could be re-read, so
+  **neither value may be read as current**. That caller is
+  advisory and `workflow_dispatch`-only, so it never runs unbidden; whether a repository's *required* verdict
+  depends on it turns on that repository's `required_status_checks.contexts`, which this pass did not read,
+  so the dependency question is left open to that measurement rather than closed by this sentence. Whether to
+  introduce further shared workflow templates is an owner decision recorded nowhere in this repository — and
+  the *published* surface is a countable fact, not a decision state: `git ls-files` at this repository lists
+  10 paths with exactly **one** under `.github/workflows/`, so the file named above is the whole of what can
+  be consumed from here today. The prior wording called it "still a pending governance decision, not an
+  available service"; a pending decision with no cited ticket, record or owner has no measurable referent and
+  is neither true nor false, so it is replaced by the count above. This pass did not census the issue
+  tracker, so no open or closed request is asserted either way. This corrects an earlier statement here that no repository yet consumed an org reusable
   workflow; it had been overtaken by the adoption recorded in [README.md](README.md).
 - The shared workflow's own `actions/checkout` pin was aligned to the estate revision
   (`3d3c42e5aac5ba805825da76410c181273ba90b1`, v7.0.1) on this branch. Consumers are unaffected until
@@ -80,3 +105,5 @@ which meant a contributor could only discover it by having a push refused.
 Use the reporting routes in [SECURITY.md](SECURITY.md). Do not open public issues for vulnerabilities.
 
 Provenance: DELEGATED_AGENT_DOTGITHUB_PROPER_2026-12-21, corrected by DELEGATED_AGENT_OPT_2026-12-21. Organization-wide figures were re-measured against the live remote on those dates; where a figure moved, the superseded value is retained in place so the correction history stays readable. Note the class of defect this file twice fell into: it published a branch-tip pair as a fact, and the pair had changed before the correction landed, so branch-model statements here are now written as rules with the re-derive command rather than as stored SHAs. Agent authorship is a provenance label, not an independent human review; no reviewer, approver or review date is recorded here because none was supplied.
+
+A second 2026-12-21 pass, recorded under the `DELEGATED_AGENT_OPT_2026-12-21` label the wave directive mandates, attacked a different defect class in this file: **assurance sentences written so that no measurement could refute them**. Five were rewritten here — the claim that review routing "is being formalized as the team grows", the claim that an issue must be opened first "so the owner can confirm scope", the claim that each repository has self-contained workflows "for everything it needs to reach its own verdict", the claim that further sharing is "a pending governance decision", and the inference from a dispatch-only caller to "no repository's required verdict depends on it" — each replaced by a platform reading, a file count, a cited `file:line` guard, or an explicit statement that nothing enforces the claim. The same pass left the `CODEOWNERS` question exactly as found: this repository has none, and creating one records human review authority this pass is not authorized to assert. Hedged sentences inside `CODE_OF_CONDUCT.md` ("promptly and fairly", "when appropriate", "appropriate and fair") were **not** rewritten: measured against the published Contributor Covenant v2.1 text on 2026-12-21, every one of them is verbatim upstream normative language, and editing upstream text while the Attribution section continues to declare it would make the divergence invisible rather than falsifiable.
