@@ -93,17 +93,26 @@ trunk, `main` at `e14f9a252bf28a777980379960cce6096c4b7511` with no `pre-main` h
 have moved with the tips and are not one shared blob:
 
 - All three product repositories carry exactly one caller, at the same path
-  `.github/workflows/shared-free-quality-review.yml`, and each pins it by full commit SHA to
-  `zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19`.
-  OAIF's caller landed in zarc-labs/OAIF#226, so the adoption requested in issue #11 is complete and no
-  repository's adoption remains outstanding. All three still delegate to the same pinned revision, re-read
-  per repository on 2026-12-21, and no two callers are byte-identical: the ZARC-Studio file is the bare
-  form (blob `83e1acfc4090cc937a9aee4be9be56b4acffce06`, 264 bytes), while the ZARC file (blob
-  `62adf643890cc62d2dc26d59420e6c93f200a9e7`, 1572 bytes) and the OAIF file (blob
-  `92f5d4473236b1d70d1eef099f9d6a9af3d8bfc1`, 2552 bytes) each carry their own dispatch-only explanatory
-  prose. The ZARC-Studio and ZARC blobs are **unchanged** from the 2026-12-20 pass; OAIF's has moved from
-  `c5884f1f403f9124dfb2a776dd3224ff970fc961` to `92f5d447…` at an unchanged 2552 bytes, and its delegated
-  revision is still `c274b6b4…`, so the change is prose inside the caller, not a moved pin.
+  `.github/workflows/shared-free-quality-review.yml`, and each pins it by full commit SHA. As
+  re-measured 2026-12-22 each delegates to
+  `zarc-labs/.github/.github/workflows/shared-free-quality-review.yml@bdde780e70b84889f577b91e06fbb768715ab2cb`;
+  the 2026-12-21 pass recorded that same single-pin property at
+  `c274b6b43efcc26043f8bc4026ad30e547c53c19`, and that value is kept here as the superseded sibling rather
+  than deleted. OAIF's caller landed in zarc-labs/OAIF#226, so the adoption requested in issue #11 is
+  complete and no repository's adoption remains outstanding. All three still delegate to the same pinned
+  revision, and no two callers are byte-identical. Caller blobs and sizes at the tips above, each read with
+  `git rev-parse <tip>:<path>` and `git cat-file -s`: the ZARC-Studio file is the bare form (blob
+  `bcbb8bc6ac53e98f0ed4862685f3b071ec54591b`, 264 bytes — the same 264 bytes as the previous pass, because
+  advancing a pin replaces 40 hex characters with 40 hex characters), while the ZARC file (blob
+  `818f3072b1ea27098f2a3aff4d0bd8e68cc7d5a1`, 2191 bytes) and the OAIF file (blob
+  `18f8d6800aba9d7c1316e57d22e8c5fe5601a9b0`, 2842 bytes) each carry their own dispatch-only explanatory
+  prose, which grew when the advance was annotated. Superseded values from the 2026-12-21 pass, retained
+  as history: ZARC `62adf643890cc62d2dc26d59420e6c93f200a9e7` at 1572 bytes, ZARC-Studio
+  `83e1acfc4090cc937a9aee4be9be56b4acffce06` at 264 bytes, OAIF `92f5d4473236b1d70d1eef099f9d6a9af3d8bfc1`
+  at 2552 bytes (itself an advance from `c5884f1f403f9124dfb2a776dd3224ff970fc961`). The prior sentence
+  here said a caller's delegated "revision is still `c274b6b4…`, so the change is prose inside the caller,
+  not a moved pin"; that was true of the 2026-12-20 to 2026-12-21 interval and is no longer — the pin moved
+  on 2026-12-22 and the prose moved with it.
 - Every other `uses:` reference is either a same-repository reusable workflow
   (`./.github/workflows/*.yml`) or a third-party action pinned to a full 40-hex commit SHA.
   Anchored reference counts at the `main` tips named above, re-measured 2026-12-21:
@@ -178,15 +187,28 @@ landed on this branch**. Tag-to-SHA mapping was verified upstream rather than as
 `gh api repos/actions/checkout/git/ref/tags/v4.2.2` → `11bd71901bbe5b1630ceea73d27597364c9af683`, both
 pointing at commit objects, so the bump is v4.2.2 → v7.0.1.
 
-Two limits on what that achieves, stated rather than glossed. First, the bump is **inert for existing
-consumers**: all three callers pin the org *revision* `c274b6b43efcc26043f8bc4026ad30e547c53c19`, whose
-copy of the file is immutable and still names `11bd71901…`, so each product repository keeps executing
-the older checkout version when its advisory wrapper is dispatched until every caller is re-pinned to a
-revision at or after this change — a three-repository act outside this repository's scope, and recorded
-here as outstanding work rather than as done. Second, no coordinated digest re-pin was needed to land
+Two limits on what that achieves, stated rather than glossed. First, the bump **was** inert for existing
+consumers and **no longer is**: the 2026-12-21 pass recorded all three callers pinned to the org *revision*
+`c274b6b43efcc26043f8bc4026ad30e547c53c19`, whose copy of the file is immutable and still names
+`11bd71901…`, so each product repository kept executing the older checkout version when its advisory wrapper
+was dispatched. That inertness ended on 2026-12-22, when all three callers were advanced to
+`bdde780e70b84889f577b91e06fbb768715ab2cb` — measured at the live tips ZARC
+`b4b5377a581ea8c3efc3fcb6d2bddc6450350cb0`, ZARC-Studio `fa0444b7fe961452581d42aa6e1ffef66db2dd36` and OAIF
+`ecc57329…`, each by grepping the caller for `shared-free-quality-review.yml@[0-9a-f]{40}` rather than by
+trusting a branch ref. The three-repository act described below as outstanding is therefore complete; the
+tips quoted here move constantly and must be re-read, not recalled. Second, no coordinated digest re-pin was
+needed to land
 this: it was verified that no consumer pins **this file's** digest. ZARC's registers pin its own wrapper
-(blob `62adf643890cc62d2dc26d59420e6c93f200a9e7`, 1572 bytes) and OAIF's `governance/baseline-3.0.0.json`
-pins its own wrapper (`sha256 168c3161…`, 2552 bytes) — both are the callers' files, not this one — and
+(blob `818f3072b1ea27098f2a3aff4d0bd8e68cc7d5a1` at 2191 bytes as of 2026-12-22, previously
+`62adf643890cc62d2dc26d59420e6c93f200a9e7` at 1572 bytes) and OAIF's `governance/baseline-3.0.0.json`
+pins its own wrapper (`sha256 f0ec11fa8c697759869e571a48694af3151d26b68eb4372059a6030094dccced` at 2842
+bytes as of 2026-12-22, previously `168c3161…` at 2552 bytes) — both are the callers' files, not this one.
+Note the digests are recorded in *different* forms and a search that assumes one returns a false absence:
+ZARC's snapshot register is a Git **blob SHA-1 plus byte length** inventory, while OAIF's freeze manifest is
+a **sha256 plus byte length** inventory. Neither carries the org file's blob or sha256 (searching all three
+tips for `20baec94ce2f` and `3c0094d9d590` returns only ZARC-Studio's
+`docs/dependency-change-gate.md:471`, which *quotes* the older blob inside a dated 2026-12-19 re-measurement
+paragraph; a quotation in prose is not a pin and it is left there as history).
 ZARC's `tests/test_action_pin_consistency.py` asserts the *shape* of the caller's pin (full SHA, one
 revision, org-owned, inside `.github/workflows/`) rather than the content or digest of the org file.
 Re-derive with `git -C ZARC grep -oE '"[^"]*shared-free-quality-review[^"]*","[0-9a-f]{40}",[0-9]+' origin/main -- '*.json'`.

@@ -36,7 +36,12 @@ This repository holds the organization profile and community information. Organi
   `6c5e8bd8811b950df7252a5e7bb46bd9cebf5b34`, OAIF `fbdf6ccce781694cf2b264454613baedb583bb62` — each
   repository calls
   `.github/workflows/shared-free-quality-review.yml@c274b6b43efcc26043f8bc4026ad30e547c53c19` from this
-  repository, and nothing else published here. Those tips move constantly; re-derive both halves with
+  repository, and nothing else published here. **The revision named in that sentence was superseded on
+  2026-12-22**: each caller was advanced to `bdde780e70b84889f577b91e06fbb768715ab2cb`, whose copy of the
+  file is blob `20baec94ce2f162b48da88817e9a4442ff3f6bd4` rather than the older
+  `3c0094d9d590e6c8cb2e30a5226bbe1e4ccbebe8` — both 5190 bytes, and the difference between them is the
+  single `actions/checkout` step. The countable claim that survives either pinning is that each repository
+  carries **exactly one** caller of one commit-pinned org revision, not the value of that revision. Those tips move constantly; re-derive both halves with
   `git -C <repo> ls-remote --heads https://github.com/zarc-labs/<repo>` and
   `git -C <repo> grep -n "zarc-labs/.github" origin/main -- .github/workflows`. This pass has direct
   evidence of the decay beside its own line: a local `origin/main` ref for ZARC named
@@ -56,9 +61,16 @@ This repository holds the organization profile and community information. Organi
   workflow; it had been overtaken by the adoption recorded in [README.md](README.md).
 - The shared workflow's own `actions/checkout` pin was aligned to the estate revision
   (`3d3c42e5aac5ba805825da76410c181273ba90b1`, v7.0.1) on this branch. Consumers are unaffected until
-  each caller is re-pinned to a revision at or after it, because `c274b6b4…` is immutable; that re-pin is
-  three changes in three other repositories and is recorded as outstanding, not done. See
-  [README.md](README.md).
+  each caller is re-pinned to a revision at or after it, because `c274b6b4…` is immutable; that re-pin was
+  recorded here as outstanding, not done. **That limb is now closed, and the sentence above is the claim as
+  of 2026-12-21 rather than a current-state statement.** Re-measured 2026-12-22 against each repository's
+  live `main` tip read with `git ls-remote --heads`, all three callers delegate to
+  `bdde780e70b84889f577b91e06fbb768715ab2cb` — ZARC `b4b5377a581ea8c3efc3fcb6d2bddc6450350cb0`,
+  ZARC-Studio `7154e7d8…`, OAIF `ecc57329…` — so the checkout alignment is now reached by execution rather
+  than waiting on a re-pin. The three tips move constantly and are stale by the act of publishing them;
+  re-derive the whole set with
+  `git -C <repo> ls-remote --heads https://github.com/zarc-labs/<repo>` plus a grep for
+  `shared-free-quality-review.yml@[0-9a-f]{40}` in each caller. See [README.md](README.md).
 - **The branch model is not a fact this file can hold, and two "corrections" of it in one day prove it.**
   An earlier pass here recorded `main` == `pre-main` in all three product repositories; the next pass
   retracted that and published six SHAs in which each pair diverged; a third pass then recorded that
