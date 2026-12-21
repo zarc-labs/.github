@@ -36,7 +36,27 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately through the repository's [private advisory channel](https://github.com/zarc-labs/.github/security/advisories/new), which is visible only to the maintainers, or through [GitHub abuse reporting](https://github.com/contact/report-abuse). Use the advisory channel when the complaint does not concern the maintainers; use GitHub abuse reporting, which is independent of this project, when it does, or when the advisory channel is not enabled. Include the people involved, what happened, when it happened, and any supporting material. Do not post confidential complaints in public issues. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately through the
+repository's [private-vulnerability-reporting route for this repository](https://github.com/zarc-labs/.github/security/advisories/new),
+or through [GitHub abuse reporting](https://github.com/contact/report-abuse). Use the private route when
+the complaint does not concern the maintainers; use GitHub abuse reporting, which is independent of this
+project, when it does, or when a private route is unavailable. Include the people involved, what happened,
+when it happened, and any supporting material. Do not post confidential complaints in public issues. All
+complaints will be reviewed and investigated promptly and fairly.
+
+Two limits on the private route, measured 2026-12-21 and stated because the earlier text here was wrong
+about them. It claimed a report filed at this URL is "visible only to the maintainers". Private reporting
+is in fact enabled on all four repositories (`gh api repos/zarc-labs/<repo>/private-vulnerability-reporting`
+returns `{"enabled":true}` for ZARC, ZARC-Studio, OAIF and `.github`), but a report reaches the
+**administrators of the repository it was filed against**, not an organization team by name. Measured with
+`gh api orgs/zarc-labs/teams/maintainers/repos --jq '.[].name'`, the `maintainers` team is granted on ZARC,
+ZARC-Studio and OAIF **only** — it has no grant on this repository — so a conduct report filed at the URL
+above is visible to the repository owner rather than to "the maintainers". With one organization member and
+one team member (`gh api orgs/zarc-labs/members --jq length` and
+`gh api orgs/zarc-labs/teams/maintainers/members --jq length`, both `1`), the practical audience is a single
+person either way, and no report is lost; the description, not the delivery, is what is being corrected.
+Granting the `maintainers` team access to this repository so the stated routing becomes true is an
+organization-administration act reserved to the owner and is deliberately not attempted here.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
