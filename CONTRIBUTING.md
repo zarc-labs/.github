@@ -39,6 +39,21 @@ This repository holds the organization profile and community information. Organi
   nonetheless tree-identical
   (`eedbcb6a1e69b5ecd0305c403b9d71c01ad08918`, 0-file diff) because `main`'s last three commits are merges
   of `pre-main`; ZARC and OAIF diverge in content.
+- **Second correction, 2026-12-21T16:31Z.** Every tip named in the two bullets above had already moved
+  by the time this file was next read, which is the argument for stopping here. Re-measured with
+  `git -C <repo> ls-remote --heads origin`: **ZARC** `main` and `pre-main` are both
+  `deeba11b6c8b98395dc085461146a33018855e3a`, so the `da179a54` / `ae50daa6` pair above is a
+  superseded snapshot and the divergence it asserted for ZARC no longer holds; **ZARC-Studio** has
+  exactly one remote head, `main` `e9f31ea616313d185b40e2123490ecac05ac7633` — its `pre-main` branch
+  no longer exists on the remote, so the "two tips are tree-identical" statement is void rather than
+  merely stale; **OAIF** `main` `6724cbacfdce9e04fba6f257abe58d9b85117a29` and `pre-main`
+  `401c0361f35ea9be7c7eb482511a5c5bd1e07b73` diverge, with `pre-main` still a live campaign's
+  integration base. **This repository** carried a `pre-main` identical to `main` at
+  `0e11e3dd404d707ffb73010894253dd1145048d5`; it was deleted as a stale duplicate on 2026-12-21, so
+  the profile repository is single-trunk like ZARC-Studio. Consequence for contributors: the bullets
+  above are retained as dated snapshots of what was measured then, not as the current branch model,
+  and no future pass should transcribe a branch tip into this file without also stating the
+  re-derive command in the same sentence.
 - SPDX license-header coverage on workflow files is **complete in all four repositories**, re-measured 2026-12-21 by reading every workflow file at `main` and testing its first lines for `SPDX-License-Identifier:`: ZARC **59 of 59**, ZARC-Studio **27 of 27**, this repository **1 of 1**, and OAIF **7 of 7**. OAIF's workflow set grew from 3 files to 7 since the 2026-12-20 pass that recorded "OAIF 3 of 3" — coverage stayed complete across the growth, so the earlier gap (1 of 3) remains closed. The identifier split carried forward from that pass, **not** re-measured here: `Apache-2.0` in ZARC-Studio, OAIF and this repository; ZARC's set is `MIT` in 58 of 59 files, its `shared-free-quality-review.yml` caller being the single `Apache-2.0` exception, so the divergence is within ZARC's own set rather than a gap in OAIF. Neither is a defect owned by this repository: header coverage is repository-local. Follow each repository's own licensing policy when adding headers; do not assume one identifier applies estate-wide.
 
 ## Security
