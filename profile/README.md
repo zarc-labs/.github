@@ -6,7 +6,7 @@ ZARC Labs develops public engineering projects for software-defined vehicles (SD
 
 | Project | Purpose | Start here |
 | --- | --- | --- |
-| [ZARC](https://github.com/zarc-labs/ZARC) | Vendor-neutral automotive engineering evidence exchange, portable runtime development and verification | [Engineering portal](https://zarc-labs.github.io/ZARC/) · [5.0.0 requirements](https://github.com/zarc-labs/ZARC/tree/main/docs/requirements/5.0.0) · [Architecture](https://github.com/zarc-labs/ZARC/tree/main/docs/architecture/5.0.0) |
+| [ZARC](https://github.com/zarc-labs/ZARC) | Vendor-neutral automotive engineering evidence exchange, portable runtime development and verification | [Engineering portal](https://zarc-labs.github.io/ZARC/) · [Requirements](https://github.com/zarc-labs/ZARC/tree/main/docs/requirements) · [Architecture](https://github.com/zarc-labs/ZARC/tree/main/docs/architecture) |
 | [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | Local-first visual vehicle engineering, synthetic vehicle simulation, signal analysis and extension development | [Getting started](https://github.com/zarc-labs/ZARC-Studio#readme) · [Feature status](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/feature-status.md) · [Architecture](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/architecture.md) |
 | [OAIF](https://github.com/zarc-labs/OAIF) | Proposed vendor-neutral automotive interface specifications and independently executable conformance contracts | [Project overview](https://github.com/zarc-labs/OAIF#readme) · [Experimental review candidate (MIT, pinned revision)](https://github.com/zarc-labs/OAIF/blob/9040bd3f0000dbefe908f42ac562205a54b2f9c0/candidates/0.1.0-candidate.1/README.md) |
 
