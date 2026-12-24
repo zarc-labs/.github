@@ -20,12 +20,41 @@ file differ.
 
 | File | ZARC | ZARC-Studio | OAIF |
 | --- | --- | --- | --- |
-| `CONTRIBUTING.md` | `94e29c1` | `336ba04` | `4d538b2` |
-| `SECURITY.md` | `162aba9` | `0ed4b86` | `65f6be3` |
-| `CODE_OF_CONDUCT.md` | `a7fcdbd` | `4566a40` | `944a88f` |
+| `CONTRIBUTING.md` | re-derive | re-derive | re-derive |
+| `SECURITY.md` | re-derive | re-derive | re-derive |
+| `CODE_OF_CONDUCT.md` | re-derive | re-derive | re-derive |
 
-The three project digests above are stable to record because this repository does not edit those files;
-re-derive any of them with `gh api repos/zarc-labs/<repo>/contents/<file>?ref=main --jq .sha`.
+**This grid deliberately carries no stored digests, and the reason is measured rather than asserted.** It
+used to publish nine short blob SHAs and the sentence "the three project digests above are stable to record
+because this repository does not edit those files". Re-derived 2026-12-24 with that section's own command,
+**5 of the 9 cells no longer matched the blob at `main`** — the record of what the previous revision
+published, kept here as a dated sibling so the correction history stays readable, not as a current value:
+
+| File | Repository | published value | live at `main` 2026-12-24 | matched? |
+| --- | --- | --- | --- | --- |
+| `CONTRIBUTING.md` | ZARC | `94e29c1` | `9d678cd9f128d53f7e67d812dbb3a1c8a74a7188` | **no** |
+| `SECURITY.md` | ZARC | `162aba9` | `0d1e7390c36ccee1c6c8e30964174ad7106560fa` | **no** |
+| `CODE_OF_CONDUCT.md` | ZARC | `a7fcdbd` | `a7fcdbdfe61eb75dca62740a81f898e39c886fde` | yes |
+| `CONTRIBUTING.md` | ZARC-Studio | `336ba04` | `40955b12d357119caece68babf8fca4b3b767343` | **no** |
+| `SECURITY.md` | ZARC-Studio | `0ed4b86` | `0ed4b86024e2fc6f4a914c272f674eabc8082b13` | yes |
+| `CODE_OF_CONDUCT.md` | ZARC-Studio | `4566a40` | `4566a404b225e41b25f80e1bd156e77bce50f09e` | yes |
+| `CONTRIBUTING.md` | OAIF | `4d538b2` | `495575ab358ded42765c6201bcd05f104deddc98` | **no** |
+| `SECURITY.md` | OAIF | `65f6be3` | `d2026628d4986c4e160b4463557b3cb492f6ea03` | **no** |
+| `CODE_OF_CONDUCT.md` | OAIF | `944a88f` | `944a88fc0f489ca4552e15b9bde05e5a0e58566b` | yes |
+
+The stability premise was wrong on both halves of its own wording: the digests were properties of moving
+branch tips, and the files move because the product repositories **do** edit them — five of the nine blobs
+changed on `main` in the three days between the two reads (this pass did not open those commits, so it
+records that they moved, not who moved them). The four cells that still matched are not a vindication
+of the method; an undecayed snapshot is still a snapshot, and a short prefix cannot be compared with a full
+SHA without a rule for which one wins. What this section publishes instead is the probe: re-derive any one
+cell with `gh api repos/zarc-labs/<repo>/contents/<file>?ref=main --jq .sha`, or all nine with
+`for f in CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md; do for r in ZARC ZARC-Studio OAIF; do printf '%-12s %-19s ' "$r" "$f"; gh api "repos/zarc-labs/$r/contents/$f?ref=main" --jq .sha; done; done`.
+Two claims survive that change and both are inequalities rather than stored values: all three product
+repositories **carry** their own copy of each of the three files (the loop above returns a blob for all
+nine reads, re-run 2026-12-24), and none of those nine is byte-identical to this repository's copy —
+re-confirmed 2026-12-24 by reading both sides with the same command on `zarc-labs/.github` and comparing,
+never by storing either digest here.
 
 **This table deliberately carries no column for this repository's own copies.** A digest of a file in
 the same document that quotes it stales on the next edit to either one, so it is not a fact that can be
