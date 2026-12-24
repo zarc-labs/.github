@@ -42,6 +42,15 @@ published, kept here as a dated sibling so the correction history stays readable
 | `SECURITY.md` | OAIF | `65f6be3` | `d2026628d4986c4e160b4463557b3cb492f6ea03` | **no** |
 | `CODE_OF_CONDUCT.md` | OAIF | `944a88f` | `944a88fc0f489ca4552e15b9bde05e5a0e58566b` | yes |
 
+**One cell in that table had already moved before this page was published.** Re-running the printed
+nine-cell loop in the merged tree at 2026-12-24T22:48Z returned the eight other values unchanged and
+ZARC `CONTRIBUTING.md` as `115e2651b995244ea745ef6b8cf60e83fbec983b`, not `9d678cd9f128…`: ZARC commit
+`0020f98703aa4b9850fdccbd03a377af6d08818f` — "docs(contributing): state the branch-protection and ruleset
+enforcement the platform actually applies", committed 2026-12-24T18:21:50Z — replaced that blob hours after
+the morning read the table records. The fourth column is therefore a dated observation about one revision,
+not a live value, and a reader who needs the current blob runs the loop; the mismatch is kept visible here
+rather than quietly refreshed, because a table that only ever shows matching cells proves nothing.
+
 The stability premise was wrong on both halves of its own wording: the digests were properties of moving
 branch tips, and the files move because the product repositories **do** edit them — five of the nine blobs
 changed on `main` in the three days between the two reads (this pass did not open those commits, so it
