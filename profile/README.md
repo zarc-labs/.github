@@ -30,6 +30,19 @@ We welcome automotive manufacturers, suppliers, semiconductor vendors, research 
 
 Start with the [ZARC contribution guide](https://github.com/zarc-labs/ZARC/blob/main/CONTRIBUTING.md), [ZARC issues](https://github.com/zarc-labs/ZARC/issues), [ZARC Studio issues](https://github.com/zarc-labs/ZARC-Studio/issues) or [OAIF issues](https://github.com/zarc-labs/OAIF/issues).
 
+### Intake surface per repository (measured, and deliberately not harmonised from here)
+
+The support path differs per repository, and until now that difference was nowhere written down — a contributor discovered it by landing on an absent form. Re-measured 2026-12-24, one read per row, with `gh api repos/zarc-labs/<repo> --jq '[.has_issues,.has_discussions]|@tsv'`, `gh api "repos/zarc-labs/<repo>/contents/.github/ISSUE_TEMPLATE?ref=main" --jq '[.[].name]|join(", ")'` and `gh api repos/zarc-labs/<repo>/private-vulnerability-reporting --jq .enabled`:
+
+| Repository | Issues | Discussions | `.github/ISSUE_TEMPLATE/` at `main` | Private vulnerability reporting | Published surface |
+| --- | --- | --- | --- | --- | --- |
+| ZARC | enabled | **enabled** | `bug-report.md`, `config.yml`, `feature-request.md` | enabled | `https://zarc-labs.github.io/ZARC/` (200) |
+| ZARC-Studio | enabled | **enabled** | `bug-report.md`, `feature-request.md` — **no `config.yml`** | enabled | `https://zarc-labs.github.io/ZARC-Studio/` (200) |
+| OAIF | enabled | **disabled** | `bug-report.yml`, `conformance-claim.yml`, `specification-question.yml` — **no `config.yml`** | enabled | `https://zarc-labs.github.io/OAIF/` (200) |
+| `.github` (this repository) | enabled | **disabled** | `config.yml`, `org-profile.md` | enabled | none — this repository publishes no Pages site |
+
+Two asymmetries are real and are recorded rather than papered over. First, **only ZARC ships an issue-template `config.yml`**, so ZARC's new-issue page can redirect a reporter to a chosen destination while Studio's and OAIF's list only their own templates; adding the missing `config.yml` files is an edit to `.github/ISSUE_TEMPLATE/` **inside those repositories**, which this repository does not own and no page here can create. Second, **OAIF and this repository have Discussions disabled** while ZARC and ZARC-Studio have it enabled; OAIF's documented question route is its `specification-question.yml` template and its issue tracker, so the row above records a route that exists rather than asserting one that does not. Turning Discussions on for OAIF is a repository-setting act that creates a public surface requiring moderation, and the organization measured 2026-12-24 has **1** member and one closed team with **1** member — so this pass did not enable it, and no contact route was invented in its place. Re-run the three commands above instead of trusting this table; every cell is platform state that an owner can change without a commit.
+
 Organization-wide matters use this profile repository: [contributing guide](../CONTRIBUTING.md) · [security reporting routes](../SECURITY.md).
 
 ## Organization structure and shared engineering status
