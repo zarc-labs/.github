@@ -149,6 +149,16 @@ def line_of(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
+def printed_at(text: str, needle: str) -> str:
+    """Where a citation token is printed, or `line ?` when only a longer form of it appears.
+
+    A bare `:7` anchor can be published as `path:7` instead, in which case the exact
+    backtick-bracketed form is absent; the gap still has to be reported with a usable location.
+    """
+    hits = occurrences(text, needle)
+    return f"line {line_of(text, hits[0])}" if hits else "line ?"
+
+
 # --------------------------------------------------------------------------------------
 # HTTP layer
 # --------------------------------------------------------------------------------------
@@ -356,20 +366,17 @@ def consistency(register: dict, sources: dict[str, str]) -> list[str]:
                     reg_pairs.add((e["path"], a))
         doc_ids, doc_anchors, doc_pairs = citation_tokens(text)
         for missing in sorted(doc_ids - reg_ids):
-            at = occurrences(text, missing)
-            errors.append(f"{source}:{line_of(text, at[0])}: 40-hex object id {missing} is cited in the "
-                          "document but carried by no register entry, so it would never be resolved")
+            errors.append(f"{source} ({printed_at(text, missing)}): 40-hex object id {missing} is cited "
+                          "in the document but carried by no register entry, so it would never be resolved")
         for path, anchor in sorted(doc_pairs - reg_pairs):
-            at = occurrences(text, f"`{path}:{anchor}`")
-            errors.append(f"{source}:{line_of(text, at[0])}: citation `{path}:{anchor}` is published in "
-                          "the document but carried by no register entry")
+            errors.append(f"{source} ({printed_at(text, '`' + path + ':' + anchor)}): citation "
+                          f"`{path}:{anchor}` is published in the document but carried by no register entry")
         for anchor in sorted(doc_anchors - reg_anchors):
             # A bare `:N` continues the nearest preceding path; the register must carry it under
             # whichever file the prose is anchoring, so an unlisted bare anchor is still a gap.
             if anchor not in reg_anchors and not any(a == anchor for _p, a in reg_pairs):
-                at = occurrences(text, f"`:{anchor}`")
-                errors.append(f"{source}:{line_of(text, at[0])}: line anchor `:{anchor}` is published in "
-                              "the document but carried by no register entry")
+                errors.append(f"{source} ({printed_at(text, '`:' + anchor)}): line anchor `:{anchor}` is "
+                              "published in the document but carried by no register entry")
     return errors
 
 
