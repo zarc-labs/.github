@@ -1,0 +1,613 @@
+{
+  "schema": 1,
+  "title": "Citation register for the organisation security documents",
+  "purpose": [
+    "This file is the input to scripts/check-security-citations.py. Each entry states one thing the",
+    "security documents assert about a Git object or a platform setting, in the form a check can act on:",
+    "resolve this path at this revision, expect this blob digest and byte size, expect these line anchors",
+    "inside the resolved file, expect this wording on those lines, or expect this wording to be absent.",
+    "",
+    "It is deliberately a register of assertions, not a second copy of the prose. SECURITY.md stays the",
+    "document a reporter reads; this file exists so that every object identifier and every path:line",
+    "anchor printed there is resolved against the platform instead of being re-read by hand each pass.",
+    "",
+    "Two mechanical rules bind the two files together, both enforced offline by the check:",
+    "  1. every token an entry asserts (path, revision, blob, size, anchor, quotation) must be printed",
+    "     together inside CO_OCCURRENCE_WINDOW characters in the named source document, so this register",
+    "     cannot pair a real path with an unrelated real revision or invent a quotation;",
+    "  2. every 40-hex object id and every `path:line` anchor appearing in those documents must be carried",
+    "     by an entry here, so a citation added to prose without being verified fails the build instead of",
+    "     passing it. Without rule 2 a green run would prove nothing, because a narrowing reader would",
+    "     check a shrinking set and report success."
+  ],
+  "documents": [
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "semantics": {
+    "anchors": "A line anchor passes when the end line is within the resolved file's line count.",
+    "quotes": "A quote passes when the normalised literal (markdown decoration, unicode punctuation, case and whitespace folded) occurs in a paragraph that intersects the cited line range. The cited files hard-wrap sentences, so a quoted sentence may span several physical lines.",
+    "forbidden": "A forbidden literal fails the entry when it DOES occur in the resolved file: it records a retraction the row publishes, such as wording the document says the file no longer contains.",
+    "revision_kind": "tip means the prose presents the identifier as the branch head, so the check also reports whether it still is; pinned means the prose presents it as a read target only, which cannot decay.",
+    "blocking": "false marks an assertion about unpinned or owner-controlled state (a branch name, a platform setting). Those are reported in the run summary and never gate it, because turning an owner setting off is not a dead citation.",
+    "advisory_kinds": [
+      "file-at-branch",
+      "platform-route"
+    ]
+  },
+  "entries": [
+    {
+      "id": "zarc-route-at-5bb8aab0c",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC",
+      "path": "SECURITY.md",
+      "revision": "5bb8aab0c5f5f17c10d768faec03ca9a0db5c258",
+      "revision_kind": "tip",
+      "blob": "0d1e7390c36ccee1c6c8e30964174ad7106560fa",
+      "size": 3262,
+      "anchors": [
+        "3"
+      ],
+      "quotes": [
+        {
+          "anchor": "3",
+          "text": "private vulnerability reporting"
+        }
+      ],
+      "blocking": true,
+      "note": "The ZARC row's route: the org table publishes this blob digest at this tip and says line 3 names private vulnerability reporting."
+    },
+    {
+      "id": "zarc-route-at-13d088773",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC",
+      "path": "SECURITY.md",
+      "revision": "13d08877362038751c19d36312524d0fb9ac77a5",
+      "revision_kind": "tip",
+      "blob": "0d1e7390c36ccee1c6c8e30964174ad7106560fa",
+      "size": 3262,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "The wave-8 re-read: the branch moved to this tip while the cited blob did not."
+    },
+    {
+      "id": "zarc-response-window-at-ef19e169e",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC",
+      "path": "SECURITY.md",
+      "revision": "ef19e169e58152ed09201f081409e230d16c466f",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "19-20"
+      ],
+      "quotes": [
+        {
+          "anchor": "19-20",
+          "text": "within 7 days"
+        },
+        {
+          "anchor": "19-20",
+          "text": "within 14 days of acknowledgement"
+        }
+      ],
+      "blocking": true,
+      "note": "The scope note's only published response-time commitment for ZARC, cited at its own read target rather than at main."
+    },
+    {
+      "id": "studio-route-at-ac11ad22",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC-Studio",
+      "path": "SECURITY.md",
+      "revision": "ac11ad22c35988fc82854969e57e637840e976ec",
+      "revision_kind": "tip",
+      "blob": "17ee715667d80f86b654d7a3fab242c633158445",
+      "size": 3026,
+      "anchors": [
+        "15-17",
+        "15",
+        "37",
+        "43"
+      ],
+      "quotes": [
+        {
+          "anchor": "37",
+          "text": "security@zarc-labs.org"
+        },
+        {
+          "anchor": "37",
+          "text": "was never registered, so mail to it was undeliverable"
+        }
+      ],
+      "blocking": true,
+      "note": "The Studio row's live-tip citation: the route at 15-17, and the quoted-and-withdrawn mailbox confined to line 37, which is the whole basis for the org row naming PVR instead of deferring to a contact address."
+    },
+    {
+      "id": "studio-route-at-fd5344df",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC-Studio",
+      "path": "SECURITY.md",
+      "revision": "fd5344dfb916f3831a73af90533fa5411f4d04de",
+      "revision_kind": "tip",
+      "blob": "17ee715667d80f86b654d7a3fab242c633158445",
+      "size": 3026,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "The earlier same-day tip label that had already moved by the next read."
+    },
+    {
+      "id": "studio-ack-at-2f1dea0e3",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC-Studio",
+      "path": "SECURITY.md",
+      "revision": "2f1dea0e31df0c1d6704b2939efe441c762eb8b8",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "21"
+      ],
+      "quotes": [
+        {
+          "anchor": "21",
+          "text": "acknowledgment within 5 business days"
+        }
+      ],
+      "blocking": true,
+      "note": "The scope note's Studio commitment, cited at its own read target."
+    },
+    {
+      "id": "studio-ack-at-54d0dfa9",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "ZARC-Studio",
+      "path": "SECURITY.md",
+      "revision": "54d0dfa9714883b24dfa772be878964a85f49b94",
+      "revision_kind": "pinned",
+      "blob": "17ee715667d80f86b654d7a3fab242c633158445",
+      "size": 3026,
+      "anchors": [
+        "43"
+      ],
+      "quotes": [],
+      "blocking": true,
+      "note": "The Studio commit that landed the intake rewrite this row now routes to; the row cites it as an ancestor of main. Only the blob digest and the :43 line range are welded to the full 40-hex id in prose, so those are what this entry asserts; the acknowledgment wording itself is asserted against 2f1dea0e3 and against the live tip."
+    },
+    {
+      "id": "studio-superseded-blob",
+      "source": "SECURITY.md",
+      "asserts": "blob-object",
+      "repo": "ZARC-Studio",
+      "path": null,
+      "revision": null,
+      "blob": "0ed4b86024e2fc6f4a914c272f674eabc8082b13",
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "The digest the org table published before the correction. It survives in the row as a dated sibling, so it must still be a real object in that repository."
+    },
+    {
+      "id": "oaif-route-at-9cc979659",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "OAIF",
+      "path": "SECURITY.md",
+      "revision": "9cc979659c377c3f7d3b54cdcd5ba513a334c81a",
+      "revision_kind": "tip",
+      "blob": "d2026628d4986c4e160b4463557b3cb492f6ea03",
+      "size": 8695,
+      "anchors": [
+        "5-6",
+        "9",
+        "13",
+        "17-18",
+        "24",
+        "27",
+        "34"
+      ],
+      "quotes": [
+        {
+          "anchor": "5-6",
+          "text": "report suspected vulnerabilities privately through this repository's private vulnerability reporting intake"
+        },
+        {
+          "anchor": "9",
+          "text": "That intake exists; this sentence is no longer written as a condition."
+        },
+        {
+          "anchor": "13",
+          "text": "gh api repos/zarc-labs/OAIF/private-vulnerability-reporting --jq .enabled"
+        },
+        {
+          "anchor": "17-18",
+          "text": "Re-run that exact command before relying on this section"
+        },
+        {
+          "anchor": "24",
+          "text": "There is no published private contact fallback"
+        },
+        {
+          "anchor": "27",
+          "text": "published contact channel"
+        },
+        {
+          "anchor": "27",
+          "text": "No such channel exists"
+        },
+        {
+          "anchor": "34",
+          "text": "@zarc-labs/maintainers"
+        }
+      ],
+      "forbidden": [
+        "if available",
+        "mailto"
+      ],
+      "blocking": true,
+      "note": "The OAIF row in full: every :N anchor the row quotes, plus the two retractions the row publishes (the conditional 'if available' wording and any mailto fallback) asserted as genuinely absent from the resolved blob."
+    },
+    {
+      "id": "oaif-route-at-4fb9b6b05",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "OAIF",
+      "path": "SECURITY.md",
+      "revision": "4fb9b6b05e95464c8542912b6ef2899359b55d00",
+      "revision_kind": "tip",
+      "blob": "d2026628d4986c4e160b4463557b3cb492f6ea03",
+      "size": 8695,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "The wave-8 re-read: OAIF main had moved again within the same day while the blob held."
+    },
+    {
+      "id": "oaif-security-sla-at-218016593",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "OAIF",
+      "path": "SECURITY.md",
+      "revision": "218016593978b1a4df7473725c13edd7ff1b1425",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "96",
+        "126"
+      ],
+      "quotes": [
+        {
+          "anchor": "126",
+          "text": "no mailbox, no on-call role"
+        }
+      ],
+      "blocking": true,
+      "note": "The scope note's OAIF limbs: no SLA is asserted, and no mailbox, on-call role or escalation exists in its tree."
+    },
+    {
+      "id": "oaif-release-gates-at-218016593",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "OAIF",
+      "path": "governance/release-gates.json",
+      "revision": "218016593978b1a4df7473725c13edd7ff1b1425",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "19",
+        "22"
+      ],
+      "quotes": [
+        {
+          "anchor": "19",
+          "text": "NOT_RUN"
+        },
+        {
+          "anchor": "22",
+          "text": "NOT_GRANTED"
+        }
+      ],
+      "blocking": true,
+      "note": "The one estate-wide qualification claim the security document cites directly. The register quotes the values rather than the prose's rendering of them: OAIF stores \"production_qualification\": \"NOT_RUN\" while SECURITY.md prints production_qualification: \"NOT_RUN\", eliding the key's JSON quotes."
+    },
+    {
+      "id": "oaif-old-main-eb13d1b5",
+      "source": "SECURITY.md",
+      "asserts": "commit-object",
+      "repo": "OAIF",
+      "path": null,
+      "revision": "eb13d1b58255692efd59f9bc05216fd3713722ec",
+      "commit": "eb13d1b58255692efd59f9bc05216fd3713722ec",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "The tip the superseded OAIF row measured against; the row says so, so the commit has to exist."
+    },
+    {
+      "id": "oaif-deleted-governance-md",
+      "source": "SECURITY.md",
+      "asserts": "removed-at-commit",
+      "repo": "OAIF",
+      "path": "GOVERNANCE.md",
+      "revision": "7a9e9f7bf3e3c844298616bdeced7d6e1c4a10ac",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "X2-025's dead citation: the routing table once linked a governance draft. The row now attributes its removal to this commit, so this entry verifies that the attributed commit really does record the removal, rather than leaving the attribution uncheckable."
+    },
+    {
+      "id": "oaif-deleted-draft-c-binding",
+      "source": "SECURITY.md",
+      "asserts": "removed-at-commit",
+      "repo": "OAIF",
+      "path": "docs/draft-c-binding.md",
+      "revision": "7a9e9f7bf3e3c844298616bdeced7d6e1c4a10ac",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "One of the deleted drafts the re-verification section names as removed by this commit."
+    },
+    {
+      "id": "oaif-deleted-draft-conformance-guide",
+      "source": "SECURITY.md",
+      "asserts": "removed-at-commit",
+      "repo": "OAIF",
+      "path": "docs/draft-conformance-guide.md",
+      "revision": "7a9e9f7bf3e3c844298616bdeced7d6e1c4a10ac",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "One of the deleted drafts the re-verification section names as removed by this commit."
+    },
+    {
+      "id": "oaif-deleted-draft-consumer-adoption",
+      "source": "SECURITY.md",
+      "asserts": "removed-at-commit",
+      "repo": "OAIF",
+      "path": "docs/draft-consumer-adoption.md",
+      "revision": "7a9e9f7bf3e3c844298616bdeced7d6e1c4a10ac",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "One of the deleted drafts the re-verification section names as removed by this commit."
+    },
+    {
+      "id": "oaif-deleted-authority-index",
+      "source": "SECURITY.md",
+      "asserts": "removed-at-commit",
+      "repo": "OAIF",
+      "path": "governance/authority-index.json",
+      "revision": "7a9e9f7bf3e3c844298616bdeced7d6e1c4a10ac",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "One of the deleted governance records the re-verification section names as removed by this commit."
+    },
+    {
+      "id": "local-contributing",
+      "source": "SECURITY.md",
+      "asserts": "local-file",
+      "repo": ".github",
+      "path": "CONTRIBUTING.md",
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "Relative link from the routing table's audience sentence."
+    },
+    {
+      "id": "local-readme",
+      "source": "SECURITY.md",
+      "asserts": "local-file",
+      "repo": ".github",
+      "path": "README.md",
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "Relative link from the rows that hand the reader the owner-scope record."
+    },
+    {
+      "id": "local-code-of-conduct-audience",
+      "source": "SECURITY.md",
+      "asserts": "local-file",
+      "repo": ".github",
+      "path": "CODE_OF_CONDUCT.md",
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "47-59"
+      ],
+      "quotes": [],
+      "blocking": true,
+      "note": "The audience sentence SECURITY.md inherits, cited by line range."
+    },
+    {
+      "id": "local-org-profile-template",
+      "source": "SECURITY.md",
+      "asserts": "local-file",
+      "repo": ".github",
+      "path": ".github/ISSUE_TEMPLATE/org-profile.md",
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "31-32",
+        "29-30"
+      ],
+      "quotes": [
+        {
+          "anchor": "31-32",
+          "text": "This is not a security vulnerability (those use the routes in SECURITY.md)"
+        }
+      ],
+      "blocking": true,
+      "note": "The scope note's claim that the security/intake separation is a required checkbox on the org-wide template."
+    },
+    {
+      "id": "local-issue-config",
+      "source": "SECURITY.md",
+      "asserts": "local-file",
+      "repo": ".github",
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "1"
+      ],
+      "quotes": [
+        {
+          "anchor": "1",
+          "text": "blank_issues_enabled: true"
+        }
+      ],
+      "blocking": true,
+      "note": "The claim that nothing rejects a mixed submission, because blank issues remain enabled."
+    },
+    {
+      "id": "local-advisory-workflow",
+      "source": "SECURITY.md",
+      "asserts": "local-file",
+      "repo": ".github",
+      "path": ".github/workflows/shared-free-quality-review.yml",
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "note": "The OAIF row names this file as the organisation's only workflow when it records that no citation check exists."
+    },
+    {
+      "id": "route-zarc-pvr",
+      "source": "SECURITY.md",
+      "asserts": "platform-route",
+      "repo": "ZARC",
+      "path": null,
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "The document publishes the probe command beside the figure precisely because this is an owner setting; the check reports the current value every run."
+    },
+    {
+      "id": "route-oaif-pvr",
+      "source": "SECURITY.md",
+      "asserts": "platform-route",
+      "repo": "OAIF",
+      "path": null,
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "As above for the OAIF row."
+    },
+    {
+      "id": "route-dotgithub-pvr",
+      "source": "SECURITY.md",
+      "asserts": "platform-route",
+      "repo": ".github",
+      "path": null,
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "As above for the profile repository row."
+    },
+    {
+      "id": "branch-zarc-security",
+      "source": "SECURITY.md",
+      "asserts": "file-at-branch",
+      "repo": "ZARC",
+      "path": "SECURITY.md",
+      "revision": "main",
+      "revision_kind": "branch",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "The hyperlink a reporter actually clicks. Branch names are not pinned, so this is reported rather than gated; it is the entry that would catch a deleted file behind a still-rendering link."
+    },
+    {
+      "id": "branch-studio-security",
+      "source": "SECURITY.md",
+      "asserts": "file-at-branch",
+      "repo": "ZARC-Studio",
+      "path": "SECURITY.md",
+      "revision": "main",
+      "revision_kind": "branch",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "As above for the Studio row's link."
+    },
+    {
+      "id": "branch-oaif-security",
+      "source": "SECURITY.md",
+      "asserts": "file-at-branch",
+      "repo": "OAIF",
+      "path": "SECURITY.md",
+      "revision": "main",
+      "revision_kind": "branch",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "As above for the OAIF row's link."
+    }
+  ]
+}
