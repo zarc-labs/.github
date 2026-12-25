@@ -82,12 +82,24 @@ one correct. Re-derive any row with
 
 ## Verification model
 
-This repository hosts one workflow: `.github/workflows/shared-free-quality-review.yml`, a read-only
-advisory quality check. Measured at `main` on 2026-12-21, `.github/workflows/` contains that single file
+This repository hosted one workflow until 2026-12-25: `.github/workflows/shared-free-quality-review.yml`, a
+read-only advisory quality check. Measured at `main` on 2026-12-21, `.github/workflows/` contained that single
+file
 (5190 bytes; blob `3c0094d9d590e6c8cb2e30a5226bbe1e4ccbebe8` before the pin bump described below,
 `20baec94ce2f162b48da88817e9a4442ff3f6bd4` after it — same byte length, since only the 40-hex revision
 in one `uses:` line changed). Re-derive with
 `gh api repos/zarc-labs/.github/contents/.github/workflows/shared-free-quality-review.yml?ref=main --jq '{sha,size}'.
+**Superseded 2026-12-25 by the pass that closed X2-025: the directory now carries two workflows.** The second is
+`.github/workflows/security-citation-integrity.yml`, which runs `scripts/check-security-citations.py` against
+`security/citations.json` to resolve every path, revision, blob digest, byte size, line anchor and quotation
+that [SECURITY.md](SECURITY.md) publishes — read-only `GET` requests, `permissions: contents: read`, checkout
+with `persist-credentials: false`, and the only file written is the job summary. Its trigger set is the opposite
+of the advisory workflow's: `push` to `main` and `pull_request` against `main`, both path-filtered to the five
+files it gates, a weekly `schedule`, and `workflow_dispatch`; it declares **no** `workflow_call`, so no other
+repository can invoke it and nothing published here changes another repository's verdict on its account.
+Re-derive the directory listing with
+`gh api repos/zarc-labs/.github/contents/.github/workflows?ref=main --jq '[.[] | {name, sha, size}]'` and read
+the trigger list from the file itself rather than from this sentence.
 The Actions API also lists a second entry,
 "One-time verified merged branch cleanup", whose file no longer exists in any branch tree; that entry is
 leftover workflow metadata, not a published workflow, and the same lingering-entry effect is
