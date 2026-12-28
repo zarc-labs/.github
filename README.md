@@ -368,3 +368,58 @@ has decayed; a number in this repository without such a command beside it should
 unverified. Statements about modal, certification or intent states ("advisory precisely so that",
 "remains an open scope question") have no measurable referent, are neither true nor false as recorded,
 and were deliberately left unedited rather than reworded.
+
+## Dated correction 2026-12-28 — OAIF is at 6.0.0 and no freeze manifest path in this file resolves
+
+This file's OAIF-facing passages describe the estate at 2026-12-21/22/24 revisions and are kept
+unchanged above as dated observations. Two of their present-tense limbs no longer hold, and the
+commands below are the claim:
+
+- **`OAIF`'s published release is 6.0.0, not 2.0.0, 3.0.0 or 4.0.0.** Re-read 2026-12-28:
+  `gh api repos/zarc-labs/OAIF/contents/VERSION?ref=main` is the 6-byte blob `6.0.0`, `main` is
+  `8db91c4f068f02be5e23f890462ee686e042eb05` with tree `2118c0bc6ff61712f27c89dd71e4e1429db40672`, and
+  `gh api repos/zarc-labs/OAIF/releases --jq '[.[].tag_name]'` returns `["v6.0.0","v4.0.0"]`. Both
+  consumers now name that same commit: ZARC
+  `src/engineering/integration/oaif/authority.json` carries `release: 6.0.0` and
+  `source_commit: 8db91c4f068f02be5e23f890462ee686e042eb05`, and ZARC-Studio
+  `docs/oaif-6.0.0-release-pin.json` carries the same commit and tree. The cross-repository divergence
+  this file recorded — ZARC on a 2.0.0 freeze while OAIF `main` carried a 3.0.0 then 4.0.0 candidate —
+  is closed by that migration, and it closed with the authorization gates still fail-closed
+  (`consumer_cutover: NOT_AUTHORIZED`, `normative_admission: NOT_APPROVED`,
+  `release_authorization: NOT_GRANTED`, `independent_review: NOT_RUN`, `rights_clearance: NOT_RECORDED`),
+  so alignment on a revision is not admission of a contract.
+- **Every `governance/baseline-<version>.json` path cited in this file is dead.** This file names
+  `OAIF`'s `governance/baseline-3.0.0.json` (with a sha256 digest recorded 2026-12-22) and
+  [profile/README.md](profile/README.md) names `governance/baseline-4.0.0.json` as current as read
+  2026-12-24. At today's `main`, **neither resolves**:
+  `gh api "repos/zarc-labs/OAIF/contents/governance?ref=main" --jq '.[].name' | grep -c baseline` returns
+  **0**. The probe that replaces both sentences is that same listing command; the edition declaration
+  now lives at `edition6/release.json`. The positive control that the probe resolves at all is
+  `gh api repos/zarc-labs/OAIF/contents/governance/release-gates.json?ref=main --jq .size`, which returns
+  1081 in the same block.
+- **The organization holds six repositories, two of which this file never counted.** `OAIF-verification`
+  and `zarc-master-srs` are both public with `main` as their default branch. `OAIF-verification`
+  `main` is `e3abfa19259351655c8884bd89a5faec5eea93ac`; its `source-lock.json` pins OAIF
+  `375c31866d393bcd2ff56307db25efa4daa2400f` for the *historical* reference job (a revision whose own
+  `VERSION` read 4.0.0), while its separate `edition-six-main` job checks out OAIF `main` and refuses to
+  run unless `VERSION` is `6.0.0` and `edition6/release.json` is `version 6.0.0` / `format oaif/6.0.0`;
+  that workflow is `completed/success` at its own tip (run `52265273985`). So the demonstration edition
+  is executed there rather than only named.
+- **Two OAIF release tags and one OAIF release are no longer on the remote.**
+  `git ls-remote --tags https://github.com/zarc-labs/OAIF` returns exactly three refs (`v4.0.0`,
+  `v5.0.0`, `v6.0.0`) and **no peeled `^{}` line for any of them**, so unlike the annotated tags this
+  file and [profile/README.md](profile/README.md) describe, the current OAIF release tags are
+  **lightweight**. `refs/tags/v1.0.0` and `refs/tags/v3.0.0` are absent, and release `488208468`
+  (`v1.0.0`, 7 assets as recorded 2026-12-21) returns 404. Their tag *objects* still resolve
+  (`git/tags/3ddcf0054d429db7dd034725ee8e94c7d607147b` → commit `234a1cda7b0d42c626701588124e78bac6c4bc66`;
+  `git/tags/1ffb4759d2ac4b617117cea832369ca5490dd888` → `ecc5732910b31f8d948769e92dbae208250ad9d4`, both
+  re-derived with `gh api repos/zarc-labs/OAIF/git/tags/<object>`), so the historical citations in this
+  file remain
+  reachable by SHA even though no tag name reaches them. The `v1.0.0` tags in ZARC (`f71a559f…`) and
+  ZARC-Studio (`cd41a66e…`) were re-read the same day and remain annotated refs peeling to the recorded
+  commits; the loss is confined to the OAIF namespace. This pass created, moved, restored or deleted no
+  tag and no release, and restoring any of them is an owner act, not a documentation act.
+
+Provenance: DELEGATED_AGENT_GENESIS_2026-12-28. Review status NOT_RECORDED; an agent review cannot
+satisfy a human review requirement. No release, tag, approval, sign-off or qualification was created or
+implied by this correction.
