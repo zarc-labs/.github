@@ -118,6 +118,38 @@ Every SHA above is a dated read of a moving tip and decays with the next merge; 
 
 Provenance: DELEGATED_AGENT_GENESIS_2026-12-28. Review status NOT_RECORDED; an agent review cannot satisfy a human review requirement. No release, tag, approval, sign-off or qualification was created or implied by this correction — in particular, no deleted tag or release was restored.
 
+### Dated correction 2026-12-28 (later revision) — OAIF is at release 6.0.1
+
+The bullets directly above are retained unchanged as a 2026-12-28T20:43Z reading; the `6.0.0` in their headings and
+body is now a dated value, not a present-tense one. Re-derived from the remote:
+
+- **OAIF is at release `6.0.1`.** `gh api repos/zarc-labs/OAIF/contents/VERSION?ref=main` is the 6-byte blob
+  `6.0.1`, `main` is `199f84ab896dd1eb1951c6a864948dd8dff081de` (tree `00510ab67acf21a4affe20ae2d5c22d07e85c22f`),
+  `gh api repos/zarc-labs/OAIF/releases --jq '[.[].tag_name]'` returns `["v6.0.1","v6.0.0","v4.0.0"]`, and
+  `releases/latest` is `v6.0.1` — tag object `1114e5a2ac7ad6d445b9a4d613cb460302673de8`, an ancestor of `main`,
+  with `v6.0.0` left at `b78f386513d1b143edf129ffbe020ed0db838687` and its original asset untouched
+  (315,134 B). `git ls-remote --tags https://github.com/zarc-labs/OAIF` therefore returns **four** lightweight
+  refs, not three; the still-absent `v1.0.0`/`v3.0.0` names stay absent.
+- **The consumers are no longer aligned on one revision, and nothing is authorized.** ZARC
+  `src/engineering/integration/oaif/authority.json` at `main` still reads `release: 6.0.0` /
+  `source_commit: 8db91c4f068f02be5e23f890462ee686e042eb05`, whereas ZARC-Studio
+  `docs/oaif-6.0.0-release-pin.json` at `main` reads `commit: 154a7585881b06a0e45547a9b7536eec277e62d3` /
+  `tree: 6b3383249af01d112cf28739d8de2ceb5b4786de`. Two different pinned revisions, neither of them the released
+  subject, and both sets of gate limbs still fail-closed (`consumer_cutover: NOT_AUTHORIZED`,
+  `normative_admission: NOT_APPROVED`, `release_authorization: NOT_GRANTED`, `independent_review: NOT_RUN`,
+  `rights_clearance: NOT_RECORDED`). OAIF's own `edition6/release.json` at `main` reads `publication: "blocked"`
+  with `independentReview`, `rights` and `owner` all `"pending"` — inside the published ZIP too.
+- **`OAIF-verification` is at `e46f7f6dbc4040c0819d9e005172fd458fe095f4`**, green at its own tip (run
+  `52379339607`, `OAIF external reference verification`, `push`, completed/success), and its `edition-six-main`
+  job now derives the edition from `edition6/release.json` instead of pinning the literal `6.0.0`; the interface
+  identity `format == "oaif/6.0.0"` is still pinned, so a patch release does not move what consumers validate.
+- **`v6.0.1` is an owner-directed waiver of the pending review and rights records, not a review.** It confers no
+  admission, qualification or approval, and it is not a statement that independent review occurred.
+
+Provenance: DELEGATED_AGENT_GENESIS_2026-12-28. Review status NOT_RECORDED; an agent review cannot satisfy a
+human review requirement. No release, tag, approval, sign-off or qualification was created or implied by this
+correction.
+
 [ZARC licensing (Apache-2.0 default; legacy notices retained)](https://github.com/zarc-labs/ZARC/blob/main/LICENSING.md) · [ZARC verification status](https://github.com/zarc-labs/ZARC/blob/main/docs/verification/integration-status.md) · [Studio verification](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/verification.md) · [OAIF licensing policy amendment (at its `v1.0.0` revision; the file is absent from the current `main` tree)](https://github.com/zarc-labs/OAIF/blob/234a1cda7b0d42c626701588124e78bac6c4bc66/governance/licensing-policy-amendment.json)
 
 
