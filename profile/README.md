@@ -6,7 +6,8 @@ ZARC Labs develops public engineering projects for software-defined vehicles (SD
 
 We build open tools for the software inside modern cars. One project writes the rules for how parts should
 talk to each other, one keeps the engineering evidence that shows the rules were followed, one lets you see a
-simulated vehicle on your own computer, and one records what the finished product is required to do. Nothing
+simulated vehicle on your own computer, one records what the finished product is required to do, and one runs
+the standalone checks anyone can execute to see whether an implementation follows the rules. Nothing
 here has been approved by an outside reviewer, and none of it is meant to run in a vehicle on a road.
 
 ```mermaid
@@ -29,6 +30,18 @@ flowchart LR
 ## OAIF 6.0.0 candidate demo
 
 **Candidate only — not an authorized release or publication.** The 6.0.0 demo is scoped to the exact candidate evidence below. Publication authorization, rights clearance and human/independent reviews remain pending. The demo does not establish production qualification, certification, conformance, partner endorsement or authorized consumer cutover.
+
+**What "6.0.0" means in this heading, and what it does not.** Two different version axes meet on this page, and the number
+above is the interface axis, not the release axis. `format` is `"oaif/6.0.0"` inside OAIF's `edition6/release.json` —
+that is the contract identity a consumer validates against, and a patch release does not move it. The **published
+release** is `6.0.1`: the revision pinned in the first row below, `1114e5a`, carries `VERSION` = `6.0.1`, it is the
+target of the `v6.0.1` tag, and the archive attached to that release is `OAIF-6.0.1.zip` (349,333 bytes, plus its
+81-byte `.sha256`). Measured 2026-12-28 against the remote, not a clone: `OAIF:main` is `199f84ab896dd1eb1951c6a864948dd8dff081de`
+(tree `00510ab67acf21a4affe20ae2d5c22d07e85c22f`) and `1114e5a` is **six commits behind** it
+(`compare/1114e5a…199f84a` → `status=ahead ahead=6 behind=0`), so the pinned demo revision is a released subject, not
+the moving tip. Re-derive with `gh api repos/zarc-labs/OAIF/commits/main --jq '"commit=\(.sha) tree=\(.commit.tree.sha)"'`
+and the compare call above. None of this changes the pending state: the same `release.json` at `main` still reads
+`publication: "blocked"` with `independentReview`, `rights` and `owner` all `"pending"`.
 
 | Repository | Candidate evidence |
 | --- | --- |
