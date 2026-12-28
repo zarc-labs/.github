@@ -2,13 +2,37 @@
 
 ZARC Labs develops public engineering projects for software-defined vehicles (SDVs), embedded systems, vendor-neutral engineering interfaces and vehicle software verification.
 
+## What this is, in plain words
+
+We build open tools for the software inside modern cars. One project writes the rules for how parts should
+talk to each other, one keeps the engineering evidence that shows the rules were followed, one lets you see a
+simulated vehicle on your own computer, and one records what the finished product is required to do. Nothing
+here has been approved by an outside reviewer, and none of it is meant to run in a vehicle on a road.
+
+```mermaid
+flowchart LR
+    spec["OAIF<br/>the rules for how parts talk"] --> zarc["ZARC<br/>the evidence that the rules were followed"]
+    zarc --> studio["ZARC Studio<br/>see a simulated vehicle on your own computer"]
+    srs["zarc-master-srs<br/>what the finished product must do"] --> zarc
+    spec --> verify["OAIF-verification<br/>independent checks of the rules"]
+```
+
+| Project | In one sentence | State |
+| --- | --- | --- |
+| [OAIF](https://github.com/zarc-labs/OAIF) | The shared definition of how vehicle software parts describe themselves to each other. | Draft specification, candidate surface |
+| [ZARC](https://github.com/zarc-labs/ZARC) | The record-keeping and tooling that turns engineering claims into checkable evidence. | Engineering candidate, not qualified |
+| [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | A program you run locally that shows a simulated vehicle, its parts and its signals. | Beta |
+| [zarc-master-srs](https://github.com/zarc-labs/zarc-master-srs) | One place listing every requirement, with where each came from. | Published register, approvals pending |
+| [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | Standalone checks anyone can run to see whether an implementation follows the rules. | Verification harness |
+
+
 ## OAIF 6.0.0 candidate demo
 
 **Candidate only — not an authorized release or publication.** The 6.0.0 demo is scoped to the exact candidate evidence below. Publication authorization, rights clearance and human/independent reviews remain pending. The demo does not establish production qualification, certification, conformance, partner endorsement or authorized consumer cutover.
 
 | Repository | Candidate evidence |
 | --- | --- |
-| [OAIF](https://github.com/zarc-labs/OAIF) | Specification candidate at [pinned `main` revision](https://github.com/zarc-labs/OAIF/tree/8db91c4f068f02be5e23f890462ee686e042eb05) — commit `8db91c4f068f02be5e23f890462ee686e042eb05`, tree `2118c0bc6ff61712f27c89dd71e4e1429db40672` |
+| [OAIF](https://github.com/zarc-labs/OAIF) | Specification candidate at [pinned `main` revision](https://github.com/zarc-labs/OAIF/tree/154a7585881b06a0e45547a9b7536eec277e62d3) — commit `154a7585881b06a0e45547a9b7536eec277e62d3`, tree `6b3383249af01d112cf28739d8de2ceb5b4786de` (re-read on 2026-12-28 after the Edition 6 re-key superseded `8db91c4f068f02be5e23f890462ee686e042eb05`) |
 | [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | Verifier at [pinned `main` revision](https://github.com/zarc-labs/OAIF-verification/tree/e3abfa19259351655c8884bd89a5faec5eea93ac) — commit `e3abfa19259351655c8884bd89a5faec5eea93ac`, tree `557aec356dd1c01445624504332113847d6e7558` |
 | [zarc-master-srs](https://github.com/zarc-labs/zarc-master-srs) | Software requirements specification repository; consult its own records for requirements status and traceability. |
 
@@ -22,7 +46,7 @@ These identities are the supplied demo targets, not a live branch-tip census, a 
 | --- | --- | --- |
 | [ZARC](https://github.com/zarc-labs/ZARC) | Vendor-neutral automotive engineering evidence exchange, portable runtime development and verification | [Engineering portal](https://zarc-labs.github.io/ZARC/) · [Requirements](https://github.com/zarc-labs/ZARC/tree/main/docs/requirements) · [Architecture](https://github.com/zarc-labs/ZARC/tree/main/docs/architecture) |
 | [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | Local-first visual vehicle engineering, synthetic vehicle simulation, signal analysis and extension development | [Published site](https://zarc-labs.github.io/ZARC-Studio/) · [Getting started](https://github.com/zarc-labs/ZARC-Studio#readme) · [Feature status](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/feature-status.md) · [Architecture](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/architecture.md) |
-| [OAIF](https://github.com/zarc-labs/OAIF) | Proposed vendor-neutral automotive interface specifications and independently executable conformance contracts | [Status surface](https://zarc-labs.github.io/OAIF/) · [Project overview](https://github.com/zarc-labs/OAIF#readme) · [Historical experimental review candidate (MIT, pinned revision)](https://github.com/zarc-labs/OAIF/blob/9040bd3f0000dbefe908f42ac562205a54b2f9c0/candidates/0.1.0-candidate.1/README.md) |
+| [OAIF](https://github.com/zarc-labs/OAIF) | Proposed vendor-neutral automotive interface specifications and independently executable conformance contracts | [Frozen status surface (stale build; its publisher and source records were removed from the repository on 2026-12-18, so it is not a current statement of the release state — read `edition6/release.json` instead)](https://zarc-labs.github.io/OAIF/) · [Project overview](https://github.com/zarc-labs/OAIF#readme) · [Historical experimental review candidate (MIT, pinned revision)](https://github.com/zarc-labs/OAIF/blob/9040bd3f0000dbefe908f42ac562205a54b2f9c0/candidates/0.1.0-candidate.1/README.md) |
 
 **Historical record:** The dated metadata, four-repository estate census, intake, workflow, branch, version, gate and release observations below are retained as measured history (2026-12-19 through 2026-12-24), not a current inventory or authorization statement for 6.0.0. In particular, the four-repository count predates the verifier and SRS links above; it has not been re-censused by this change. Read each repository's current records before relying on any previous observation.
 
