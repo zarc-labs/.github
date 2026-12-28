@@ -2,17 +2,57 @@
 
 ZARC Labs develops public engineering projects for software-defined vehicles (SDVs), embedded systems, vendor-neutral engineering interfaces and vehicle software verification.
 
+## What this is, in plain words
+
+We build open tools for the software inside modern cars. One project writes the rules for how parts should
+talk to each other, one keeps the engineering evidence that shows the rules were followed, one lets you see a
+simulated vehicle on your own computer, and one records what the finished product is required to do. Nothing
+here has been approved by an outside reviewer, and none of it is meant to run in a vehicle on a road.
+
+```mermaid
+flowchart LR
+    spec["OAIF<br/>the rules for how parts talk"] --> zarc["ZARC<br/>the evidence that the rules were followed"]
+    zarc --> studio["ZARC Studio<br/>see a simulated vehicle on your own computer"]
+    srs["zarc-master-srs<br/>what the finished product must do"] --> zarc
+    spec --> verify["OAIF-verification<br/>independent checks of the rules"]
+```
+
+| Project | In one sentence | State |
+| --- | --- | --- |
+| [OAIF](https://github.com/zarc-labs/OAIF) | The shared definition of how vehicle software parts describe themselves to each other. | Draft specification, candidate surface |
+| [ZARC](https://github.com/zarc-labs/ZARC) | The record-keeping and tooling that turns engineering claims into checkable evidence. | Engineering candidate, not qualified |
+| [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | A program you run locally that shows a simulated vehicle, its parts and its signals. | Beta |
+| [zarc-master-srs](https://github.com/zarc-labs/zarc-master-srs) | One place listing every requirement, with where each came from. | Published register, approvals pending |
+| [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | Standalone checks anyone can run to see whether an implementation follows the rules. | Verification harness |
+
+
+## OAIF 6.0.0 candidate demo
+
+**Candidate only — not an authorized release or publication.** The 6.0.0 demo is scoped to the exact candidate evidence below. Publication authorization, rights clearance and human/independent reviews remain pending. The demo does not establish production qualification, certification, conformance, partner endorsement or authorized consumer cutover.
+
+| Repository | Candidate evidence |
+| --- | --- |
+| [OAIF](https://github.com/zarc-labs/OAIF) | Specification candidate at [pinned `main` revision](https://github.com/zarc-labs/OAIF/tree/154a7585881b06a0e45547a9b7536eec277e62d3) — commit `154a7585881b06a0e45547a9b7536eec277e62d3`, tree `6b3383249af01d112cf28739d8de2ceb5b4786de` (re-read on 2026-12-28 after the Edition 6 re-key superseded `8db91c4f068f02be5e23f890462ee686e042eb05`) |
+| [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | Verifier at [pinned `main` revision](https://github.com/zarc-labs/OAIF-verification/tree/e3abfa19259351655c8884bd89a5faec5eea93ac) — commit `e3abfa19259351655c8884bd89a5faec5eea93ac`, tree `557aec356dd1c01445624504332113847d6e7558` |
+| [zarc-master-srs](https://github.com/zarc-labs/zarc-master-srs) | Software requirements specification repository; consult its own records for requirements status and traceability. |
+
+Genesis blob: `83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9`.
+
+These identities are the supplied demo targets, not a live branch-tip census, a new authoritative pin register, or a verification verdict. Use the repositories' hosted GitHub Actions evidence for the exact revisions; no local build or test result is asserted here. A verifier repository link does not establish that independent review has occurred. Human approval is required; this profile update confers none.
+
 ## Explore our projects
 
 | Project | Purpose | Start here |
 | --- | --- | --- |
 | [ZARC](https://github.com/zarc-labs/ZARC) | Vendor-neutral automotive engineering evidence exchange, portable runtime development and verification | [Engineering portal](https://zarc-labs.github.io/ZARC/) · [Requirements](https://github.com/zarc-labs/ZARC/tree/main/docs/requirements) · [Architecture](https://github.com/zarc-labs/ZARC/tree/main/docs/architecture) |
 | [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | Local-first visual vehicle engineering, synthetic vehicle simulation, signal analysis and extension development | [Published site](https://zarc-labs.github.io/ZARC-Studio/) · [Getting started](https://github.com/zarc-labs/ZARC-Studio#readme) · [Feature status](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/feature-status.md) · [Architecture](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/architecture.md) |
-| [OAIF](https://github.com/zarc-labs/OAIF) | Proposed vendor-neutral automotive interface specifications and independently executable conformance contracts | [Status surface](https://zarc-labs.github.io/OAIF/) · [Project overview](https://github.com/zarc-labs/OAIF#readme) · [Experimental review candidate (MIT, pinned revision)](https://github.com/zarc-labs/OAIF/blob/9040bd3f0000dbefe908f42ac562205a54b2f9c0/candidates/0.1.0-candidate.1/README.md) |
+| [OAIF](https://github.com/zarc-labs/OAIF) | Proposed vendor-neutral automotive interface specifications and independently executable conformance contracts | [Frozen status surface (stale build; its publisher and source records were removed from the repository on 2026-12-18, so it is not a current statement of the release state — read `edition6/release.json` instead)](https://zarc-labs.github.io/OAIF/) · [Project overview](https://github.com/zarc-labs/OAIF#readme) · [Historical experimental review candidate (MIT, pinned revision)](https://github.com/zarc-labs/OAIF/blob/9040bd3f0000dbefe908f42ac562205a54b2f9c0/candidates/0.1.0-candidate.1/README.md) |
+
+**Historical record:** The dated metadata, four-repository estate census, intake, workflow, branch, version, gate and release observations below are retained as measured history (2026-12-19 through 2026-12-24), not a current inventory or authorization statement for 6.0.0. In particular, the four-repository count predates the verifier and SRS links above; it has not been re-censused by this change. Read each repository's current records before relying on any previous observation.
 
 Each repository's own header carries the published surface as its **homepage**, so an evaluator arriving through search reaches it without this page. Read the metadata rather than trusting this sentence — it is settings state, not file content, and an owner can clear it without a commit: `gh repo view zarc-labs/<repo> --json name,description,homepageUrl,repositoryTopics --jq '[.name,.homepageUrl,(.description|length),(.repositoryTopics|length)]|@tsv'`, and re-check reachability with `curl -s -o /dev/null -w '%{http_code}' <homepageUrl>`. Measured 2026-12-24 immediately after the settings were written: ZARC `https://zarc-labs.github.io/ZARC/` → **200** (153-character description, 18 topics), ZARC-Studio `https://zarc-labs.github.io/ZARC-Studio/` → **200** (161, 14), OAIF `https://zarc-labs.github.io/OAIF/` → **200** (200, 12). Before that same day the estate was not uniform: ZARC-Studio shipped a live Pages site with **no** homepage set, and OAIF — the repository that is the estate's authoritative interface specification — had an **empty** description, **no** topics and **no** homepage, so nothing routed a reader from that repository to its own published specification. Those three values were set on 2026-12-24 with `gh repo edit`; the org profile repository deliberately carries **no** homepage, because it publishes no Pages site of its own. **No workflow in any repository asserts that a homepage URL returns 200** — measured 2026-12-24, this repository ships exactly one workflow (`.github/workflows/shared-free-quality-review.yml`, `workflow_call`/`workflow_dispatch` only), so the durable form of that guarantee is the `curl` command above, run against the metadata command, rather than a stored pass.
 
-## Estate inventory: four repositories, no separate SDK, docs or website surface
+## Historical estate inventory (2026-12-24): four repositories, no separate SDK, docs or website surface
 
 Measured 2026-12-24 with `gh repo list zarc-labs --limit 100 --json name,visibility,isFork`, the organization contains exactly **four** repositories, all public and none a fork: `ZARC`, `ZARC-Studio`, `OAIF` and `.github`. **No standalone SDK, documentation or website repository exists and none has ever existed** — a reader who looks for one is looking for something that was never published here. Each surface lives inside the repository that owns it: ZARC's site in `ZARC:website/` and its documentation in `ZARC:docs/`; the Studio published site in `ZARC-Studio:public-site/`, its documentation in `ZARC-Studio:docs/` and its generated SDK mirror in `ZARC-Studio:sdk/`; OAIF's SDK and bindings in `OAIF:sdk/` and `OAIF:bindings/` beside the normative text in `OAIF:specification/`; and this organization profile in `zarc-labs/.github:profile/`, which is rendered as the org page and publishes **no** Pages site of its own. All eight product paths were re-read 2026-12-24 and resolve as directories; re-derive any one with `gh api "repos/zarc-labs/<repo>/contents/<dir>?ref=main" --jq 'if type=="array" then "directory" else "file" end'` (an array response means the path exists; HTTP 404 means it does not) and the inventory with the `gh repo list` command above. Branch topology is deliberately **not** published in this section: `main`/`pre-main` relations, tips and ahead/behind counts decay within hours, so read both heads every time with `git ls-remote --heads https://github.com/zarc-labs/<repo>` rather than from a transcription on a page — the rule stated in "Organization structure and shared engineering status" below applies to this table as much as to any other.
 
@@ -55,7 +95,7 @@ This profile repository holds **no** cross-repository pin register and must not 
 
 Documentation is maintained in English; translations are welcome and non-normative.
 
-## Project status and trust
+## Historical project status and trust (December 2026)
 
 Each of the three repositories declares one engineering baseline at version **1.0.0**, stated once per repository and derived or validated against that single declaration elsewhere: `zarc-engineering 1.0.0` from ZARC `pyproject.toml` (`version = "1.0.0"`, re-measured 2026-12-21 at ZARC `main cd1940d12c44eac93dfb2e5f6f9e233c2312c22a`), ZARC Studio `1.0.0` from `package.json` (`"version": "1.0.0"`, re-measured 2026-12-21 at Studio `main 6c5e8bd8811b950df7252a5e7bb46bd9cebf5b34`), and the OAIF interface library `1.0.0` from `CMakeLists.txt` at the revision its tag names (`234a1cda7b0d42c626701588124e78bac6c4bc66`). Both product version strings are unchanged from the 2026-12-20 pass; only the tips moved, and they have moved again since — the two SHAs above are re-reads of 2026-12-21 and decay with the next merge, so re-derive with `MSYS_NO_PATHCONV=1 git -C <repo> show origin/main:pyproject.toml` and `…:package.json` after `git -C <repo> fetch`. OAIF's `CMakeLists.txt` is **absent at its current `main`** (HTTP 404 from the contents API, re-confirmed 2026-12-21 with `gh api repos/zarc-labs/OAIF/contents/CMakeLists.txt?ref=main`, at tip `fbdf6ccce781694cf2b264454613baedb583bb62`), so the OAIF limb of this sentence holds only at the `v1.0.0` revision it names.
 
