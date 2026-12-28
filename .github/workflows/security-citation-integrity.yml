@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Security citation integrity
+
+# Resolves every Git object identifier that SECURITY.md and CODE_OF_CONDUCT.md publish, at the
+# revision printed beside it, and fails when a cited path does not resolve there. Added because
+# register X2-025 requires a check over the routing table's citations, not a hand-run probe.
+#
+# Read-only: contents: read, persist-credentials: false, and every request the script makes is a
+# GET. Nothing here writes a setting, a permission, a rule or a comment.
+#
+# Triggers, stated exactly:
+#   push            -- only to main, and only when a file the check depends on changed
+#   pull_request    -- only against main, same path filter, so a dead citation is visible before merge
+#   schedule        -- weekly; the citations themselves are pinned and cannot decay, but the branch
+#                      tips the documents label as live do, and this is the detector for that
+#   workflow_dispatch -- manual re-derivation
+# There is no workflow_call trigger: this check validates this repository's own documents, so it is
+# not shared with the product repositories, and it cannot gate them.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - SECURITY.md
+      - CODE_OF_CONDUCT.md
+      - security/citations.json
+      - scripts/check-security-citations.py
+      - .github/workflows/security-citation-integrity.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - SECURITY.md
+      - CODE_OF_CONDUCT.md
+      - security/citations.json
+      - scripts/check-security-citations.py
+      - .github/workflows/security-citation-integrity.yml
+  schedule:
+    - cron: '37 6 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-citation-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  citations:
+    name: Resolve cited paths at their referenced revisions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout revision under validation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      # Negative control, run first: a gate nobody has shown failing is indistinguishable from a
+      # gate that cannot fail. This step plants dead paths, stale anchors, invented quotations,
+      # mismatched digests and unregistered prose citations in memory, and exits non-zero if any
+      # of them escapes detection. No network, no writes.
+      - name: Self-test the checker against planted dead citations
+        shell: bash
+        run: python3 scripts/check-security-citations.py --self-test
+
+      # Phase 1, offline: the register must still match the documents in both directions, so a
+      # citation added to prose without an assertion here fails the run instead of passing it.
+      - name: Verify the citation register against the documents as written
+        shell: bash
+        run: python3 scripts/check-security-citations.py --offline
+
+      # Phase 2: resolve each cited path at its referenced revision, with the published blob
+      # digest, byte size, line anchors, quoted wording and stated absences. The token lifts the
+      # API rate ceiling only; the script sends it to api.github.com and prints only whether a
+      # token was present.
+      - name: Resolve every cited path at the revision printed beside it
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-security-citations.py
