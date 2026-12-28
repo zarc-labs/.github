@@ -423,3 +423,49 @@ commands below are the claim:
 Provenance: DELEGATED_AGENT_GENESIS_2026-12-28. Review status NOT_RECORDED; an agent review cannot
 satisfy a human review requirement. No release, tag, approval, sign-off or qualification was created or
 implied by this correction.
+
+## Dated correction 2026-12-28 (later revision) — OAIF publishes 6.0.1, its two consumers no longer agree, and the verifier's edition predicate changed
+
+The section above was merged at 2026-12-28T20:43Z and is retained unchanged as a dated observation. Three of its
+limbs were overtaken inside the following two hours, all of them consequences of the OAIF `v6.0.1` publication
+recorded in [zarc-labs/OAIF issue #513](https://github.com/zarc-labs/OAIF/issues/513). Re-derived from the
+remote, not from a clone:
+
+- **The published release is `6.0.1`, not `6.0.0`.** `gh api repos/zarc-labs/OAIF/contents/VERSION?ref=main` is
+  the 6-byte blob `6.0.1`; `main` is `199f84ab896dd1eb1951c6a864948dd8dff081de` with tree
+  `00510ab67acf21a4affe20ae2d5c22d07e85c22f`; `gh api repos/zarc-labs/OAIF/releases --jq '[.[].tag_name]'`
+  returns `["v6.0.1","v6.0.0","v4.0.0"]` and `releases/latest` is `v6.0.1`. The tag points at
+  `1114e5a2ac7ad6d445b9a4d613cb460302673de8`, which is **behind `main`** — the released subject is a revision,
+  not a moving tip. `v6.0.0` still resolves to `b78f386513d1b143edf129ffbe020ed0db838687` with its original
+  315,134-byte asset: neither retargeted nor rebuilt. The lightweight-tag finding above stands, and its count is
+  now four refs with still no peeled `^{}` line — probe `git ls-remote --tags https://github.com/zarc-labs/OAIF`.
+- **Consumer alignment is gone, in the measuring, not in the tree.** ZARC
+  `src/engineering/integration/oaif/authority.json` at `main` still states `release: 6.0.0` with
+  `source_commit: 8db91c4f068f02be5e23f890462ee686e042eb05`, while ZARC-Studio
+  `docs/oaif-6.0.0-release-pin.json` at `main` states `commit: 154a7585881b06a0e45547a9b7536eec277e62d3` /
+  `tree: 6b3383249af01d112cf28739d8de2ceb5b4786de` with `release_version: 6.0.0`. So "both consumers now name
+  that same commit" no longer holds: the two pins name **different** OAIF revisions and neither names the
+  released subject `1114e5a`. Both are revision-bound pins, so `v6.0.1` breaks neither — it leaves each
+  describing an older subject, and Studio's `154a758` was the review subject that the release merge voided.
+  Re-adoption in either repository is an owner decision owned by those repositories' lanes; this pass wrote
+  nothing to either.
+- **The verifier stopped hard-coding the edition.** `OAIF-verification` `main` is
+  `e46f7f6dbc4040c0819d9e005172fd458fe095f4` (the reading above, `e3abfa19259351655c8884bd89a5faec5eea93ac`, is
+  superseded) and is green at its own tip: run `52379339607`, `OAIF external reference verification`, `push`,
+  completed/success. Its `edition-six-main` job no longer refuses unless `VERSION` is the literal `6.0.0`: it
+  reads the edition from `edition6/release.json` and requires `VERSION == version`,
+  `proposedTag == "v" + version`, the version inside the band derived from `format`, and
+  `format == "oaif/6.0.0"` (`.github/workflows/reference-verification.yml:128-133`). The literal survives only on
+  the contract-identity limb, which is what consumers validate — so a patch release moves `VERSION` without
+  moving the interface identity. Synthetic refusal controls in that repo went nine → thirteen with the change.
+- **What did not move, and is the point.** `edition6/release.json` at OAIF `main` still reads
+  `publication: "blocked"` with `independentReview`, `rights` and `owner` all `"pending"`, and the shipped
+  `OAIF-6.0.1.zip` (349,333 B, `sha256:a37e22fa042b4631cbefda4a3c47fb61465ff70d16333039b9f01f60cdffeb8a`) carries
+  the same values. `v6.0.1` is an owner-directed waiver, not an independent review and not a rights decision, so
+  the five `NOT_*` / `NOT_AUTHORIZED` limbs quoted above remain exactly as recorded. The review subject bound to
+  `154a758` was voided by the merge that made the release; the live subject is `1114e5a` with
+  `subjectDigest sha256:b3b29df1448932049885b23bc1cc971b35b39e52a4263d8d169054102738067f`.
+
+Provenance: DELEGATED_AGENT_GENESIS_2026-12-28. Review status NOT_RECORDED; an agent review cannot satisfy a
+human review requirement. No release, tag, approval, sign-off or qualification was created or implied by this
+correction.
