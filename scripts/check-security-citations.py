@@ -30,9 +30,10 @@ TWO PHASES, BOTH GATING
     document names actually records that path as removed.
 
 FAILURE SEMANTICS
-    exit 0  every blocking entry resolved as asserted
+    exit 0  every blocking entry resolved as asserted, and the census actually measured something
     exit 1  at least one blocking entry is dead, mismatched, or the register and prose disagree
-    exit 2  the check could not reach a verdict (no network, API rate limit, malformed register);
+    exit 2  the check could not reach a verdict (no network, API rate limit, malformed register,
+            or an empty census -- nothing was measured, which is never a clean verdict);
             an inconclusive run never reports success
 
 READ-ONLY CONTRACT
@@ -87,6 +88,12 @@ ASSERTIONS = {
     "local-file": "path exists in this repository at the checkout being validated",
     "platform-route": "private vulnerability reporting is enabled on that repository",
 }
+
+#: The only assertion kinds the register's own semantics permit to be non-blocking. `blocking:
+#: false` describes unpinned or owner-controlled state; a pinned object identifier is neither, so a
+#: `file-at-revision` entry marked advisory would be reported and then never gate. Used as the
+#: fallback when `security/citations.json` declares no `semantics.advisory_kinds` of its own.
+DEFAULT_ADVISORY_KINDS = frozenset({"file-at-branch", "platform-route"})
 
 
 class Inconclusive(Exception):
@@ -214,6 +221,119 @@ class GitHub:
 
 
 # --------------------------------------------------------------------------------------
+# Register integrity: a census that measured nothing is not a clean verdict
+# --------------------------------------------------------------------------------------
+
+def _advisory_kinds(register: dict) -> set[str]:
+    """The assertion kinds the register itself declares may be non-blocking.
+
+    Read from `semantics.advisory_kinds` so the bound lives in the file that states it; falls back to
+    the kinds whose documented semantics are unpinned or owner-controlled when the field is absent,
+    not a list, or empty. An entry cannot widen this set without also rewriting the register's own
+    semantics block, which is the point of reading it rather than hard-coding a permissive default.
+    """
+    declared = register.get("semantics")
+    kinds = declared.get("advisory_kinds") if isinstance(declared, dict) else None
+    if isinstance(kinds, list) and kinds and all(isinstance(k, str) for k in kinds):
+        return set(kinds)
+    return set(DEFAULT_ADVISORY_KINDS)
+
+
+def validate_register(register: object) -> list[str]:
+    """Structural faults that would otherwise surface as a traceback, not a verdict.
+
+    `consistency` indexes `register["entries"]` and each entry's `id`/`repo`/`asserts` directly, so a
+    register that parses as JSON but is missing them raises KeyError/TypeError out of `main` and exits
+    1 -- which the workflow's step summary reads as "a citation is dead". The documented contract is
+    that a malformed register exits 2, because no verdict was reached about any citation.
+    """
+    faults: list[str] = []
+    if not isinstance(register, dict):
+        return [f"register is a {type(register).__name__}, not an object"]
+    for field in ("documents", "entries"):
+        if field not in register:
+            faults.append(f"register has no {field!r} key")
+    documents = register.get("documents")
+    if "documents" in register:
+        if not isinstance(documents, list) or not documents:
+            faults.append("'documents' must be a non-empty list of paths to sweep")
+        elif not all(isinstance(d, str) and d for d in documents):
+            faults.append("every element of 'documents' must be a non-empty string")
+        elif len(set(documents)) != len(documents):
+            faults.append("'documents' lists the same path more than once")
+    entries = register.get("entries")
+    if "entries" in register and not isinstance(entries, list):
+        faults.append(f"'entries' must be a list, got {type(entries).__name__}")
+    elif isinstance(entries, list):
+        seen: set[str] = set()
+        for i, entry in enumerate(entries):
+            if not isinstance(entry, dict):
+                faults.append(f"entry #{i} is a {type(entry).__name__}, not an object")
+                continue
+            for field in ("id", "repo", "asserts"):
+                value = entry.get(field)
+                if not isinstance(value, str) or not value:
+                    faults.append(f"entry #{i}: required field {field!r} is missing or not a string")
+            if isinstance(entry.get("id"), str):
+                if entry["id"] in seen:
+                    faults.append(f"duplicate entry id {entry['id']}")
+                seen.add(entry["id"])
+            if isinstance(entry.get("anchors"), str) or isinstance(entry.get("quotes"), str):
+                faults.append(f"entry {entry.get('id', i)}: anchors/quotes must be lists, not a string")
+            kind = entry.get("asserts")
+            # An entry that names no resolver target would reach the network with None interpolated
+            # into the URL path and be reported as a dead citation rather than a malformed register.
+            if kind in ("file-at-revision", "file-at-branch", "removed-at-commit", "local-file"):
+                if not entry.get("path"):
+                    faults.append(f"entry {entry.get('id', i)}: {kind} asserts a path but carries none")
+                if kind != "local-file" and not entry.get("revision"):
+                    faults.append(f"entry {entry.get('id', i)}: {kind} asserts a revision but carries none")
+            elif kind == "blob-object" and not entry.get("blob"):
+                faults.append(f"entry {entry.get('id', i)}: blob-object asserts a digest but carries none")
+            elif kind == "commit-object" and not (entry.get("commit") or entry.get("revision")):
+                faults.append(f"entry {entry.get('id', i)}: commit-object names neither a commit nor a revision")
+            # `blocking: false` is the register's only way to exempt an entry from gating, so it has to
+            # be confined to the assertion kinds whose semantics file says cannot decay. Without this
+            # bound, marking one pinned `file-at-revision` entry advisory hides a dead citation from
+            # the exit status entirely: `dead` filters on Verdict.blocking, so nothing else reports it.
+            if entry.get("blocking") is False:
+                advisory = _advisory_kinds(register)
+                if isinstance(kind, str) and kind not in advisory:
+                    faults.append(f"entry {entry.get('id', i)}: asserts {kind!r} against a pinned object "
+                                  "identifier but sets blocking false; only the kinds named in "
+                                  "semantics.advisory_kinds (" + ", ".join(sorted(advisory)) +
+                                  ") may be advisory, because a dead citation cannot be reclassified "
+                                  "as owner-controlled state by editing this file")
+    return faults
+
+
+def census_gaps(register: dict, sources: dict[str, str]) -> list[str]:
+    """Reasons this run has measured nothing, and therefore may not report success.
+
+    Phase 1's second limb is what keeps a green run meaningful: every object id and every
+    `path:line` anchor the swept documents print must be carried by an entry. That limb only bites
+    when there is something to compare on both sides. Empty `documents`, empty `entries`, or a
+    document set that yields no citation tokens at all leaves the cross-check comparing two empty
+    sets, which is vacuously satisfied -- and `main` would then print PASSED and exit 0. This
+    function turns that state into a verdict of "not measured" instead of "clean".
+    """
+    gaps: list[str] = []
+    entries = register.get("entries") or []
+    if not entries:
+        gaps.append("the register carries 0 entries, so no citation was resolved in this run")
+    if not any(e.get("blocking", True) for e in entries if isinstance(e, dict)):
+        gaps.append("no entry in the register is blocking, so phase 2 cannot fail this run whatever "
+                    "it resolves -- every citation has been marked advisory")
+    swept = sum(len(ids) + len(anchors) + len(pairs)
+                for ids, anchors, pairs in (citation_tokens(text) for text in sources.values()))
+    if sources and not swept:
+        gaps.append(f"none of the {len(sources)} swept document(s) yielded a single object id, path "
+                    "anchor or line anchor, so the extractor matched nothing and a green phase 1 would "
+                    "be vacuous rather than clean")
+    return gaps
+
+
+# --------------------------------------------------------------------------------------
 # Phase 1: register <-> prose consistency
 # --------------------------------------------------------------------------------------
 
@@ -290,6 +410,11 @@ def consistency(register: dict, sources: dict[str, str]) -> list[str]:
         for field in ("id", "repo", "asserts"):
             if not entry.get(field):
                 errors.append(f"entry {entry.get('id', '?')}: missing required field {field}")
+        # Reported above, then skipped: `entry["asserts"]` and `entry["id"]` below would raise
+        # KeyError here, turning a reportable register defect into a traceback that exits 1 and
+        # reads as "a citation is dead" instead of naming the entry that is malformed.
+        if not entry.get("id") or not entry.get("asserts"):
+            continue
         if entry["asserts"] not in ASSERTIONS:
             errors.append(f"entry {entry['id']}: unknown asserts {entry['asserts']!r}")
         if entry["id"] in ids_seen:
@@ -320,7 +445,13 @@ def consistency(register: dict, sources: dict[str, str]) -> list[str]:
             for span in clusters:
                 window = line_window(text, span)
                 problems = []
-                if entry.get("path") and entry.get("revision"):
+                # Bound to any entry that names a path, not only to entries that also name a
+                # revision. `local-file` entries cite this repository's own files and carry no
+                # revision, so gating on a revision left their anchors and quotations unchecked in
+                # phase 1: a register entry could attribute a quotation to a line the documents
+                # never print beside that path and still report "no register entry asserts a
+                # pairing or a quotation the prose does not print".
+                if entry.get("path"):
                     for a in entry.get("anchors", []):
                         if not anchor_printed(window, a):
                             problems.append(
@@ -401,12 +532,31 @@ class Verdict:
                 "asserts": e.get("asserts"), "detail": self.detail}
 
 
+def api_record(data: dict | None, what: str) -> dict:
+    """Assert the payload is the JSON object the resolver indexes.
+
+    The contents endpoint answers with a *list* for a directory path and for some symlink forms.
+    Every resolver below then does `data.get("type")` or `data["sha"]`, which raises
+    AttributeError/TypeError straight out of `main`'s resolve loop -- the run dies with a traceback
+    and prints no verdict for any later entry. A response whose shape the check does not understand
+    is inconclusive, which is what exit 2 is for; it is never a pass.
+    """
+    if not isinstance(data, dict):
+        raise Inconclusive(f"the API returned {type(data).__name__} where a {what} object was expected; "
+                           "the response shape is not understood, so no verdict was reached")
+    return data
+
+
 def resolve_blob_text(api: GitHub, entry: dict) -> tuple[str | None, str]:
     """The text of the cited blob, plus a short reason when it cannot be fetched."""
     repo, path, ref = entry["repo"], entry["path"], entry["revision"]
     data = api.get(f"/repos/{ORG}/{repo}/contents/{urllib.parse.quote(path)}?ref={urllib.parse.quote(ref)}")
     if data is None:
         return None, f"{repo}/{path} does not resolve at {ref}"
+    if isinstance(data, list):
+        return None, (f"{repo}/{path} at {ref} is a directory (the contents API returned {len(data)} "
+                      "entries), not the file this citation names")
+    data = api_record(data, "contents")
     if data.get("type") != "file":
         return None, f"{repo}/{path} at {ref} is a {data.get('type')}, not a file"
     if entry.get("size") is not None and data.get("size") != entry["size"]:
@@ -433,11 +583,16 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
         if data is None:
             return Verdict(entry, "ADVISORY", f"{entry['repo']}/{entry['path']} does not resolve on branch "
                                               f"{entry['revision']} (branch names are not pinned; reported, not gating)")
-        return Verdict(entry, "PASS", f"resolves on {entry['revision']} at blob {data['sha'][:12]} ({data['size']} bytes)")
+        data = api_record(data, "contents")
+        return Verdict(entry, "PASS", f"resolves on {entry['revision']} at blob {str(data.get('sha'))[:12]} "
+                                      f"({data.get('size')} bytes)")
 
     if kind == "platform-route":
         data = api.get(f"/repos/{ORG}/{entry['repo']}/private-vulnerability-reporting")
-        enabled = bool(data and data.get("enabled"))
+        enabled = isinstance(data, dict) and bool(data.get("enabled"))
+        if data is not None and not isinstance(data, dict):
+            raise Inconclusive(f"the private-vulnerability-reporting endpoint for {entry['repo']} returned "
+                               f"{type(data).__name__}, not an object; enablement was not established")
         return Verdict(entry, "PASS" if enabled else "ADVISORY",
                        "private vulnerability reporting enabled" if enabled else
                        "private vulnerability reporting is DISABLED -- the route this document publishes "
@@ -448,8 +603,12 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
             commit = api.get(f"/repos/{ORG}/{entry['repo']}/commits/{entry['revision']}")
             if commit is None:
                 return Verdict(entry, "DEAD", f"commit {entry['revision']} does not exist in {entry['repo']}")
-            files = commit.get("files", [])
-            status = {f.get("filename"): f.get("status") for f in files}
+            commit = api_record(commit, "commit")
+            files = commit.get("files") or []
+            if not isinstance(files, list):
+                raise Inconclusive(f"{entry['repo']}@{str(entry['revision'])[:12]} returned "
+                                   f"{type(files).__name__} for its file list, not a list")
+            status = {f.get("filename"): f.get("status") for f in files if isinstance(f, dict)}
             if entry["path"] in status:
                 if status[entry["path"]] != "removed":
                     return Verdict(entry, "MISMATCH", f"{entry['repo']}@{entry['revision'][:12]} records "
@@ -492,6 +651,7 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
         if data is None:
             return Verdict(entry, "DEAD", f"blob {entry['blob']} does not exist in {entry['repo']}; the "
                                           "document publishes a content digest that is not in that repository")
+        data = api_record(data, "blob")
         if entry.get("size") is not None and data.get("size") != entry["size"]:
             return Verdict(entry, "MISMATCH", f"document publishes {entry['size']} bytes for blob "
                                               f"{entry['blob'][:12]}, API reports {data.get('size')}")
@@ -499,11 +659,18 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
                                       f"({data.get('size')} bytes)")
 
     if kind == "commit-object":
-        data = api.get(f"/repos/{ORG}/{entry['repo']}/commits/{entry['commit'] or entry['revision']}")
+        target = entry.get("commit") or entry.get("revision")
+        if not target:
+            return Verdict(entry, "DEAD", "commit-object entry names neither a commit nor a revision")
+        data = api.get(f"/repos/{ORG}/{entry['repo']}/commits/{target}")
         if data is None:
-            return Verdict(entry, "DEAD", f"commit {entry['commit'] or entry['revision']} does not exist "
+            return Verdict(entry, "DEAD", f"commit {target} does not exist "
                                           f"in {entry['repo']}")
-        subject = (data.get("commit") or {}).get("message", "").splitlines()[0][:72]
+        # A commit message can legitimately be empty -- GitHub does not forbid it -- and
+        # `.splitlines()[0]` on "" raises IndexError, killing the whole run partway through phase 2
+        # with a traceback and no verdict for any later entry. The subject is decoration on a PASS.
+        message = (api_record(data, "commit").get("commit") or {}).get("message") or ""
+        subject = (message.splitlines() or ["(no message)"])[0][:72]
         return Verdict(entry, "PASS", f"commit resolves in {entry['repo']}: {subject}")
 
     return Verdict(entry, "DEAD", f"no resolver for assertion {kind!r}")
@@ -578,17 +745,30 @@ def tip_drift(entries: list[dict], api: GitHub) -> list[str]:
 # --------------------------------------------------------------------------------------
 
 class FakeAPI(GitHub):
-    """Serves the fixtures below; no request ever leaves the process."""
+    """Serves the fixtures below; no request ever leaves the process.
 
-    def __init__(self, blobs: dict[tuple[str, str, str], str]) -> None:
+    Covers every assertion kind the register can declare, so each resolver branch -- including the
+    ones a malformed or unexpected platform response reaches -- is reachable without a network.
+    """
+
+    def __init__(self, blobs: dict[tuple[str, str, str], str], *,
+                 dirs: set[tuple[str, str, str]] | None = None,
+                 commits: dict[str, dict] | None = None,
+                 blobs_meta: dict[str, dict | list | None] | None = None) -> None:
         super().__init__(offline=True)
         self.blobs = blobs
+        self.dirs = dirs or set()
+        self.commits = commits or {}
+        self.blobs_meta = blobs_meta or {}
         self.token = ""
 
     def get(self, path: str) -> dict | None:
         m = re.match(r"/repos/zarc-labs/([^/]+)/contents/(.+)\?ref=(.+)$", path)
         if m:
             repo, p, ref = m.group(1), urllib.parse.unquote(m.group(2)), m.group(3)
+            if (repo, p, ref) in self.dirs:
+                # What the contents API really returns for a directory path: a list, not an object.
+                return [{"name": "a-file"}]
             text = self.blobs.get((repo, p, ref))
             if text is None:
                 return None
@@ -597,12 +777,16 @@ class FakeAPI(GitHub):
                     "content": base64.b64encode(data).decode("ascii")}
         m = re.match(r"/repos/zarc-labs/([^/]+)/commits/([0-9a-f]{40})$", path)
         if m:
+            if m.group(2) in self.commits:
+                return self.commits[m.group(2)]
             if m.group(2).startswith("dead"):
                 return None
             return {"sha": m.group(2), "commit": {"message": "fixture commit"},
                     "parents": [{"sha": "0" * 40}], "files": []}
         m = re.match(r"/repos/zarc-labs/([^/]+)/git/blobs/([0-9a-f]{40})$", path)
         if m:
+            if m.group(2) in self.blobs_meta:
+                return self.blobs_meta[m.group(2)]
             return None if m.group(2).startswith("dead") else {"size": 12}
         return {"enabled": True}
 
@@ -648,6 +832,121 @@ def self_test() -> int:
         print(f"  [{'ok' if ok else 'FAIL'}] {label}: expected {want}, got {v.status} -- {v.detail[:90]}")
         failures += 0 if ok else 1
 
+    # `local-file` is resolved against the checkout being validated, so the fixture points the
+    # resolver at this script's own directory: that path exists whether the self-test runs in the
+    # repository or in a scratch copy, and asserting REPO_ROOT would make the case depend on layout.
+    here = Path(__file__).resolve().parent
+    own_name = Path(__file__).resolve().name
+    # Every assertion kind in ASSERTIONS must have at least one negative case, and every resolver
+    # branch that indexes a platform response must survive a response shape the API really returns.
+    # Before this block the fixture transport served only `file-at-revision`, so a regression in the
+    # other six resolvers -- or an IndexError that killed the run halfway through phase 2 -- was
+    # invisible to the gate that is supposed to prove the gate can fail.
+    removed_rev = "1" * 40
+    present_rev = "2" * 40
+    empty_msg_rev = "3" * 40
+    bad_files_rev = "4" * 40
+    live_commit = "5" * 40
+    api2 = FakeAPI(
+        blobs,
+        dirs={("FAKE", "docs", revision)},
+        commits={
+            removed_rev: {"sha": removed_rev, "commit": {"message": "delete a draft"},
+                          "parents": [{"sha": "0" * 40}],
+                          "files": [{"filename": "docs/draft.md", "status": "removed"}]},
+            present_rev: {"sha": present_rev, "commit": {"message": "edit a draft"},
+                          "parents": [{"sha": "0" * 40}],
+                          "files": [{"filename": "docs/draft.md", "status": "modified"}]},
+            empty_msg_rev: {"sha": empty_msg_rev, "commit": {"message": ""},
+                            "parents": [], "files": []},
+            bad_files_rev: {"sha": bad_files_rev, "commit": {"message": "odd"}, "files": "not-a-list"},
+            live_commit: {"sha": live_commit, "commit": {"message": "a real subject"},
+                          "parents": [], "files": []},
+        },
+        blobs_meta={"9" * 40: [{"not": "an object"}]},
+    )
+    shape_cases: list[tuple[str, dict, str, str]] = [
+        # local-file: the kind nine of the register's entries use.
+        ("local-file present in the checkout passes",
+         {"id": "t", "repo": ".github", "asserts": "local-file", "path": own_name,
+          "anchors": [], "quotes": [], "blocking": True}, "PASS", "local "),
+        ("local-file path absent from the checkout is DEAD",
+         {"id": "t", "repo": ".github", "asserts": "local-file", "path": "NO-SUCH-FILE-9c3f1a.py",
+          "anchors": [], "quotes": [], "blocking": True}, "DEAD", "is not present"),
+        # file-at-branch: advisory by design, but it must still notice a missing file.
+        ("file-at-branch resolving passes",
+         {"id": "t", "repo": "FAKE", "asserts": "file-at-branch", "path": "SECURITY.md",
+          "revision": revision, "blocking": False}, "PASS", "resolves on"),
+        ("file-at-branch that does not resolve is ADVISORY, never PASS",
+         {"id": "t", "repo": "FAKE", "asserts": "file-at-branch", "path": "GONE.md",
+          "revision": "main", "blocking": False}, "ADVISORY", "does not resolve on branch"),
+        # blob-object.
+        ("blob-object digest that exists passes",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "a" * 40,
+          "size": 12, "blocking": True}, "PASS", "exists in"),
+        ("blob-object digest absent from the repo is DEAD",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "dead" + "a" * 36,
+          "blocking": True}, "DEAD", "does not exist"),
+        ("blob-object size disagreeing with the published size is MISMATCH",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "a" * 40,
+          "size": 999, "blocking": True}, "MISMATCH", "API reports"),
+        # commit-object, including an empty commit message -- which used to raise IndexError.
+        ("commit-object resolving passes",
+         {"id": "t", "repo": "FAKE", "asserts": "commit-object", "commit": live_commit,
+          "blocking": True}, "PASS", "a real subject"),
+        ("commit-object with an empty message still passes instead of crashing",
+         {"id": "t", "repo": "FAKE", "asserts": "commit-object", "commit": empty_msg_rev,
+          "blocking": True}, "PASS", "(no message)"),
+        ("commit-object id absent from the repo is DEAD",
+         {"id": "t", "repo": "FAKE", "asserts": "commit-object", "commit": "dead" + "b" * 36,
+          "blocking": True}, "DEAD", "does not exist"),
+        # removed-at-commit: the retraction limb.
+        ("removed-at-commit that really removed the path passes",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/draft.md",
+          "revision": removed_rev, "blocking": True}, "PASS", "records docs/draft.md removed"),
+        ("removed-at-commit that only modified the path is MISMATCH",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/draft.md",
+          "revision": present_rev, "blocking": True}, "MISMATCH", "not removed"),
+        ("removed-at-commit whose commit records no such file is DEAD",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/never.md",
+          "revision": removed_rev, "blocking": True}, "DEAD", "appears in no file record"),
+        # platform-route: the setting the documents route reporters through.
+        ("platform-route with reporting enabled passes",
+         {"id": "t", "repo": "FAKE", "asserts": "platform-route", "blocking": False},
+         "PASS", "enabled"),
+        # Responses whose shape the resolvers do not understand must not raise an unrelated error.
+        ("a directory where a file is cited is DEAD, not an AttributeError",
+         {**base, "path": "docs"}, "DEAD", "is a directory"),
+    ]
+    for label, entry, want, want_detail in shape_cases:
+        try:
+            v = resolve(entry, api2, here)
+            ok = v.status == want and (want_detail in v.detail or not want_detail)
+            print(f"  [{'ok' if ok else 'FAIL'}] {label}: expected {want}, got {v.status}"
+                  f" -- {v.detail[:80]}")
+        except Exception as exc:  # noqa: BLE001 - a crash is precisely what these cases rule out
+            ok = False
+            print(f"  [FAIL] {label}: raised {type(exc).__name__}: {exc}")
+        failures += 0 if ok else 1
+
+    # A platform response of an unrecognised shape must reach the driver as inconclusive (exit 2),
+    # not as a verdict: treating a body the resolver cannot read as "absent" would call a live
+    # citation dead, and treating it as present would certify one it never looked at.
+    inconclusive_cases = [
+        ("commit whose file list is not a list",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/draft.md",
+          "revision": bad_files_rev, "blocking": True}),
+        ("blob endpoint returning a list instead of an object",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "9" * 40, "blocking": True}),
+    ]
+    for label, entry in inconclusive_cases:
+        try:
+            v = resolve(entry, api2, here)
+            print(f"  [FAIL] {label}: returned {v.status} instead of raising Inconclusive")
+            failures += 1
+        except Inconclusive as exc:
+            print(f"  [ok] {label}: inconclusive -- {str(exc)[:80]}")
+
     # Phase 1 must reject a register that has drifted from the prose in either direction.
     doc = ("Row cites `SECURITY.md:3` at `" + revision + "` and blob `" + "d" * 40
            + "`/3262 for **FAKE**, plus an extra anchor `:9` and the id " + "e" * 40 + ".")
@@ -674,6 +973,116 @@ def self_test() -> int:
         print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(errs)} consistency error(s)"
               + (f" -- {errs[0][:90]}" if errs else ""))
         failures += 0 if ok else 1
+
+    # A `local-file` entry names a path and no revision -- which is nine of the register's entries,
+    # including every one that cites this repository's own files. The prose limb used to be gated on
+    # a revision being present, so such an entry could attribute a quotation to a line the documents
+    # never print beside that path, or claim an anchor nobody published, and phase 1 still reported
+    # "no register entry asserts a pairing or a quotation the prose does not print" and exited 0.
+    local_doc = ("The org template at `ISSUE_TEMPLATE/org-profile.md` is cited at `:3` for "
+                 "`private vulnerability reporting`, and `SECURITY.md` is cited at `:3`.")
+    local_ok = {"id": "loc", "source": "SECURITY.md", "repo": ".github", "asserts": "local-file",
+                "path": "SECURITY.md", "revision": None, "anchors": ["3"], "quotes": [],
+                "blocking": True}
+    local_cases = [
+        ("local-file entry with an anchor the prose prints passes",
+         [local_ok], "SECURITY.md", 0),
+        ("local-file entry inventing a quotation the prose never prints fails",
+         [{**local_ok, "quotes": [{"anchor": "3", "text": "a quotation nobody wrote"}]}],
+         "SECURITY.md", 1),
+        ("local-file entry inventing an anchor the prose never prints fails",
+         [{**local_ok, "anchors": ["77"], "quotes": []}], "SECURITY.md", 1),
+    ]
+    for label, entries, key, want_nonzero in local_cases:
+        errs = consistency({"entries": entries}, {key: local_doc})
+        ok = bool(errs) == bool(want_nonzero)
+        print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(errs)} consistency error(s)"
+              + (f" -- {errs[0][:90]}" if errs else ""))
+        failures += 0 if ok else 1
+
+    # An entry naming no `asserts` used to raise KeyError from inside the loop that had just appended
+    # the error reporting exactly that, so the run died with a traceback instead of printing the
+    # finding. The named defect must be reported, and reported without an exception.
+    for missing in ("asserts", "id"):
+        partial = {"repo": "FAKE", "path": "SECURITY.md", "anchors": ["3"], "quotes": []}
+        if missing != "asserts":
+            partial["asserts"] = "local-file"
+        try:
+            errs = consistency({"entries": [partial]}, {"SECURITY.md": local_doc})
+            ok = any(f"missing required field {missing}" in e for e in errs)
+            print(f"  [{'ok' if ok else 'FAIL'}] entry missing {missing!r} is reported, not raised:"
+                  f" {len(errs)} consistency error(s) -- {errs[0][:80] if errs else '(silent)'}")
+        except Exception as exc:  # noqa: BLE001 - the point of the case is that this never happens
+            ok = False
+            print(f"  [FAIL] entry missing {missing!r} raised {type(exc).__name__}: {exc}")
+        failures += 0 if ok else 1
+
+    # Census integrity: an empty sweep must read as "not measured", never as "clean". These are the
+    # inputs that historically reached the PASSED branch -- a gutted register cross-checked against
+    # a gutted document set satisfies both limbs of rule 2 vacuously, because there is nothing on
+    # either side to disagree. Every case here asserts a non-empty fault list.
+    valid = {"documents": ["SECURITY.md"], "entries": [dict(good[0])]}
+    census_cases: list[tuple[str, dict, dict[str, str], str]] = [
+        ("a register with no entries is a measurement failure",
+         {"documents": ["SECURITY.md"], "entries": []}, {"SECURITY.md": doc},
+         "carries 0 entries"),
+        ("a register sweeping no documents is a measurement failure",
+         {"documents": [], "entries": [dict(good[0])]}, {},
+         "non-empty list of paths to sweep"),
+        ("the emptied-in-both-directions register is a measurement failure",
+         {"documents": [], "entries": []}, {},
+         "0 entries"),
+        ("swept documents the extractor matches nothing in is a measurement failure",
+         {"documents": ["SECURITY.md"], "entries": [dict(good[0])]},
+         {"SECURITY.md": "Prose with no backticked paths, no anchors and no object ids."},
+         "yielded a single object id"),
+        ("no blocking entry left means phase 2 cannot fail",
+         {"documents": ["SECURITY.md"],
+          "entries": [{**good[0], "asserts": "file-at-branch", "blocking": False},
+                      {**good[1], "asserts": "file-at-branch", "blocking": False},
+                      {**good[2], "asserts": "platform-route", "blocking": False}]},
+         {"SECURITY.md": doc},
+         "no entry in the register is blocking"),
+        ("a well-formed non-empty census has no integrity fault", valid, {"SECURITY.md": doc}, ""),
+    ]
+    for label, reg, srcs, want_needle in census_cases:
+        faults = validate_register(reg) + census_gaps(reg, srcs)
+        # Assert the named fault, not merely that some fault fired: several guards overlap on a gutted
+        # register, so a non-empty check alone would keep passing with any one guard deleted.
+        ok = (any(want_needle in f for f in faults) if want_needle else not faults)
+        print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(faults)} integrity fault(s)"
+              + (f" -- {faults[0][:88]}" if faults else ""))
+        failures += 0 if ok else 1
+
+    # A register that parses as JSON but is structurally wrong must reach exit 2 as malformed rather
+    # than raising KeyError/TypeError out of main(), which would exit 1 and read as a dead citation.
+    shape_cases = [
+        ("entries key absent", {"documents": ["SECURITY.md"]}, "has no 'entries' key"),
+        ("entries null", {"documents": ["SECURITY.md"], "entries": None}, "must be a list"),
+        ("entries not a list", {"documents": ["SECURITY.md"], "entries": {"id": "a"}}, "must be a list"),
+        ("entry not an object", {"documents": ["SECURITY.md"], "entries": ["SECURITY.md"]},
+         "not an object"),
+        ("entry missing asserts", {"documents": ["SECURITY.md"],
+                                   "entries": [{"id": "a", "repo": "FAKE"}]},
+         "required field 'asserts'"),
+        ("documents null", {"documents": None, "entries": [dict(good[0])]},
+         "non-empty list of paths to sweep"),
+        ("pinned file-at-revision demoted to advisory",
+         {"documents": ["SECURITY.md"], "entries": [{**good[0], "blocking": False}]},
+         "sets blocking false"),
+        ("file-at-revision with no path",
+         {"documents": ["SECURITY.md"],
+          "entries": [{"id": "a", "repo": "FAKE", "asserts": "file-at-revision",
+                       "revision": revision}]},
+         "asserts a path but carries none"),
+    ]
+    for label, reg, want_needle in shape_cases:
+        faults = validate_register(reg)
+        ok = any(want_needle in f for f in faults)
+        print(f"  [{'ok' if ok else 'FAIL'}] malformed register rejected: {label}: {len(faults)} fault(s)"
+              + (f" -- {faults[0][:88]}" if faults else ""))
+        failures += 0 if ok else 1
+
     print(("self-test FAILED: the gate cannot detect a dead citation"
            if failures else "self-test passed: every planted dead citation and register drift was caught"))
     return 1 if failures else 0
@@ -703,9 +1112,36 @@ def main(argv: list[str]) -> int:
         return 2
     try:
         register = json.loads(register_file.read_text(encoding="utf-8"))
-        sources = {name: (root / name).read_text(encoding="utf-8") for name in register["documents"]}
-    except (json.JSONDecodeError, KeyError, OSError) as exc:
+    except (json.JSONDecodeError, OSError) as exc:
         print(f"FATAL: {REGISTER_PATH} is malformed: {exc}", file=sys.stderr)
+        return 2
+
+    faults = validate_register(register)
+    if faults:
+        print(f"FATAL: {REGISTER_PATH} is malformed:", file=sys.stderr)
+        for fault in faults:
+            print(f"  - {fault}", file=sys.stderr)
+        print("No verdict was reached for any citation; this run does not report success.",
+              file=sys.stderr)
+        return 2
+
+    try:
+        sources = {name: (root / name).read_text(encoding="utf-8") for name in register["documents"]}
+    except OSError as exc:
+        print(f"FATAL: {REGISTER_PATH} names a document this checkout cannot read: {exc}",
+              file=sys.stderr)
+        return 2
+
+    # A census that swept nothing is a measurement failure, not a clean verdict. Both of these run
+    # before phase 1 so an empty register can never reach the "PASSED" branch at the end of main.
+    gaps = census_gaps(register, sources)
+    if gaps:
+        print("MEASUREMENT FAILURE: the citation census is empty, so nothing was verified:",
+              file=sys.stderr)
+        for gap in gaps:
+            print(f"  - {gap}", file=sys.stderr)
+        print(f"Register: {len(register['entries'])} entries over {len(register['documents'])} "
+              "document(s). This run does not report success.", file=sys.stderr)
         return 2
 
     verdicts: list[Verdict] = []
