@@ -146,13 +146,28 @@ an owner turning a setting off is not a dead citation. Entries labelled in prose
 additionally compared against the live branch and a drift line is printed when the label has gone stale, which
 is the detector the decay of the three "live tip" labels in the table above had no access to.
 
-The job runs `--self-test` first (14 cases against a fake transport, no network: 9 planted failures — a dead
+The job runs `--self-test` first (50 cases against a fake transport, no network: 36 planted failures — a dead
 path, an anchor past the end of the file, wording the file lacks, wording a retraction says is gone, a digest
 mismatch, a byte-size mismatch, an unregistered citation, a path paired with an unrelated revision, a quotation
-nobody printed — each of which must be caught, plus 5 positive cases that must not be), then `--offline` for
-the register and consistency rules, then the full run with the workflow's own read-only token. Exit codes:
-**0** every assertion held, **1** a citation is dead, mismatched, or printed without being carried by the
-register, **2** the run could not conclude (no credentials, unreachable API, rate limit). A run that could not
+nobody printed, a quotation or an anchor attributed to this repository's own files but absent from their prose,
+a register with a field missing or of the wrong type, a register that asserts only advisory kinds while claiming
+to block, a register emptied in one direction or in both, a census in which nothing is left blocking, a platform
+body that is a list where an object is read, a directory where a file is cited, and a commit whose message is
+empty — each of which must be caught, plus 14 positive cases that must not be). Re-derive the split with
+`python scripts/check-security-citations.py --self-test | grep -c '\[ok\]'` for the total and the
+`expected PASS` / `passes` / `no integrity fault` suffixes for the positive cases; the counts are a property of
+the file, so they decay the moment a case is added. **Dated sibling, added 2026-12-29:** the wording this line
+replaced read "14 cases … 9 planted failures … plus 5 positive cases", which was exact at `6ddd0bc` — re-running
+that revision's checker still prints 14 `[ok]` lines — and went stale when the guard groups named above were
+added, because nothing in the repository compared this sentence to the file. Then `--offline` for the register
+and consistency rules, then the full run with the workflow's own read-only token. Exit codes:
+**0** every assertion held **and the census actually measured something**, **1** a citation is dead, mismatched,
+or printed without being carried by the register, **2** the run could not conclude (no credentials, unreachable
+API, rate limit, a register that will not parse or is structurally malformed, or an empty census). An empty
+census is a measurement failure and never a clean verdict: a register carrying no entries, no blocking entry, or
+documents from which the extractor sweeps not one object id, path anchor or line anchor satisfies both limbs of
+the register/prose cross-check vacuously, because there is nothing on either side to disagree, so it exits 2
+rather than 0. A run that could not
 conclude never reports success; that path was exercised by re-running a perturbation without a token, which
 returned 2 where the same perturbation with a token returned 1 with the mismatch named.
 
@@ -163,10 +178,19 @@ Triggers of `.github/workflows/security-citation-integrity.yml`, and the only wa
 on issues or on advisory creation. It has `permissions: contents: read`, checks out with
 `persist-credentials: false`, and the only file its steps write is `$GITHUB_STEP_SUMMARY`.
 
-Measured 2026-12-25 in this worktree: the full authenticated run resolves all 30 register entries over 23 API
+Measured 2026-12-29 in this worktree: the full authenticated run resolves all 34 register entries over 24 API
 calls and reports **PASSED** against the revisions this table now names, including ZARC's `SECURITY.md` blob at
 both the digest and the byte size published in the ZARC row, Studio's live blob and the superseded digest the
-table retains as a dated sibling, and OAIF's file at both tips with its retractions still holding. Negative
+table retains as a dated sibling, and OAIF's file at both tips with its retractions still holding. Re-derive with
+`GITHUB_TOKEN=$(gh auth token) python scripts/check-security-citations.py`, whose first line prints both figures.
+**Dated sibling, kept rather than deleted:** the sentence this one replaces read "all 30 register entries over 23
+API calls", dated 2026-12-25, and it was **never true of the state it was committed with** — commit `ea4fad4`
+added this line in the same change that grew the register from 30 entries to 34, and running that revision's
+checker against that revision's tree today prints "34 entries … 24 API calls". Nothing in the repository compared
+the published figure to the register, so the drift was invisible to the gate whose whole purpose is to catch
+figures that do not reproduce; that is the same class of defect this file exists to close, recorded here rather
+than quietly rewritten.
+Negative
 controls were run in scratch copies of the worktree, outside the repository, and no perturbation was committed:
 a cited path that does not exist at its revision, an anchor beyond the file's last line, a revision swapped for
 one that carries a different blob, a quotation whose wording was edited, and a new 40-character identifier
