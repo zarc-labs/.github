@@ -410,6 +410,11 @@ def consistency(register: dict, sources: dict[str, str]) -> list[str]:
         for field in ("id", "repo", "asserts"):
             if not entry.get(field):
                 errors.append(f"entry {entry.get('id', '?')}: missing required field {field}")
+        # Reported above, then skipped: `entry["asserts"]` and `entry["id"]` below would raise
+        # KeyError here, turning a reportable register defect into a traceback that exits 1 and
+        # reads as "a citation is dead" instead of naming the entry that is malformed.
+        if not entry.get("id") or not entry.get("asserts"):
+            continue
         if entry["asserts"] not in ASSERTIONS:
             errors.append(f"entry {entry['id']}: unknown asserts {entry['asserts']!r}")
         if entry["id"] in ids_seen:
@@ -440,7 +445,13 @@ def consistency(register: dict, sources: dict[str, str]) -> list[str]:
             for span in clusters:
                 window = line_window(text, span)
                 problems = []
-                if entry.get("path") and entry.get("revision"):
+                # Bound to any entry that names a path, not only to entries that also name a
+                # revision. `local-file` entries cite this repository's own files and carry no
+                # revision, so gating on a revision left their anchors and quotations unchecked in
+                # phase 1: a register entry could attribute a quotation to a line the documents
+                # never print beside that path and still report "no register entry asserts a
+                # pairing or a quotation the prose does not print".
+                if entry.get("path"):
                     for a in entry.get("anchors", []):
                         if not anchor_printed(window, a):
                             problems.append(
@@ -793,6 +804,49 @@ def self_test() -> int:
         ok = bool(errs) == bool(want_nonzero)
         print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(errs)} consistency error(s)"
               + (f" -- {errs[0][:90]}" if errs else ""))
+        failures += 0 if ok else 1
+
+    # A `local-file` entry names a path and no revision -- which is nine of the register's entries,
+    # including every one that cites this repository's own files. The prose limb used to be gated on
+    # a revision being present, so such an entry could attribute a quotation to a line the documents
+    # never print beside that path, or claim an anchor nobody published, and phase 1 still reported
+    # "no register entry asserts a pairing or a quotation the prose does not print" and exited 0.
+    local_doc = ("The org template at `ISSUE_TEMPLATE/org-profile.md` is cited at `:3` for "
+                 "`private vulnerability reporting`, and `SECURITY.md` is cited at `:3`.")
+    local_ok = {"id": "loc", "source": "SECURITY.md", "repo": ".github", "asserts": "local-file",
+                "path": "SECURITY.md", "revision": None, "anchors": ["3"], "quotes": [],
+                "blocking": True}
+    local_cases = [
+        ("local-file entry with an anchor the prose prints passes",
+         [local_ok], "SECURITY.md", 0),
+        ("local-file entry inventing a quotation the prose never prints fails",
+         [{**local_ok, "quotes": [{"anchor": "3", "text": "a quotation nobody wrote"}]}],
+         "SECURITY.md", 1),
+        ("local-file entry inventing an anchor the prose never prints fails",
+         [{**local_ok, "anchors": ["77"], "quotes": []}], "SECURITY.md", 1),
+    ]
+    for label, entries, key, want_nonzero in local_cases:
+        errs = consistency({"entries": entries}, {key: local_doc})
+        ok = bool(errs) == bool(want_nonzero)
+        print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(errs)} consistency error(s)"
+              + (f" -- {errs[0][:90]}" if errs else ""))
+        failures += 0 if ok else 1
+
+    # An entry naming no `asserts` used to raise KeyError from inside the loop that had just appended
+    # the error reporting exactly that, so the run died with a traceback instead of printing the
+    # finding. The named defect must be reported, and reported without an exception.
+    for missing in ("asserts", "id"):
+        partial = {"repo": "FAKE", "path": "SECURITY.md", "anchors": ["3"], "quotes": []}
+        if missing != "asserts":
+            partial["asserts"] = "local-file"
+        try:
+            errs = consistency({"entries": [partial]}, {"SECURITY.md": local_doc})
+            ok = any(f"missing required field {missing}" in e for e in errs)
+            print(f"  [{'ok' if ok else 'FAIL'}] entry missing {missing!r} is reported, not raised:"
+                  f" {len(errs)} consistency error(s) -- {errs[0][:80] if errs else '(silent)'}")
+        except Exception as exc:  # noqa: BLE001 - the point of the case is that this never happens
+            ok = False
+            print(f"  [FAIL] entry missing {missing!r} raised {type(exc).__name__}: {exc}")
         failures += 0 if ok else 1
 
     # Census integrity: an empty sweep must read as "not measured", never as "clean". These are the
