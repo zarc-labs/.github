@@ -532,12 +532,31 @@ class Verdict:
                 "asserts": e.get("asserts"), "detail": self.detail}
 
 
+def api_record(data: dict | None, what: str) -> dict:
+    """Assert the payload is the JSON object the resolver indexes.
+
+    The contents endpoint answers with a *list* for a directory path and for some symlink forms.
+    Every resolver below then does `data.get("type")` or `data["sha"]`, which raises
+    AttributeError/TypeError straight out of `main`'s resolve loop -- the run dies with a traceback
+    and prints no verdict for any later entry. A response whose shape the check does not understand
+    is inconclusive, which is what exit 2 is for; it is never a pass.
+    """
+    if not isinstance(data, dict):
+        raise Inconclusive(f"the API returned {type(data).__name__} where a {what} object was expected; "
+                           "the response shape is not understood, so no verdict was reached")
+    return data
+
+
 def resolve_blob_text(api: GitHub, entry: dict) -> tuple[str | None, str]:
     """The text of the cited blob, plus a short reason when it cannot be fetched."""
     repo, path, ref = entry["repo"], entry["path"], entry["revision"]
     data = api.get(f"/repos/{ORG}/{repo}/contents/{urllib.parse.quote(path)}?ref={urllib.parse.quote(ref)}")
     if data is None:
         return None, f"{repo}/{path} does not resolve at {ref}"
+    if isinstance(data, list):
+        return None, (f"{repo}/{path} at {ref} is a directory (the contents API returned {len(data)} "
+                      "entries), not the file this citation names")
+    data = api_record(data, "contents")
     if data.get("type") != "file":
         return None, f"{repo}/{path} at {ref} is a {data.get('type')}, not a file"
     if entry.get("size") is not None and data.get("size") != entry["size"]:
@@ -564,11 +583,16 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
         if data is None:
             return Verdict(entry, "ADVISORY", f"{entry['repo']}/{entry['path']} does not resolve on branch "
                                               f"{entry['revision']} (branch names are not pinned; reported, not gating)")
-        return Verdict(entry, "PASS", f"resolves on {entry['revision']} at blob {data['sha'][:12]} ({data['size']} bytes)")
+        data = api_record(data, "contents")
+        return Verdict(entry, "PASS", f"resolves on {entry['revision']} at blob {str(data.get('sha'))[:12]} "
+                                      f"({data.get('size')} bytes)")
 
     if kind == "platform-route":
         data = api.get(f"/repos/{ORG}/{entry['repo']}/private-vulnerability-reporting")
-        enabled = bool(data and data.get("enabled"))
+        enabled = isinstance(data, dict) and bool(data.get("enabled"))
+        if data is not None and not isinstance(data, dict):
+            raise Inconclusive(f"the private-vulnerability-reporting endpoint for {entry['repo']} returned "
+                               f"{type(data).__name__}, not an object; enablement was not established")
         return Verdict(entry, "PASS" if enabled else "ADVISORY",
                        "private vulnerability reporting enabled" if enabled else
                        "private vulnerability reporting is DISABLED -- the route this document publishes "
@@ -579,8 +603,12 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
             commit = api.get(f"/repos/{ORG}/{entry['repo']}/commits/{entry['revision']}")
             if commit is None:
                 return Verdict(entry, "DEAD", f"commit {entry['revision']} does not exist in {entry['repo']}")
-            files = commit.get("files", [])
-            status = {f.get("filename"): f.get("status") for f in files}
+            commit = api_record(commit, "commit")
+            files = commit.get("files") or []
+            if not isinstance(files, list):
+                raise Inconclusive(f"{entry['repo']}@{str(entry['revision'])[:12]} returned "
+                                   f"{type(files).__name__} for its file list, not a list")
+            status = {f.get("filename"): f.get("status") for f in files if isinstance(f, dict)}
             if entry["path"] in status:
                 if status[entry["path"]] != "removed":
                     return Verdict(entry, "MISMATCH", f"{entry['repo']}@{entry['revision'][:12]} records "
@@ -623,6 +651,7 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
         if data is None:
             return Verdict(entry, "DEAD", f"blob {entry['blob']} does not exist in {entry['repo']}; the "
                                           "document publishes a content digest that is not in that repository")
+        data = api_record(data, "blob")
         if entry.get("size") is not None and data.get("size") != entry["size"]:
             return Verdict(entry, "MISMATCH", f"document publishes {entry['size']} bytes for blob "
                                               f"{entry['blob'][:12]}, API reports {data.get('size')}")
@@ -630,11 +659,18 @@ def resolve(entry: dict, api: GitHub, root: Path) -> Verdict:
                                       f"({data.get('size')} bytes)")
 
     if kind == "commit-object":
-        data = api.get(f"/repos/{ORG}/{entry['repo']}/commits/{entry['commit'] or entry['revision']}")
+        target = entry.get("commit") or entry.get("revision")
+        if not target:
+            return Verdict(entry, "DEAD", "commit-object entry names neither a commit nor a revision")
+        data = api.get(f"/repos/{ORG}/{entry['repo']}/commits/{target}")
         if data is None:
-            return Verdict(entry, "DEAD", f"commit {entry['commit'] or entry['revision']} does not exist "
+            return Verdict(entry, "DEAD", f"commit {target} does not exist "
                                           f"in {entry['repo']}")
-        subject = (data.get("commit") or {}).get("message", "").splitlines()[0][:72]
+        # A commit message can legitimately be empty -- GitHub does not forbid it -- and
+        # `.splitlines()[0]` on "" raises IndexError, killing the whole run partway through phase 2
+        # with a traceback and no verdict for any later entry. The subject is decoration on a PASS.
+        message = (api_record(data, "commit").get("commit") or {}).get("message") or ""
+        subject = (message.splitlines() or ["(no message)"])[0][:72]
         return Verdict(entry, "PASS", f"commit resolves in {entry['repo']}: {subject}")
 
     return Verdict(entry, "DEAD", f"no resolver for assertion {kind!r}")
@@ -709,17 +745,30 @@ def tip_drift(entries: list[dict], api: GitHub) -> list[str]:
 # --------------------------------------------------------------------------------------
 
 class FakeAPI(GitHub):
-    """Serves the fixtures below; no request ever leaves the process."""
+    """Serves the fixtures below; no request ever leaves the process.
 
-    def __init__(self, blobs: dict[tuple[str, str, str], str]) -> None:
+    Covers every assertion kind the register can declare, so each resolver branch -- including the
+    ones a malformed or unexpected platform response reaches -- is reachable without a network.
+    """
+
+    def __init__(self, blobs: dict[tuple[str, str, str], str], *,
+                 dirs: set[tuple[str, str, str]] | None = None,
+                 commits: dict[str, dict] | None = None,
+                 blobs_meta: dict[str, dict | list | None] | None = None) -> None:
         super().__init__(offline=True)
         self.blobs = blobs
+        self.dirs = dirs or set()
+        self.commits = commits or {}
+        self.blobs_meta = blobs_meta or {}
         self.token = ""
 
     def get(self, path: str) -> dict | None:
         m = re.match(r"/repos/zarc-labs/([^/]+)/contents/(.+)\?ref=(.+)$", path)
         if m:
             repo, p, ref = m.group(1), urllib.parse.unquote(m.group(2)), m.group(3)
+            if (repo, p, ref) in self.dirs:
+                # What the contents API really returns for a directory path: a list, not an object.
+                return [{"name": "a-file"}]
             text = self.blobs.get((repo, p, ref))
             if text is None:
                 return None
@@ -728,12 +777,16 @@ class FakeAPI(GitHub):
                     "content": base64.b64encode(data).decode("ascii")}
         m = re.match(r"/repos/zarc-labs/([^/]+)/commits/([0-9a-f]{40})$", path)
         if m:
+            if m.group(2) in self.commits:
+                return self.commits[m.group(2)]
             if m.group(2).startswith("dead"):
                 return None
             return {"sha": m.group(2), "commit": {"message": "fixture commit"},
                     "parents": [{"sha": "0" * 40}], "files": []}
         m = re.match(r"/repos/zarc-labs/([^/]+)/git/blobs/([0-9a-f]{40})$", path)
         if m:
+            if m.group(2) in self.blobs_meta:
+                return self.blobs_meta[m.group(2)]
             return None if m.group(2).startswith("dead") else {"size": 12}
         return {"enabled": True}
 
@@ -778,6 +831,121 @@ def self_test() -> int:
         ok = v.status == want and (want_detail in v.detail or not want_detail)
         print(f"  [{'ok' if ok else 'FAIL'}] {label}: expected {want}, got {v.status} -- {v.detail[:90]}")
         failures += 0 if ok else 1
+
+    # `local-file` is resolved against the checkout being validated, so the fixture points the
+    # resolver at this script's own directory: that path exists whether the self-test runs in the
+    # repository or in a scratch copy, and asserting REPO_ROOT would make the case depend on layout.
+    here = Path(__file__).resolve().parent
+    own_name = Path(__file__).resolve().name
+    # Every assertion kind in ASSERTIONS must have at least one negative case, and every resolver
+    # branch that indexes a platform response must survive a response shape the API really returns.
+    # Before this block the fixture transport served only `file-at-revision`, so a regression in the
+    # other six resolvers -- or an IndexError that killed the run halfway through phase 2 -- was
+    # invisible to the gate that is supposed to prove the gate can fail.
+    removed_rev = "1" * 40
+    present_rev = "2" * 40
+    empty_msg_rev = "3" * 40
+    bad_files_rev = "4" * 40
+    live_commit = "5" * 40
+    api2 = FakeAPI(
+        blobs,
+        dirs={("FAKE", "docs", revision)},
+        commits={
+            removed_rev: {"sha": removed_rev, "commit": {"message": "delete a draft"},
+                          "parents": [{"sha": "0" * 40}],
+                          "files": [{"filename": "docs/draft.md", "status": "removed"}]},
+            present_rev: {"sha": present_rev, "commit": {"message": "edit a draft"},
+                          "parents": [{"sha": "0" * 40}],
+                          "files": [{"filename": "docs/draft.md", "status": "modified"}]},
+            empty_msg_rev: {"sha": empty_msg_rev, "commit": {"message": ""},
+                            "parents": [], "files": []},
+            bad_files_rev: {"sha": bad_files_rev, "commit": {"message": "odd"}, "files": "not-a-list"},
+            live_commit: {"sha": live_commit, "commit": {"message": "a real subject"},
+                          "parents": [], "files": []},
+        },
+        blobs_meta={"9" * 40: [{"not": "an object"}]},
+    )
+    shape_cases: list[tuple[str, dict, str, str]] = [
+        # local-file: the kind nine of the register's entries use.
+        ("local-file present in the checkout passes",
+         {"id": "t", "repo": ".github", "asserts": "local-file", "path": own_name,
+          "anchors": [], "quotes": [], "blocking": True}, "PASS", "local "),
+        ("local-file path absent from the checkout is DEAD",
+         {"id": "t", "repo": ".github", "asserts": "local-file", "path": "NO-SUCH-FILE-9c3f1a.py",
+          "anchors": [], "quotes": [], "blocking": True}, "DEAD", "is not present"),
+        # file-at-branch: advisory by design, but it must still notice a missing file.
+        ("file-at-branch resolving passes",
+         {"id": "t", "repo": "FAKE", "asserts": "file-at-branch", "path": "SECURITY.md",
+          "revision": revision, "blocking": False}, "PASS", "resolves on"),
+        ("file-at-branch that does not resolve is ADVISORY, never PASS",
+         {"id": "t", "repo": "FAKE", "asserts": "file-at-branch", "path": "GONE.md",
+          "revision": "main", "blocking": False}, "ADVISORY", "does not resolve on branch"),
+        # blob-object.
+        ("blob-object digest that exists passes",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "a" * 40,
+          "size": 12, "blocking": True}, "PASS", "exists in"),
+        ("blob-object digest absent from the repo is DEAD",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "dead" + "a" * 36,
+          "blocking": True}, "DEAD", "does not exist"),
+        ("blob-object size disagreeing with the published size is MISMATCH",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "a" * 40,
+          "size": 999, "blocking": True}, "MISMATCH", "API reports"),
+        # commit-object, including an empty commit message -- which used to raise IndexError.
+        ("commit-object resolving passes",
+         {"id": "t", "repo": "FAKE", "asserts": "commit-object", "commit": live_commit,
+          "blocking": True}, "PASS", "a real subject"),
+        ("commit-object with an empty message still passes instead of crashing",
+         {"id": "t", "repo": "FAKE", "asserts": "commit-object", "commit": empty_msg_rev,
+          "blocking": True}, "PASS", "(no message)"),
+        ("commit-object id absent from the repo is DEAD",
+         {"id": "t", "repo": "FAKE", "asserts": "commit-object", "commit": "dead" + "b" * 36,
+          "blocking": True}, "DEAD", "does not exist"),
+        # removed-at-commit: the retraction limb.
+        ("removed-at-commit that really removed the path passes",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/draft.md",
+          "revision": removed_rev, "blocking": True}, "PASS", "records docs/draft.md removed"),
+        ("removed-at-commit that only modified the path is MISMATCH",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/draft.md",
+          "revision": present_rev, "blocking": True}, "MISMATCH", "not removed"),
+        ("removed-at-commit whose commit records no such file is DEAD",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/never.md",
+          "revision": removed_rev, "blocking": True}, "DEAD", "appears in no file record"),
+        # platform-route: the setting the documents route reporters through.
+        ("platform-route with reporting enabled passes",
+         {"id": "t", "repo": "FAKE", "asserts": "platform-route", "blocking": False},
+         "PASS", "enabled"),
+        # Responses whose shape the resolvers do not understand must not raise an unrelated error.
+        ("a directory where a file is cited is DEAD, not an AttributeError",
+         {**base, "path": "docs"}, "DEAD", "is a directory"),
+    ]
+    for label, entry, want, want_detail in shape_cases:
+        try:
+            v = resolve(entry, api2, here)
+            ok = v.status == want and (want_detail in v.detail or not want_detail)
+            print(f"  [{'ok' if ok else 'FAIL'}] {label}: expected {want}, got {v.status}"
+                  f" -- {v.detail[:80]}")
+        except Exception as exc:  # noqa: BLE001 - a crash is precisely what these cases rule out
+            ok = False
+            print(f"  [FAIL] {label}: raised {type(exc).__name__}: {exc}")
+        failures += 0 if ok else 1
+
+    # A platform response of an unrecognised shape must reach the driver as inconclusive (exit 2),
+    # not as a verdict: treating a body the resolver cannot read as "absent" would call a live
+    # citation dead, and treating it as present would certify one it never looked at.
+    inconclusive_cases = [
+        ("commit whose file list is not a list",
+         {"id": "t", "repo": "FAKE", "asserts": "removed-at-commit", "path": "docs/draft.md",
+          "revision": bad_files_rev, "blocking": True}),
+        ("blob endpoint returning a list instead of an object",
+         {"id": "t", "repo": "FAKE", "asserts": "blob-object", "blob": "9" * 40, "blocking": True}),
+    ]
+    for label, entry in inconclusive_cases:
+        try:
+            v = resolve(entry, api2, here)
+            print(f"  [FAIL] {label}: returned {v.status} instead of raising Inconclusive")
+            failures += 1
+        except Inconclusive as exc:
+            print(f"  [ok] {label}: inconclusive -- {str(exc)[:80]}")
 
     # Phase 1 must reject a register that has drifted from the prose in either direction.
     doc = ("Row cites `SECURITY.md:3` at `" + revision + "` and blob `" + "d" * 40
