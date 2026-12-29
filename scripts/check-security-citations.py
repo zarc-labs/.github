@@ -30,9 +30,10 @@ TWO PHASES, BOTH GATING
     document names actually records that path as removed.
 
 FAILURE SEMANTICS
-    exit 0  every blocking entry resolved as asserted
+    exit 0  every blocking entry resolved as asserted, and the census actually measured something
     exit 1  at least one blocking entry is dead, mismatched, or the register and prose disagree
-    exit 2  the check could not reach a verdict (no network, API rate limit, malformed register);
+    exit 2  the check could not reach a verdict (no network, API rate limit, malformed register,
+            or an empty census -- nothing was measured, which is never a clean verdict);
             an inconclusive run never reports success
 
 READ-ONLY CONTRACT
@@ -87,6 +88,12 @@ ASSERTIONS = {
     "local-file": "path exists in this repository at the checkout being validated",
     "platform-route": "private vulnerability reporting is enabled on that repository",
 }
+
+#: The only assertion kinds the register's own semantics permit to be non-blocking. `blocking:
+#: false` describes unpinned or owner-controlled state; a pinned object identifier is neither, so a
+#: `file-at-revision` entry marked advisory would be reported and then never gate. Used as the
+#: fallback when `security/citations.json` declares no `semantics.advisory_kinds` of its own.
+DEFAULT_ADVISORY_KINDS = frozenset({"file-at-branch", "platform-route"})
 
 
 class Inconclusive(Exception):
@@ -211,6 +218,119 @@ class GitHub:
     def head_sha(self, repo: str) -> str | None:
         data = self.get(f"/repos/{ORG}/{repo}/commits/main")
         return data.get("sha") if data else None
+
+
+# --------------------------------------------------------------------------------------
+# Register integrity: a census that measured nothing is not a clean verdict
+# --------------------------------------------------------------------------------------
+
+def _advisory_kinds(register: dict) -> set[str]:
+    """The assertion kinds the register itself declares may be non-blocking.
+
+    Read from `semantics.advisory_kinds` so the bound lives in the file that states it; falls back to
+    the kinds whose documented semantics are unpinned or owner-controlled when the field is absent,
+    not a list, or empty. An entry cannot widen this set without also rewriting the register's own
+    semantics block, which is the point of reading it rather than hard-coding a permissive default.
+    """
+    declared = register.get("semantics")
+    kinds = declared.get("advisory_kinds") if isinstance(declared, dict) else None
+    if isinstance(kinds, list) and kinds and all(isinstance(k, str) for k in kinds):
+        return set(kinds)
+    return set(DEFAULT_ADVISORY_KINDS)
+
+
+def validate_register(register: object) -> list[str]:
+    """Structural faults that would otherwise surface as a traceback, not a verdict.
+
+    `consistency` indexes `register["entries"]` and each entry's `id`/`repo`/`asserts` directly, so a
+    register that parses as JSON but is missing them raises KeyError/TypeError out of `main` and exits
+    1 -- which the workflow's step summary reads as "a citation is dead". The documented contract is
+    that a malformed register exits 2, because no verdict was reached about any citation.
+    """
+    faults: list[str] = []
+    if not isinstance(register, dict):
+        return [f"register is a {type(register).__name__}, not an object"]
+    for field in ("documents", "entries"):
+        if field not in register:
+            faults.append(f"register has no {field!r} key")
+    documents = register.get("documents")
+    if "documents" in register:
+        if not isinstance(documents, list) or not documents:
+            faults.append("'documents' must be a non-empty list of paths to sweep")
+        elif not all(isinstance(d, str) and d for d in documents):
+            faults.append("every element of 'documents' must be a non-empty string")
+        elif len(set(documents)) != len(documents):
+            faults.append("'documents' lists the same path more than once")
+    entries = register.get("entries")
+    if "entries" in register and not isinstance(entries, list):
+        faults.append(f"'entries' must be a list, got {type(entries).__name__}")
+    elif isinstance(entries, list):
+        seen: set[str] = set()
+        for i, entry in enumerate(entries):
+            if not isinstance(entry, dict):
+                faults.append(f"entry #{i} is a {type(entry).__name__}, not an object")
+                continue
+            for field in ("id", "repo", "asserts"):
+                value = entry.get(field)
+                if not isinstance(value, str) or not value:
+                    faults.append(f"entry #{i}: required field {field!r} is missing or not a string")
+            if isinstance(entry.get("id"), str):
+                if entry["id"] in seen:
+                    faults.append(f"duplicate entry id {entry['id']}")
+                seen.add(entry["id"])
+            if isinstance(entry.get("anchors"), str) or isinstance(entry.get("quotes"), str):
+                faults.append(f"entry {entry.get('id', i)}: anchors/quotes must be lists, not a string")
+            kind = entry.get("asserts")
+            # An entry that names no resolver target would reach the network with None interpolated
+            # into the URL path and be reported as a dead citation rather than a malformed register.
+            if kind in ("file-at-revision", "file-at-branch", "removed-at-commit", "local-file"):
+                if not entry.get("path"):
+                    faults.append(f"entry {entry.get('id', i)}: {kind} asserts a path but carries none")
+                if kind != "local-file" and not entry.get("revision"):
+                    faults.append(f"entry {entry.get('id', i)}: {kind} asserts a revision but carries none")
+            elif kind == "blob-object" and not entry.get("blob"):
+                faults.append(f"entry {entry.get('id', i)}: blob-object asserts a digest but carries none")
+            elif kind == "commit-object" and not (entry.get("commit") or entry.get("revision")):
+                faults.append(f"entry {entry.get('id', i)}: commit-object names neither a commit nor a revision")
+            # `blocking: false` is the register's only way to exempt an entry from gating, so it has to
+            # be confined to the assertion kinds whose semantics file says cannot decay. Without this
+            # bound, marking one pinned `file-at-revision` entry advisory hides a dead citation from
+            # the exit status entirely: `dead` filters on Verdict.blocking, so nothing else reports it.
+            if entry.get("blocking") is False:
+                advisory = _advisory_kinds(register)
+                if isinstance(kind, str) and kind not in advisory:
+                    faults.append(f"entry {entry.get('id', i)}: asserts {kind!r} against a pinned object "
+                                  "identifier but sets blocking false; only the kinds named in "
+                                  "semantics.advisory_kinds (" + ", ".join(sorted(advisory)) +
+                                  ") may be advisory, because a dead citation cannot be reclassified "
+                                  "as owner-controlled state by editing this file")
+    return faults
+
+
+def census_gaps(register: dict, sources: dict[str, str]) -> list[str]:
+    """Reasons this run has measured nothing, and therefore may not report success.
+
+    Phase 1's second limb is what keeps a green run meaningful: every object id and every
+    `path:line` anchor the swept documents print must be carried by an entry. That limb only bites
+    when there is something to compare on both sides. Empty `documents`, empty `entries`, or a
+    document set that yields no citation tokens at all leaves the cross-check comparing two empty
+    sets, which is vacuously satisfied -- and `main` would then print PASSED and exit 0. This
+    function turns that state into a verdict of "not measured" instead of "clean".
+    """
+    gaps: list[str] = []
+    entries = register.get("entries") or []
+    if not entries:
+        gaps.append("the register carries 0 entries, so no citation was resolved in this run")
+    if not any(e.get("blocking", True) for e in entries if isinstance(e, dict)):
+        gaps.append("no entry in the register is blocking, so phase 2 cannot fail this run whatever "
+                    "it resolves -- every citation has been marked advisory")
+    swept = sum(len(ids) + len(anchors) + len(pairs)
+                for ids, anchors, pairs in (citation_tokens(text) for text in sources.values()))
+    if sources and not swept:
+        gaps.append(f"none of the {len(sources)} swept document(s) yielded a single object id, path "
+                    "anchor or line anchor, so the extractor matched nothing and a green phase 1 would "
+                    "be vacuous rather than clean")
+    return gaps
 
 
 # --------------------------------------------------------------------------------------
@@ -674,6 +794,73 @@ def self_test() -> int:
         print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(errs)} consistency error(s)"
               + (f" -- {errs[0][:90]}" if errs else ""))
         failures += 0 if ok else 1
+
+    # Census integrity: an empty sweep must read as "not measured", never as "clean". These are the
+    # inputs that historically reached the PASSED branch -- a gutted register cross-checked against
+    # a gutted document set satisfies both limbs of rule 2 vacuously, because there is nothing on
+    # either side to disagree. Every case here asserts a non-empty fault list.
+    valid = {"documents": ["SECURITY.md"], "entries": [dict(good[0])]}
+    census_cases: list[tuple[str, dict, dict[str, str], str]] = [
+        ("a register with no entries is a measurement failure",
+         {"documents": ["SECURITY.md"], "entries": []}, {"SECURITY.md": doc},
+         "carries 0 entries"),
+        ("a register sweeping no documents is a measurement failure",
+         {"documents": [], "entries": [dict(good[0])]}, {},
+         "non-empty list of paths to sweep"),
+        ("the emptied-in-both-directions register is a measurement failure",
+         {"documents": [], "entries": []}, {},
+         "0 entries"),
+        ("swept documents the extractor matches nothing in is a measurement failure",
+         {"documents": ["SECURITY.md"], "entries": [dict(good[0])]},
+         {"SECURITY.md": "Prose with no backticked paths, no anchors and no object ids."},
+         "yielded a single object id"),
+        ("no blocking entry left means phase 2 cannot fail",
+         {"documents": ["SECURITY.md"],
+          "entries": [{**good[0], "asserts": "file-at-branch", "blocking": False},
+                      {**good[1], "asserts": "file-at-branch", "blocking": False},
+                      {**good[2], "asserts": "platform-route", "blocking": False}]},
+         {"SECURITY.md": doc},
+         "no entry in the register is blocking"),
+        ("a well-formed non-empty census has no integrity fault", valid, {"SECURITY.md": doc}, ""),
+    ]
+    for label, reg, srcs, want_needle in census_cases:
+        faults = validate_register(reg) + census_gaps(reg, srcs)
+        # Assert the named fault, not merely that some fault fired: several guards overlap on a gutted
+        # register, so a non-empty check alone would keep passing with any one guard deleted.
+        ok = (any(want_needle in f for f in faults) if want_needle else not faults)
+        print(f"  [{'ok' if ok else 'FAIL'}] {label}: {len(faults)} integrity fault(s)"
+              + (f" -- {faults[0][:88]}" if faults else ""))
+        failures += 0 if ok else 1
+
+    # A register that parses as JSON but is structurally wrong must reach exit 2 as malformed rather
+    # than raising KeyError/TypeError out of main(), which would exit 1 and read as a dead citation.
+    shape_cases = [
+        ("entries key absent", {"documents": ["SECURITY.md"]}, "has no 'entries' key"),
+        ("entries null", {"documents": ["SECURITY.md"], "entries": None}, "must be a list"),
+        ("entries not a list", {"documents": ["SECURITY.md"], "entries": {"id": "a"}}, "must be a list"),
+        ("entry not an object", {"documents": ["SECURITY.md"], "entries": ["SECURITY.md"]},
+         "not an object"),
+        ("entry missing asserts", {"documents": ["SECURITY.md"],
+                                   "entries": [{"id": "a", "repo": "FAKE"}]},
+         "required field 'asserts'"),
+        ("documents null", {"documents": None, "entries": [dict(good[0])]},
+         "non-empty list of paths to sweep"),
+        ("pinned file-at-revision demoted to advisory",
+         {"documents": ["SECURITY.md"], "entries": [{**good[0], "blocking": False}]},
+         "sets blocking false"),
+        ("file-at-revision with no path",
+         {"documents": ["SECURITY.md"],
+          "entries": [{"id": "a", "repo": "FAKE", "asserts": "file-at-revision",
+                       "revision": revision}]},
+         "asserts a path but carries none"),
+    ]
+    for label, reg, want_needle in shape_cases:
+        faults = validate_register(reg)
+        ok = any(want_needle in f for f in faults)
+        print(f"  [{'ok' if ok else 'FAIL'}] malformed register rejected: {label}: {len(faults)} fault(s)"
+              + (f" -- {faults[0][:88]}" if faults else ""))
+        failures += 0 if ok else 1
+
     print(("self-test FAILED: the gate cannot detect a dead citation"
            if failures else "self-test passed: every planted dead citation and register drift was caught"))
     return 1 if failures else 0
@@ -703,9 +890,36 @@ def main(argv: list[str]) -> int:
         return 2
     try:
         register = json.loads(register_file.read_text(encoding="utf-8"))
-        sources = {name: (root / name).read_text(encoding="utf-8") for name in register["documents"]}
-    except (json.JSONDecodeError, KeyError, OSError) as exc:
+    except (json.JSONDecodeError, OSError) as exc:
         print(f"FATAL: {REGISTER_PATH} is malformed: {exc}", file=sys.stderr)
+        return 2
+
+    faults = validate_register(register)
+    if faults:
+        print(f"FATAL: {REGISTER_PATH} is malformed:", file=sys.stderr)
+        for fault in faults:
+            print(f"  - {fault}", file=sys.stderr)
+        print("No verdict was reached for any citation; this run does not report success.",
+              file=sys.stderr)
+        return 2
+
+    try:
+        sources = {name: (root / name).read_text(encoding="utf-8") for name in register["documents"]}
+    except OSError as exc:
+        print(f"FATAL: {REGISTER_PATH} names a document this checkout cannot read: {exc}",
+              file=sys.stderr)
+        return 2
+
+    # A census that swept nothing is a measurement failure, not a clean verdict. Both of these run
+    # before phase 1 so an empty register can never reach the "PASSED" branch at the end of main.
+    gaps = census_gaps(register, sources)
+    if gaps:
+        print("MEASUREMENT FAILURE: the citation census is empty, so nothing was verified:",
+              file=sys.stderr)
+        for gap in gaps:
+            print(f"  - {gap}", file=sys.stderr)
+        print(f"Register: {len(register['entries'])} entries over {len(register['documents'])} "
+              "document(s). This run does not report success.", file=sys.stderr)
         return 2
 
     verdicts: list[Verdict] = []
