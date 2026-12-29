@@ -92,7 +92,51 @@ prose for a human reporter to read. The check then enforces two things:
    or invent a quotation the prose never makes; and every 40-character object id and every line anchor printed
    in those documents must be carried by some entry, so a citation added to prose without being verified fails
    the run instead of passing it. That second rule is what keeps a green run meaningful: without it the check
-   could be quietly narrowed until nothing remained to fail.
+   could be quietly narrowed until nothing remained to fail. "Those documents" is the list the register itself
+   publishes under `documents` — read it from `security/citations.json` rather than from this sentence, because
+   a hand-copied scope is exactly the thing that goes stale.
+
+### What the citation gate actually covers, measured 2026-12-29
+
+This is a scope statement so that nobody reads a green run as estate-wide citation integrity. The consistency
+phase opens exactly the documents named in the register's `documents` array — today `SECURITY.md` and
+`CODE_OF_CONDUCT.md` — and no other file in this repository, and no file in any other repository, is swept.
+The organisation profile page and this repository's own `README.md`, which carry most of the estate's published
+revision citations, are **not** in that set, so the gate cannot fail on them however far they decay. Measured
+2026-12-29 against `main` at `659f507` in this repository, which was the live tip when the numbers below were
+taken:
+
+```
+$ python - <<'PY'
+import json, re, pathlib
+r = json.loads(pathlib.Path("security/citations.json").read_text(encoding="utf-8"))
+four = ["SECURITY.md", "CODE_OF_CONDUCT.md", "profile/README.md", "README.md"]
+reg = set()
+for e in r["entries"]:
+    reg |= set(re.findall(r"\b[0-9a-f]{40}\b", json.dumps(e)))
+print("register entries:", len(r["entries"]), "| distinct 40-hex ids registered:", len(reg))
+for d in four:
+    s = set(re.findall(r"\b[0-9a-f]{40}\b", pathlib.Path(d).read_text(encoding="utf-8")))
+    print(f"{d}: {len(s)} ids, {len(s - reg)} of them unregistered")
+u = set().union(*(set(re.findall(r"\b[0-9a-f]{40}\b", pathlib.Path(d).read_text(encoding='utf-8'))) for d in four))
+print("union over the four documents:", len(u), "distinct ids;", len(u - reg), "carried by no entry")
+PY
+register entries: 34 | distinct 40-hex ids registered: 17
+SECURITY.md: 17 ids, 0 of them unregistered
+CODE_OF_CONDUCT.md: 0 ids, 0 of them unregistered
+profile/README.md: 57 ids, 56 of them unregistered
+README.md: 53 ids, 50 of them unregistered
+union over the four documents: 91 distinct ids; 74 carried by no entry
+```
+
+Adding the two unswept files to `documents` was attempted in the same session and the offline phase reports
+`FAILED: 124 register/prose consistency error(s)` with exit status 1: those pages publish line anchors and
+repository paths that no register entry carries, alongside the 74 ids above. Widening the gate is therefore the
+correct change and it is deliberately **not** this one, because a gate made wider than its register is red by
+enumeration rather than by finding anything. The order that keeps CI meaningful is: author the missing entries
+first, then add the documents, in the same change. Until that lands, read a passing
+`Security citation integrity` run as *the swept documents are internally consistent with the register*, and
+nothing more — it is not evidence that any citation on the profile page resolves.
 
 Quoted wording is compared after normalising markdown decoration, unicode punctuation, case and whitespace, and
 per paragraph rather than per line, because the cited files hard-wrap sentences. Entries whose assertion is
