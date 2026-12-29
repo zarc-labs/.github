@@ -163,6 +163,92 @@ Provenance: DELEGATED_AGENT_GENESIS_2026-12-28. Review status NOT_RECORDED; an a
 human review requirement. No release, tag, approval, sign-off or qualification was created or implied by this
 correction.
 
+### Dated correction 2026-12-29 — the `v1.0.0` enumeration in this section is a 2026-12-20 reading
+
+The sentences at the start of this section ("Each repository now carries exactly one annotated `v1.0.0` tag
+and one published GitHub Release", "All three tags are annotated but unsigned") are **retained verbatim as
+the 2026-12-20 measurements they are**; their present tense was never maintained and is not corrected in
+place, because rewriting a dated observation would destroy the record of what was true when it was written.
+The block above this one, dated 2026-12-28 (later revision), was re-checked this session and is **accurate as
+written** for OAIF: `main` is still `199f84ab…`, `VERSION` is still `6.0.1`, `git ls-remote --tags` still
+returns exactly four lightweight refs `v4.0.0`, `v5.0.0`, `v6.0.0`, `v6.0.1`, and the release list is still
+`["v6.0.1","v6.0.0","v4.0.0"]`. What had not been re-measured anywhere on this page is the six-repository
+matrix the two opening sentences assume.
+
+Re-measured 2026-12-29, each repository read at its own live `main`:
+
+```
+$ gh repo list zarc-labs --limit 100 --json name                       -> 6 repositories
+$ git ls-remote --tags https://github.com/zarc-labs/<repo>             # tag names, peeled = annotated
+$ gh api repos/zarc-labs/<repo>/releases --jq '.[]|"\(.tag_name):\(.id)"'
+
+repo                main           tags                          annotated   releases
+ZARC                181f1891…      v1.0.0, v6.0.0                2 of 2      1: v1.0.0 (488611360)
+ZARC-Studio         0977a238…      v1.0.0, v6.0.0                2 of 2      1: v1.0.0 (488400521)
+OAIF                199f84ab…      v4.0.0, v5.0.0, v6.0.0, v6.0.1  0 of 4    3: v6.0.1 (501442517),
+                                                                            v6.0.0 (500282239),
+                                                                              v4.0.0 (498169164)
+zarc-master-srs     f4b9b30…       v5.0.0                        1 of 1      1: v5.0.0 (499240917)
+OAIF-verification   df7b02ae…      none                          —           none
+.github             659f5078…      none                          —           none
+```
+
+Read against the 2026-12-20 sentences, that table says three things a reader must not carry forward:
+
+- **"exactly one annotated `v1.0.0` tag" holds for none of the six repositories now.** ZARC and ZARC-Studio
+  each carry **two** annotated tags (`v1.0.0` and `v6.0.0`); `zarc-master-srs` has never had a `v1.0.0` tag
+  here and is at `v5.0.0`; OAIF, OAIF-verification and `.github` have no `v1.0.0` tag at all. The number of
+  published releases is 1, 1, 3, 1, 0, 0 in the rows above — not one each.
+- **"All three tags are annotated" is false for OAIF.** Its four refs return no peeled `^{}` line from
+  `git ls-remote --tags`, and `GET /repos/zarc-labs/OAIF/git/ref/tags/v6.0.1` reports
+  `object.type = "commit"` rather than `"tag"`, i.e. they are lightweight tags. The same probe on ZARC
+  `v1.0.0` and ZARC-Studio `v1.0.0` reports `object.type = "tag"`. Annotation status is therefore mixed
+  across the estate, not uniform.
+- **`v2.0.0` and `v3.0.0` remain absent, and the probe distinguishes absent from unavailable.** Each miss is
+  shown beside a hit from the same session, so a 404 here cannot be an outage artifact:
+
+  ```
+  $ curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/zarc-labs/OAIF                    -> 200 (positive control)
+  $ curl -s -o /dev/null -w '%{http_code}' .../repos/zarc-labs/OAIF/releases                               -> 200 (positive control)
+  $ curl -s -o /dev/null -w '%{http_code}' .../repos/zarc-labs/OAIF/releases/tags/v4.0.0                   -> 200
+  $ curl -s -o /dev/null -w '%{http_code}' .../repos/zarc-labs/OAIF/git/refs/tags/v4.0.0                   -> 200
+  $ curl -s -o /dev/null -w '%{http_code}' .../repos/zarc-labs/OAIF/releases/tags/v3.0.0                   -> 404
+  $ curl -s -o /dev/null -w '%{http_code}' .../repos/zarc-labs/OAIF/git/refs/tags/v2.0.0                   -> 404
+  ```
+
+Re-derive every value above, and this table itself, with:
+
+```
+for r in ZARC ZARC-Studio OAIF zarc-master-srs OAIF-verification .github; do
+  printf '%-18s main=%s tags=%s releases=%s\n' "$r" \
+    "$(git ls-remote https://github.com/zarc-labs/$r refs/heads/main | cut -c1-12)" \
+    "$(git ls-remote --tags https://github.com/zarc-labs/$r | awk '{print $2}' | sed 's|refs/tags/||' | tr '\n' ' ')" \
+    "$(gh api repos/zarc-labs/$r/releases --jq '[.[].tag_name] | join(",")')"
+done
+```
+
+Revisions are printed as short prefixes in this block rather than as full object ids. That is deliberate and
+not an oversight: the organisation's citation-integrity gate resolves only the documents listed in
+`security/citations.json` `documents`, which are `SECURITY.md` and `CODE_OF_CONDUCT.md`, so a 40-hex id added
+to this profile page is published without ever being registered or resolved. The commands above print the
+full identifiers on demand, which keeps this correction re-derivable without widening that gap.
+
+**The `main` column of that table decays within hours, and did.** Re-measured later on the same day from the
+citation gate's own output and from `git ls-remote`: ZARC `main` had moved from `181f1891…` to `67191a5d…` and
+ZARC-Studio from `0977a238…` to `080ed933…`, while OAIF `199f84ab…`, zarc-master-srs `f4b9b30…`,
+OAIF-verification `df7b02ae…` and `.github` `659f5078…` were unchanged. Those are merges landing, not errors in
+the reading. Run the loop above before quoting a tip from this table; the tags and releases columns move far
+slower than the `main` column does.
+
+A tag, a release page and a `prerelease` label are platform state, not assurance. Nothing here records a
+review, an approval, a certification or a qualification, and no `v2.0.0` or `v3.0.0` publication is asserted
+or denied beyond the probes printed above.
+
+Provenance: DELEGATED_AGENT_DEEPREVIEW_2026-12-29. Review status NOT_RECORDED; an agent-authored measurement
+is not an independent human review and cannot satisfy a human review requirement. No tag, release, approval,
+sign-off or qualification was created, restored or implied by this correction.
+
+
 [ZARC licensing (Apache-2.0 default; legacy notices retained)](https://github.com/zarc-labs/ZARC/blob/main/LICENSING.md) · [ZARC verification status](https://github.com/zarc-labs/ZARC/blob/main/docs/verification/integration-status.md) · [Studio verification](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/verification.md) · [OAIF licensing policy amendment (at its `v1.0.0` revision; the file is absent from the current `main` tree)](https://github.com/zarc-labs/OAIF/blob/234a1cda7b0d42c626701588124e78bac6c4bc66/governance/licensing-policy-amendment.json)
 
 
