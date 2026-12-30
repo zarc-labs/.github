@@ -75,3 +75,9 @@ These proposals do not establish current compatibility, available equipment or p
 ## Promotion conditions
 
 Consolidate in pre-main; preserve unique work. Record exact candidate revisions, applicable hosted verification results, observed installation behavior, interoperability and owner decisions. Do not promote incomplete engineering work. M4 is the target, not a result of this document. M5/M6 require external evidence.
+
+## Reproducible source-alignment check
+
+Use the exact source revisions recorded in [the source comparison record](reference-source-comparison.json), or select and record a new explicit set. From the coordination checkout, run `node genesis/compare-reference.mjs <OAIF-checkout> <ZARC-checkout> <Studio-checkout>`. Run `node genesis/compare-reference.mjs --self-test` to exercise the comparator's focused assertions without source checkouts.
+
+The 2026-12-30 source comparison measured three matching carried inputs (Genesis declaration, bundle schema and language), one inventory-only ZARC entry (migrated temperature), and one different carried release manifest. The declared verifier pin and consumer identities must also be reconciled; matching declaration text does not authorize or verify a release. The comparator exits nonzero on difference. The record distinguishes direct remote observations from its local synthetic self-test; no integrated runtime, installation or conformance verdict follows from either. Use the [candidate manifest](candidate-manifest.json) for the current candidate status and outstanding gates.
