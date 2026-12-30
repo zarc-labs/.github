@@ -2,6 +2,15 @@
 
 **RC1 in progress, 2026-12-30. Not a production release or authorization.** Genesis is the coordinated initiative, not a component version.
 
+> **Superseded on 2026-12-31 for measurement purposes.** This register is the kickoff record and is kept
+> intact as written; it is no longer the authoritative value set. For current revisions, artifacts, four-state
+> status per component, gate rows with named evidence, maturity levels, the hardware roadmap and the evaluator
+> package, read [ecosystem-release-manifest.json](ecosystem-release-manifest.json) and its
+> [method record](ecosystem-release-manifest-method.md), plus
+> [kickoff-corrections-2026-12-31.md](kickoff-corrections-2026-12-31.md) for the eleven places today's
+> measurement differs from what is written below. Nothing below was edited; each superseded value stays where
+> it was recorded.
+
 ## Starting inventory
 
 These exact remote source revisions are the review inputs, not a tested compatible bundle.
