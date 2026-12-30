@@ -118,7 +118,28 @@
     "domains": 57,
     "initial_proposed_classifications": 15,
     "untriaged": 1168,
-    "approved": false
+    "approved": false,
+    "kickoff_figures_note": "initial_proposed_classifications and untriaged are the 2026-12-30 kickoff reading of the hand-typed README selections and are retained as recorded history, not corrected in place.",
+    "genesis_baseline_2026-12-31": {
+      "measured_at": "2026-12-31",
+      "source_repository": "zarc-master-srs",
+      "source_branch": "genesis/srs-2026-12-30",
+      "source_revision": "35ea4a051e67c53158d5928d02123acae9216d4d",
+      "hand_selections_migrated_to_data": 83,
+      "rows_with_a_derived_class": 1183,
+      "derived_class_counts": {
+        "mandatory_for_genesis": 107,
+        "optional_for_genesis": 6,
+        "subsequent_development": 644,
+        "experimental": 44,
+        "hardware_required": 123,
+        "external_qualification_required": 122,
+        "not_applicable": 137
+      },
+      "human_approved_classes": 0,
+      "status": "DERIVED_PROPOSAL_NOT_APPROVED",
+      "note": "Every row now carries exactly one class, produced by a 16-rule first-match-wins ladder over the directive's seven classes. This is a derived proposal, not a review: all rows remain Status=DRAFT with Evidence=NOT RUN, approved stays false here, and no row is at or above M4 while its evidence is NOT RUN."
+    }
   },
   "scope_limitations": [
     "No complete Genesis run",
