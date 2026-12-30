@@ -27,6 +27,43 @@ flowchart LR
 | [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | Standalone checks anyone can run to see whether an implementation follows the rules. | Verification harness |
 
 
+## Genesis — coordinated release status (measured 2026-12-31)
+
+**Genesis is an engineering evaluation candidate (RC1), not a supported release.** It is the initiative to
+turn these six repositories into one supported release without changing any component's version identity.
+The measured record lives in [`.github:genesis/`](https://github.com/zarc-labs/.github/tree/main/genesis) —
+an [ecosystem release manifest](https://github.com/zarc-labs/.github/blob/main/genesis/ecosystem-release-manifest.json)
+separating four states per component, a
+[gate assessment](https://github.com/zarc-labs/.github/blob/main/genesis/gate-assessment.md), a
+[maturity assessment](https://github.com/zarc-labs/.github/blob/main/genesis/maturity-assessment.md), a
+[hardware roadmap](https://github.com/zarc-labs/.github/blob/main/genesis/hardware-roadmap.md) and an
+[evaluator package](https://github.com/zarc-labs/.github/blob/main/genesis/sponsorship-package.md).
+
+What those records measured, stated as the estate's own weakest points rather than its best:
+
+- **Declared version and published release disagree.** ZARC and Studio both declare 6.0.0 and both publish
+  only a **v1.0.0** release; each carries a `v6.0.0` tag with no release object and no artifact. Nothing
+  published installs 6.0.0.
+- **Supported platforms: `linux-x64`, with a disclaimer.** The estate's own published
+  `platform-support-declaration.json` verifies one target and marks `windows-x64`, `windows-arm64`,
+  `linux-arm64`, `macos-x64`, `macos-arm64` as `PENDING` with empty evidence; even the verified row notes
+  "Installation, signing, upgrade and qualification remain unassessed," and the file states "no target is
+  QUALIFIED by this document."
+- **Maturity: M3 measured, M4 targeted.** Highest measured level is M3; the verifier is M2 (no version, no
+  tag, no release). M5 and M6 are unassigned because they require evidence from outside this organization.
+- **No authorization exists yet.** `release_authorization: NOT_GRANTED`, `consumer_cutover: NOT_AUTHORIZED`,
+  `independent_review: NOT_RUN`, `rights_clearance: NOT_RECORDED`, and all tags are unsigned.
+- **One measured interface divergence is open.** The `edition6/release.json` ZARC carries is not the one
+  OAIF published, and the verifier's input lock points at an OAIF revision 260 commits behind `main`.
+- **Gate result: 3 FAIL, 11 INCOMPLETE, 1 EXTERNAL DECISION REQUIRED, 0 PASS.**
+
+Reproduce the integrity claims without network, build or credentials:
+`node genesis/compare-reference.mjs --self-test` and
+`node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <dir-with-checkouts>`.
+
+A green Actions badge is not a verdict. Nothing here has been approved by an outside reviewer, and none of
+it is meant to run in a vehicle on a road.
+
 ## OAIF 6.0.0 candidate demo
 
 **Candidate only — not an authorized release or publication.** The 6.0.0 demo is scoped to the exact candidate evidence below. Publication authorization, rights clearance and human/independent reviews remain pending. The demo does not establish production qualification, certification, conformance, partner endorsement or authorized consumer cutover.
@@ -60,6 +97,15 @@ The OAIF and OAIF-verification identities above were re-read from each repositor
 | [ZARC](https://github.com/zarc-labs/ZARC) | Vendor-neutral automotive engineering evidence exchange, portable runtime development and verification | [Engineering portal](https://zarc-labs.github.io/ZARC/) · [Requirements](https://github.com/zarc-labs/ZARC/tree/main/docs/requirements) · [Architecture](https://github.com/zarc-labs/ZARC/tree/main/docs/architecture) |
 | [ZARC Studio](https://github.com/zarc-labs/ZARC-Studio) | Local-first visual vehicle engineering, synthetic vehicle simulation, signal analysis and extension development | [Published site](https://zarc-labs.github.io/ZARC-Studio/) · [Getting started](https://github.com/zarc-labs/ZARC-Studio#readme) · [Feature status](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/feature-status.md) · [Architecture](https://github.com/zarc-labs/ZARC-Studio/blob/main/docs/architecture.md) |
 | [OAIF](https://github.com/zarc-labs/OAIF) | Proposed vendor-neutral automotive interface specifications and independently executable conformance contracts | [Frozen status surface (stale build; its publisher and source records were removed from the repository on 2026-12-18, so it is not a current statement of the release state — read `edition6/release.json` instead)](https://zarc-labs.github.io/OAIF/) · [Project overview](https://github.com/zarc-labs/OAIF#readme) · [Historical experimental review candidate (MIT, pinned revision)](https://github.com/zarc-labs/OAIF/blob/9040bd3f0000dbefe908f42ac562205a54b2f9c0/candidates/0.1.0-candidate.1/README.md) |
+| [zarc-master-srs](https://github.com/zarc-labs/zarc-master-srs) | Master requirements register: one place listing every requirement the finished product must meet, with where each came from | [Published `v5.0.0` release](https://github.com/zarc-labs/zarc-master-srs/releases/tag/v5.0.0) · [Register README](https://github.com/zarc-labs/zarc-master-srs#readme) |
+| [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | Standalone reference checks anyone can run against an implementation of the contract | [README](https://github.com/zarc-labs/OAIF-verification#readme) · [hosted runs](https://github.com/zarc-labs/OAIF-verification/actions) — **no version tag and no release exists here**, so pin it by commit |
+
+**Two of these five rows were missing until 2026-12-31.** The table listed three projects while the "What this
+is, in plain words" table above it listed five and the mermaid diagram above that showed all five, so the
+verifier and the requirements register were described to a visitor and then absent from the "start here"
+surface. That omission made the estate look three-project-sized and hid precisely the two repositories with
+the weakest publication state — one carries no version string at all, the other had 15 of 1,183 requirement
+rows classified. Re-derive the estate with `gh repo list zarc-labs --limit 100 --json name`.
 
 **Historical record:** The dated metadata, four-repository estate census, intake, workflow, branch, version, gate and release observations below are retained as measured history (2026-12-19 through 2026-12-24), not a current inventory or authorization statement for 6.0.0. In particular, the four-repository count predates the verifier and SRS links above; it has not been re-censused by this change. Read each repository's current records before relying on any previous observation.
 

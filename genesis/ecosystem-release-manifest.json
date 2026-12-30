@@ -1,0 +1,405 @@
+{
+  "schema": "zarc-labs.genesis-ecosystem-release-manifest/1",
+  "ecosystem_release_name": "ZARC Labs Genesis — coordinated engineering release candidate 1",
+  "ecosystem_release_identifier": "genesis-rc1",
+  "release_scope": "Engineering evaluation scope for six coordinated repositories. NOT a frozen product scope, NOT a supported release, NOT a publication. Genesis is an initiative identity; it does not renumber any component version.",
+  "generated_by": "lane L9-dotgithub, internal engineering review",
+  "measured_utc": "2026-12-31T00:05Z",
+  "measurement_basis": "Every revision, tag, release, asset, blob and run id below was re-read on 2026-12-30/31 from the live remotes with the commands recorded in genesis/ecosystem-release-manifest-method.md. Values from the 2026-12-30 kickoff are superseded siblings, retained in genesis/candidate-manifest.json and genesis/kickoff-corrections-2026-12-31.md, not rewritten.",
+  "authority": {
+    "this_file_is": "the measured ecosystem release manifest for Genesis RC1 evaluation",
+    "this_file_is_not": [
+      "an approval",
+      "a publication authorization",
+      "an independent or third-party qualification",
+      "a conformance verdict",
+      "an M4 certification"
+    ],
+    "author_review_status": "INTERNAL_ENGINEERING_ONLY",
+    "human_review_requirement_satisfied": false
+  },
+
+  "state_model": {
+    "declared": "a version, tag or identity string exists in the tree at the named revision",
+    "tested": "a machine-executed verification run is recorded against the named revision",
+    "approved": "a named human authority decision exists and is locatable in a record",
+    "published": "an immutable distribution artifact is attached to a public release object",
+    "note": "These four are independent. The estate contains objects in every single-state combination; see each component's four states."
+  },
+
+  "specification_formats": [
+    {
+      "format": "oaif/6.0.0",
+      "role": "interface contract identity a consumer validates against",
+      "declared_in": "OAIF edition6/release.json",
+      "measured_note": "A patch release does not move this identity; OAIF release 6.0.1 still carries format oaif/6.0.0."
+    },
+    {
+      "format": "zarc-labs.genesis-candidate-status/1",
+      "role": "kickoff candidate status register",
+      "declared_in": "genesis/candidate-manifest.json"
+    },
+    {
+      "format": "zarc-labs.genesis-static-source-comparison/1",
+      "role": "carried-source comparison record",
+      "declared_in": "genesis/reference-source-comparison.json"
+    },
+    {
+      "format": "oaif-verification.source-lock",
+      "role": "verifier input identity lock",
+      "declared_in": "OAIF-verification source-lock.json"
+    }
+  ],
+  "applicable_specification_formats": {
+    "OAIF": "oaif/6.0.0",
+    "requirements_baseline": "3.0.0-draft.1 (ZARC architecture baseline; a DRAFT, see corrections C-1)",
+    "verifier_identity": "no version string exists; identity is the revision 57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb plus its source-lock.json"
+  },
+
+  "components": [
+    {
+      "repository": "zarc-labs/OAIF",
+      "role": "interface specification",
+      "component_release_version": "6.0.1",
+      "interface_format": "oaif/6.0.0",
+      "exact_source_revisions": {
+        "main": "1a04f4a1c65047a312e090398404244fdf13baf9",
+        "pre_main": "9d48210b6fa6d75092d448657a5715a930abe3d0",
+        "candidate": "9d48210b6fa6d75092d448657a5715a930abe3d0",
+        "released_tag_v6_0_1": "1114e5a2ac7ad6d445b9a4d613cb460302673de8",
+        "released_tag_v6_0_0": "b78f386513d1b143edf129ffbe020ed0db838687",
+        "released_tag_v4_0_0": "453a17322da7322cc7f901c53063d5ce701bf020",
+        "tag_v5_0_0_no_release": "f449a24253748631d7f4e4328a13a9897238bc16"
+      },
+      "released_revision_lag": "v6.0.1 target is 33 commits behind main (git rev-list --count 1114e5a2..1a04f4a1)",
+      "tag_type": "lightweight (git ls-remote --tags returns no peeled ^{} line; GET git/ref/tags/v6.0.1 reports object.type commit)",
+      "states": {
+        "declared": {"state": "YES", "evidence": "VERSION blob '6.0.1' at pre-main; edition6/release.json format oaif/6.0.0"},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Edition 6 contract checks run 52846293332 completed/success at 1a04f4a1c650; Push on main 52846291608 success; Push on pre-main success at 9d48210b6fa6", "limit": "no run at the released subject 1114e5a2 is cited here"},
+        "approved": {"state": "NO", "evidence": "edition6/release.json reads publication 'blocked' with independentReview, rights and owner all 'pending' — inside the published ZIP as well as at main"},
+        "published": {"state": "YES", "evidence": "release 501442517 v6.0.1 published 2026-12-28T20:37:20Z, 2 assets; release 500282239 v6.0.0 published 2026-12-28T03:00:05Z, 2 assets; release 498169164 v4.0.0 has 0 assets"}
+      },
+      "distribution_artifacts": [
+        {"release": "v6.0.1", "name": "OAIF-6.0.1.zip", "sha256": "a37e22fa042b4631cbefda4a3c47fb61465ff70d16333039b9f01f60cdffeb8a", "bytes": 349333, "provenance": "byte size and digest recorded in this repository's README.md 2026-12-28 pass; not re-downloaded by this lane"},
+        {"release": "v6.0.1", "name": "OAIF-6.0.1.zip.sha256"},
+        {"release": "v6.0.0", "name": "OAIF-6.0.0.zip"},
+        {"release": "v6.0.0", "name": "OAIF-6.0.0.zip.sha256"}
+      ],
+      "known_limitations": [
+        "Release is an owner-directed waiver of pending review and rights records, not a review.",
+        "v5.0.0 is tagged but has no release; v4.0.0 release has zero assets.",
+        "edition6/release.json carried by ZARC differs from the OAIF original (see carried_source_comparison)."
+      ],
+      "authorization_reference": null,
+      "compatibility_status": "DECLARED_ONLY"
+    },
+    {
+      "repository": "zarc-labs/zarc-master-srs",
+      "role": "master requirements specification",
+      "component_release_version": "5.0.0",
+      "exact_source_revisions": {
+        "main": "ef6cad19c9208d24748ed598e08681115f039dc4",
+        "pre_main": "b59af9fee9b2f56902b89a99fe615b8857052d4a",
+        "candidate": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e",
+        "released_tag_v5_0_0_peeled": "f4b406dc2a202513121dea0fc7a2508399a4e894"
+      },
+      "tag_type": "annotated",
+      "states": {
+        "declared": {"state": "YES", "evidence": "package.json name zarc-master-srs version 5.0.0 at pre-main b59af9fee9b2"},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated verification run 52638771114 completed/success at ef6cad19c920, 2026-12-29T23:40Z", "limit": "pre-main has 0 workflow runs ever recorded; the candidate revision has none either"},
+        "approved": {"state": "NO", "evidence": "requirement classifications are draft; the register itself records approved: false"},
+        "published": {"state": "YES", "evidence": "release 499240917 v5.0.0 published 2026-12-27T06:14:15Z with 3 assets"}
+      },
+      "distribution_artifacts": [
+        {"release": "v5.0.0", "name": "SRS.md"},
+        {"release": "v5.0.0", "name": "SHA256SUMS.txt"},
+        {"release": "v5.0.0", "name": "zarc-master-srs-5.0.0-machine-form.zip"}
+      ],
+      "requirements_baseline_note": "This repository is the requirements source; the ZARC architecture baseline that consumes it is 3.0.0-draft.1, a separate identity.",
+      "known_limitations": [
+        "No CI path exists for pre-main; the Genesis requirements lane is unverified by any hosted run at its candidate revision.",
+        "Requirement classification coverage was 15 of 1183 rows at the kickoff reading and is being extended by the srs lane concurrently."
+      ],
+      "authorization_reference": null,
+      "compatibility_status": "DECLARED_ONLY"
+    },
+    {
+      "repository": "zarc-labs/OAIF-verification",
+      "role": "compatible verifier / reference conformance harness",
+      "component_release_version": null,
+      "compatible_verifier_identity": {
+        "form": "revision, not version",
+        "repository": "zarc-labs/OAIF-verification",
+        "revision": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb",
+        "version_string_present": false,
+        "version_string_note": "no package.json exists at that revision; root entries are .github LICENSE NOTICE README.md archive candidate edition5 edition6 overlay release-evidence source-lock.json stage.py",
+        "locked_inputs": {
+          "source_lock_format": "oaif-verification.source-lock",
+          "locks_oaif_revision": "375c31866d393bcd2ff56307db25efa4daa2400f",
+          "locks_oaif_tree": "612691cceafb7bdd082a5517d547e49a7d72220a",
+          "measured_relation": "that locked OAIF revision is an ancestor of OAIF main, dated 2026-12-25T22:41Z, and 260 commits behind OAIF main — it predates the v6.0.0 tag",
+          "declared_scope": "Historical reference implementation, selected native and peer test source and environment inputs. Not a qualification decision or separate independent implementation."
+        }
+      },
+      "exact_source_revisions": {
+        "main": "3a569a77a05c31f4b78464d01b016cb32fe31c23",
+        "pre_main": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb",
+        "candidate": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb"
+      },
+      "tag_type": "no tags at all",
+      "states": {
+        "declared": {"state": "PARTIAL", "evidence": "no version identity is declared; only source-lock.json and the commit itself identify it"},
+        "tested": {"state": "YES_AT_MAIN_TIP_STALE", "evidence": "OAIF external reference verification run 52641528535 completed/success at 3a569a77a05c, 2026-12-29T23:59Z", "limit": "pre-main has 0 workflow runs ever recorded; its workflow triggers on main only"},
+        "approved": {"state": "NO", "evidence": "no approval record; self-attested reference checks"},
+        "published": {"state": "NO", "evidence": "0 releases, 0 tags — nothing is published as an artifact"}
+      },
+      "distribution_artifacts": [],
+      "known_limitations": [
+        "Carries no release version and no tag, so it cannot be pinned by anything but a raw commit SHA.",
+        "Its source lock points at a historical OAIF revision 260 commits behind the shipped specification; pairing the published verifier with the published OAIF release is therefore NOT established by the lock.",
+        "Checks are synthetic reference checks; running them is not independent proof."
+      ],
+      "authorization_reference": null,
+      "compatibility_status": "NOT_VERIFIED"
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "role": "engineering tooling and runtime",
+      "component_release_version": "declared 6.0.0; published 1.0.0",
+      "version_split": {
+        "declared": "pyproject.toml name zarc-engineering version 6.0.0 at pre-main 8d338adcf7f5",
+        "published_release": "v1.0.0 only (release 488611360, published 2026-12-18T23:51:49Z)",
+        "v6_0_0_tag": "annotated tag object d165d12efc136c7d10ab4215bbea48a1639d3cbd peeling to commit 53480e6b13dac13c82e71ec25f568f5e9b4860e9, dated 2026-12-29T05:07Z, ancestor of main and pre-main",
+        "consequence": "a v6.0.0 tag exists with NO GitHub Release and NO artifacts; the only published artifacts are 1.0.0-versioned. An installer that resolves 'latest release' gets 1.0.0."
+      },
+      "requirements_baseline": "3.0.0-draft.1",
+      "requirements_baseline_source": "docs/architecture/27-readiness.md:69 at 8d338adcf7f5: 'The architecture baseline remains 3.0.0-draft.1' — the same line states a draft merge is not approval and must not be cited as evidence of approval",
+      "exact_source_revisions": {
+        "main": "9144e01c9628f38a42fcc83344a6c36887ae826a",
+        "pre_main": "8d338adcf7f5ab280606e9b66bc56d25439cbeff",
+        "candidate": "db30a2c40c27776c9d7abac4e8741415ff5444fe",
+        "released_tag_v6_0_0_peeled": "53480e6b13dac13c82e71ec25f568f5e9b4860e9",
+        "released_tag_v1_0_0_peeled": "30db685b5337e01063f9bcd12db84e5e2d01eb66"
+      },
+      "tag_type": "annotated, unsigned",
+      "states": {
+        "declared": {"state": "YES", "evidence": "pyproject.toml version 6.0.0 at pre-main and at the candidate revision"},
+        "tested": {"state": "IN_PROGRESS_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52847353103 was still in_progress at 9144e01c9628 when measured; last completed/success was 52813946240 at 93a10c15a6a1; Push on pre-main completed/success at 8d338adcf7f5 and at db30a2c40c27", "limit": "per the campaign brief a Push-on-pre-main row is CodeQL-class legs, not suite evidence"},
+        "approved": {"state": "NO", "evidence": "architecture baseline is a draft; no human release approval located"},
+        "published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; declared 6.0.0 has no release and no artifact"}
+      },
+      "distribution_artifacts": [
+        {"release": "v1.0.0", "name": "zarc_engineering-1.0.0-py3-none-any.whl", "bytes": 1384790, "sha256": "7d8f1401f86c0514ff3ec8be45bc7da3ec69bc076d3ac9b1ca797576539387c9", "version_matches_declaration": false},
+        {"release": "v1.0.0", "name": "zarc_engineering-1.0.0.tar.gz", "bytes": 1485909, "sha256": "e305572e52ab938d6738c0d3afe38ea0a6d13ce906dcb6397716f9e4c39dd638", "version_matches_declaration": false},
+        {"release": "v1.0.0", "name": "certified-distribution.zip", "bytes": 5650588, "sha256": "8c1c0a2f30c2723e74363a95fa7b30af7b2f81931af562ccb64e34e18d608dd0", "warning": "the filename asserts certification; no certification record exists. A filename is not an assurance state."},
+        {"release": "v1.0.0", "name": "dependency-sbom.zip", "bytes": 29934, "sha256": "d05a38a4c12f2dc307e823c6569995820bf6be8ccd45527153765feccb1d41ee"},
+        {"release": "v1.0.0", "name": "portable-sdk-release-windows-2025.zip", "bytes": 4587, "sha256": "77faa159fe9c667470b29d57e2d8545423490acbf052cd8d99f6fda444c89c5d", "measured_contents": "downloaded and listed by this lane: 7 text files totalling 23883 B uncompressed (comparison-tests.txt, python.txt, revision.txt, cmake.txt, runner.txt, scope.txt, sdk-consumer.txt). revision.txt = 30db685b5337 (the v1.0.0 commit); python.txt = Python 3.12.10; runner.txt = Runner: Windows X64; scope.txt = 'Portable C/C++ SDK candidate; no desktop installer, signing or physical acceptance.' It is a provenance bundle, NOT an installable SDK."},
+        {"release": "v1.0.0", "name": "portable-sdk-release-ubuntu-24.04.zip", "bytes": 4809, "sha256": "980c29ab1424124f7fcfc5c6f552538f7aff7429f8864dcfe9aa9a8a95237eff", "measured_contents": "not downloaded by this lane; same generator and comparable size, treated as equivalent until listed"},
+        {"release": "v1.0.0", "name": "BUILD_SHA", "bytes": 41, "sha256": "797097e39fd7e53ebf84330db2623b4e78d8e7b3043c2e28fa9985e537b8de39"},
+        {"release": "v1.0.0", "name": "RELEASE-SHA256SUMS.txt", "bytes": 589, "sha256": "ea320e403bedabac780b816c8d0477d50f2b86ce81f3f0bcd8a343bf5e39ec62"}
+      ],
+      "supported_platforms": {
+        "declared_by_artifact_names": ["windows-2025", "ubuntu-24.04"],
+        "measured_status": "the only artifacts naming these platforms are provenance text bundles; no installer, no signing, no physical acceptance",
+        "qualified": []
+      },
+      "known_limitations": [
+        "Declared 6.0.0 has no published artifact; published artifacts are 1.0.0.",
+        "Requirements baseline is a draft identity (3.0.0-draft.1).",
+        "Suite verification at the main tip was in progress at measurement time, not complete.",
+        "Checkout-based verification and installed-console scope are not the same thing; installed parity is unproven."
+      ],
+      "authorization_reference": null,
+      "compatibility_status": "DECLARED_ONLY"
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "role": "visual engineering and simulation front end",
+      "component_release_version": "declared 6.0.0; published 1.0.0",
+      "version_split": {
+        "declared": "package.json name zarc-studio version 6.0.0 at pre-main 4286b4ad3436",
+        "published_release": "v1.0.0 only (release 488400521, published 2026-12-18T19:50:15Z)",
+        "v6_0_0_tag": "annotated tag object d165d12e-form peer; peels to commit 7df5df3ff32f1af3686f7fb5072967a674da0cf2, dated 2026-12-29T02:33Z, ancestor of pre-main",
+        "consequence": "same split as ZARC: the tag moves, the release does not."
+      },
+      "dependency_surface": "1 runtime dependency, 0 devDependencies, no node_modules committed (kickoff measurement, relied on for scope only)",
+      "exact_source_revisions": {
+        "main": "648f671a005265bd51a17b5a1397ea41e54b4360",
+        "pre_main": "4286b4ad343657459018ff1a55fa96d4982f25ee",
+        "candidate": "4286b4ad343657459018ff1a55fa96d4982f25ee",
+        "released_tag_v6_0_0_peeled": "7df5df3ff32f1af3686f7fb5072967a674da0cf2",
+        "released_tag_v1_0_0_peeled": "ff791807d560bf997780f740a1fa5927b6fa16d4"
+      },
+      "tag_type": "annotated, unsigned",
+      "states": {
+        "declared": {"state": "YES", "evidence": "package.json version 6.0.0 at pre-main"},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52846794524 completed/success at 648f671a0052; Push on pre-main and Generated-surface drift gate both completed/success at 4286b4ad3436", "limit": "the drift gate is documented non-idempotent upstream (Studio issue #1031) and a bare playwright resolution defect exists (Studio issue #1035); a green pre-main row is not suite proof"},
+        "approved": {"state": "NO", "evidence": "no human release approval located; platform declaration's own refusal field disclaims qualification"},
+        "published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; 6.0.0 has no release"}
+      },
+      "distribution_artifacts": [
+        {"release": "v1.0.0", "name": "zarc-studio-1.0.0-ff791807d560-source.zip", "note": "artifact name embeds the v1.0.0 revision, so the published source bundle is revision-anchored"},
+        {"release": "v1.0.0", "name": "zarc-studio-1.0.0-ff791807d560-source.manifest.json"},
+        {"release": "v1.0.0", "name": "zarc-studio-1.0.0-ff791807d560-source.SHA256SUMS.txt"},
+        {"release": "v1.0.0", "name": "platform-support-declaration.json", "bytes": 2468, "sha256": "075c9f545dbcac55461d298af4a5b9f1be223b4940103e57d49cd3da119e1a9e", "downloaded_by_this_lane": true},
+        {"release": "v1.0.0", "name": "dependency-sbom.json"},
+        {"release": "v1.0.0", "name": "distribution-SHA256SUMS.txt"},
+        {"release": "v1.0.0", "name": "VERSION"},
+        {"release": "v1.0.0", "name": "BUILD_SHA"}
+      ],
+      "supported_platforms": {
+        "source": "platform-support-declaration.json, read from the published v1.0.0 release asset by this lane",
+        "verified": ["linux-x64"],
+        "pending_with_no_evidence": ["windows-x64", "windows-arm64", "linux-arm64", "macos-x64", "macos-arm64"],
+        "verified_target_caveat": "its own note: 'Installation, signing, upgrade and qualification remain unassessed.'",
+        "declaration_refusal": "This declaration reports execution evidence per target. It is not platform qualification, not an installation or signing claim, and no target is QUALIFIED by this document. Architecture-level portability is never offered as evidence.",
+        "qualified": []
+      },
+      "known_limitations": [
+        "Five of six declared platform targets carry zero execution evidence.",
+        "The one VERIFIED target explicitly disclaims installation, signing, upgrade and qualification.",
+        "Published artifacts are 1.0.0; declared version is 6.0.0."
+      ],
+      "authorization_reference": null,
+      "compatibility_status": "DECLARED_ONLY"
+    },
+    {
+      "repository": "zarc-labs/.github",
+      "role": "organization coordination, presentation and community documents",
+      "component_release_version": null,
+      "exact_source_revisions": {
+        "main": "e8e16b5ffcbead85b5fb1e5116259d5cf912aefe",
+        "pre_main": "ebf33f58f070008b6a4445416e33d9193f5dbb47",
+        "kickoff_candidate": "cc153ee82a900eb03768d6e6d2618fd70799cb81"
+      },
+      "tracked_files": {"main_tip": 13, "pre_main_tip": 17, "note": "the 4-file delta is genesis/, added by the kickoff burst; a lane citing '13 tracked files' is citing main, not its base"},
+      "tag_type": "no tags, no releases",
+      "states": {
+        "declared": {"state": "NOT_APPLICABLE", "evidence": "coordination repository carries no version identity"},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Security citation integrity run 52772012918 completed/success at e8e16b5ffcbe", "limit": "0 runs on pre-main: the workflow is path-filtered to SECURITY.md, CODE_OF_CONDUCT.md, security/citations.json, scripts/check-security-citations.py and its own file, so genesis/ and README.md changes never reach it"},
+        "approved": {"state": "NO", "evidence": "main protection requires required_approving_review_count 1 with empty required status contexts, and this repository has no CODEOWNERS, so no reviewer is nominated"},
+        "published": {"state": "NO", "evidence": "0 releases, 0 tags"}
+      },
+      "distribution_artifacts": [],
+      "known_limitations": [
+        "Presentation content here cannot gate any product repository; the citation workflow declares no workflow_call.",
+        "Genesis documents in this repository are not covered by any hosted check."
+      ],
+      "authorization_reference": null,
+      "compatibility_status": "NOT_APPLICABLE"
+    }
+  ],
+
+  "carried_source_comparison": {
+    "purpose": "measured identity of OAIF inputs carried into ZARC and Studio",
+    "method": "genesis/compare-reference.mjs, plus independent re-derivation of every blob id with git rev-parse <rev>:<path>",
+    "re_derived_utc": "2026-12-31T00:02Z",
+    "rows": [
+      {"path": "edition6/genesis-zonal.json", "oaif_blob": "83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9", "zarc_blob": "83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9", "status": "MATCH"},
+      {"path": "edition6/migrated-temperature.json", "oaif_blob": "a7e719cc3e201d8eaddcff61db14e0bb6a6a53d8", "zarc_blob": null, "status": "INVENTORY_ONLY"},
+      {"path": "edition6/bundle.schema.json", "oaif_blob": "f92a4d8bb96bdc4303cf2cd8b7002fc59bbffe8f", "zarc_blob": "f92a4d8bb96bdc4303cf2cd8b7002fc59bbffe8f", "status": "MATCH"},
+      {"path": "edition6/LANGUAGE.md", "oaif_blob": "cc1b30f2bc158f200ba7d2cd2fd5a1b884a71a9e", "zarc_blob": "cc1b30f2bc158f200ba7d2cd2fd5a1b884a71a9e", "status": "MATCH"},
+      {"path": "edition6/release.json", "oaif_blob": "8e0c4abc0b44d393b207f27a78cd4c839e6d3bdf", "zarc_blob": "3869a4c4eac2d2e740e708253474c2d08832a4e4", "status": "DIFFERENT"}
+    ],
+    "result": "DIFFERENT",
+    "meaning": "The release manifest ZARC carries is not the one OAIF published. Three carried inputs match byte-for-byte; one is inventory-only; the release identity itself diverges. This is unresolved at today's tips, not merely at the kickoff reading.",
+    "not_established": ["runtime compatibility", "conformance", "release authorization", "any consumer repin"]
+  },
+
+  "compatibility_matrix": {
+    "legend": {"MEASURED_MATCH": "byte identity re-derived by this lane", "DECLARED": "a pin string exists, its truth unproven", "DIVERGENT": "measured unequal", "NONE": "no mechanism located"},
+    "pairs": [
+      {"from": "ZARC", "to": "OAIF", "axis": "carried contract inputs", "status": "DIVERGENT", "detail": "3 of 5 carried inputs byte-match; edition6/release.json does not"},
+      {"from": "ZARC-Studio", "to": "OAIF", "axis": "embedded carried sources", "status": "MEASURED_MATCH", "detail": "4 of 5 embedded texts reconstruct to the OAIF bytes; release.json reconstructs to ZARC's divergent copy"},
+      {"from": "OAIF-verification", "to": "OAIF", "axis": "source-lock pairing", "status": "DECLARED", "detail": "locks 375c3186, which is 260 commits behind OAIF main and predates v6.0.0; edition-six-main job derives the edition from release.json instead"},
+      {"from": "ZARC", "to": "zarc-master-srs", "axis": "requirements baseline", "status": "DECLARED", "detail": "architecture baseline 3.0.0-draft.1; no measured mapping from srs 5.0.0 rows to it was located by this lane"},
+      {"from": "Genesis ecosystem", "to": "hardware targets", "axis": "physical qualification", "status": "NONE", "detail": "no qualified platform exists in any component; see hardware roadmap"}
+    ],
+    "overall": "NOT_VERIFIED — declared pins and byte-identical carried inputs are not compatibility evidence."
+  },
+
+  "verification_evidence_references": {
+    "note": "Run ids are hosted GitHub Actions records at the stated revision. A successful run is machine evidence that a recorded suite executed; it is not human approval and, per the campaign rule, does not make a repository production-ready.",
+    "runs": [
+      {"repository": "zarc-labs/OAIF", "workflow": "Edition 6 contract checks", "run_id": 52846293332, "revision": "1a04f4a1c65047a312e090398404244fdf13baf9", "result": "completed/success"},
+      {"repository": "zarc-labs/OAIF", "workflow": "Push on main", "run_id": 52846291608, "revision": "1a04f4a1c65047a312e090398404244fdf13baf9", "result": "completed/success"},
+      {"repository": "zarc-labs/zarc-master-srs", "workflow": "Consolidated verification", "run_id": 52638771114, "revision": "ef6cad19c9208d24748ed598e08681115f039dc4", "result": "completed/success"},
+      {"repository": "zarc-labs/OAIF-verification", "workflow": "OAIF external reference verification", "run_id": 52641528535, "revision": "3a569a77a05c31f4b78464d01b016cb32fe31c23", "result": "completed/success", "age_note": "2026-12-29, one day stale at measurement"},
+      {"repository": "zarc-labs/ZARC", "workflow": "Consolidated main verification", "run_id": 52847353103, "revision": "9144e01c9628f38a42fcc83344a6c36887ae826a", "result": "in_progress", "meaning": "the only suite-class record at the current main tip had not settled"},
+      {"repository": "zarc-labs/ZARC", "workflow": "Consolidated main verification", "run_id": 52813946240, "revision": "93a10c15a6a1", "result": "completed/success", "meaning": "last settled suite run, at an older revision"},
+      {"repository": "zarc-labs/ZARC-Studio", "workflow": "Consolidated main verification", "run_id": 52846794524, "revision": "648f671a005265bd51a17b5a1397ea41e54b4360", "result": "completed/success"},
+      {"repository": "zarc-labs/.github", "workflow": "Security citation integrity", "run_id": 52772012918, "revision": "e8e16b5ffcbead85b5fb1e5116259d5cf912aefe", "result": "completed/success"}
+    ],
+    "absent_evidence": [
+      "No run of any kind exists on pre-main for zarc-master-srs, OAIF-verification or .github.",
+      "No component has a hosted suite run recorded at its own Genesis candidate revision.",
+      "No integrated six-repository Genesis campaign has been executed.",
+      "No clean-install evidence exists for any component on any platform."
+    ]
+  },
+
+  "supported_platforms": {
+    "qualified": [],
+    "execution_verified_with_self_disclaimed_installation": ["linux-x64 (ZARC-Studio, per its own published declaration)"],
+    "declared_without_evidence": ["windows-x64", "windows-arm64", "linux-arm64", "macos-x64", "macos-arm64", "windows-2025 (ZARC artifact name)", "ubuntu-24.04 (ZARC artifact name)"],
+    "statement": "No platform is qualified anywhere in the estate. The estate's own published platform declaration states that no target is QUALIFIED and that architecture-level portability is never offered as evidence."
+  },
+
+  "human_authorization_references": {
+    "owner_directed_decisions_found": [
+      {"subject": "OAIF normative admission", "record": "OAIF governance/adr/normative-admission-2026-12-24.md", "actor": "PROJECT_OWNER (string read from OAIF's own release-gates register)", "date": "2026-12-24", "scope_limit": "scoped to the frozen candidate's tracked bytes; does not authorize release, cutover or publication"},
+      {"subject": "OAIF v6.0.1 release", "character": "owner-directed waiver of pending review and rights records, not an independent review"}
+    ],
+    "release_authorization": "NOT_GRANTED",
+    "consumer_cutover": "NOT_AUTHORIZED",
+    "independent_review": "NOT_RUN",
+    "rights_clearance": "NOT_RECORDED",
+    "genesis_publication_authorization": "NOT_FOUND — no approval record, signature, reviewer identity or dated decision authorizing a Genesis publication was located by this lane.",
+    "signing": "NOT RUN (not NOT_REQUIRED): no durable signing identity is provisioned; CI builds sign only with an ephemeral discarded key."
+  },
+
+  "publication_disposition": "NOT_AUTHORIZED",
+  "publication_disposition_detail": "Genesis RC1 is an evaluation candidate. OAIF's edition6/release.json reads publication blocked with review, rights and owner pending; ZARC and Studio declare 6.0.0 without a release; the verifier and this repository publish nothing. No component may be described as a supported release from this manifest. Changing this disposition is an owner act requiring a locatable human authorization reference, which does not exist at the revisions measured here.",
+  "compatibility_status": "NOT_VERIFIED",
+  "maturity": {"target": "M4 for the explicitly supported scope", "achieved_by_any_component": "see genesis/maturity-assessment.md; M5 and M6 are not assignable without external evidence"},
+  "known_limitations": [
+    "This manifest is a measurement record produced by an internal engineering lane, not an independent qualification.",
+    "Branch tips move faster than any document here; every revision is a dated observation and each carries a re-derivation command in ecosystem-release-manifest-method.md.",
+    "Declared, tested, approved and published are independent states and the estate populates them inconsistently.",
+    "No integrated end-to-end Genesis demonstration has been executed, so cross-repository interoperability is asserted by pins rather than demonstrated.",
+    "Software-rendered or synthetic measurement is present in these trees; it is not hardware-accelerated qualification.",
+    "Skipped tests are not passed tests; host-conditional suites were not forced.",
+    "Operational cybersecurity posture is outside this lane and unassessed.",
+    "The self-referential revision of the commit containing this manifest cannot be recorded inside it."
+  ],
+  "checkable_assertions": [
+    {"kind": "revision_is_commit", "repo": "OAIF", "revision": "1a04f4a1c65047a312e090398404244fdf13baf9"},
+    {"kind": "revision_is_commit", "repo": "OAIF", "revision": "9d48210b6fa6d75092d448657a5715a930abe3d0"},
+    {"kind": "revision_is_commit", "repo": "OAIF-verification", "revision": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb"},
+    {"kind": "revision_is_commit", "repo": "zarc-master-srs", "revision": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e"},
+    {"kind": "revision_is_commit", "repo": "ZARC", "revision": "db30a2c40c27776c9d7abac4e8741415ff5444fe"},
+    {"kind": "revision_is_commit", "repo": "ZARC-Studio", "revision": "4286b4ad343657459018ff1a55fa96d4982f25ee"},
+    {"kind": "tag_peels_to", "repo": "ZARC", "tag": "v6.0.0", "commit": "53480e6b13dac13c82e71ec25f568f5e9b4860e9"},
+    {"kind": "tag_peels_to", "repo": "ZARC", "tag": "v1.0.0", "commit": "30db685b5337e01063f9bcd12db84e5e2d01eb66"},
+    {"kind": "tag_peels_to", "repo": "ZARC-Studio", "tag": "v6.0.0", "commit": "7df5df3ff32f1af3686f7fb5072967a674da0cf2"},
+    {"kind": "tag_peels_to", "repo": "ZARC-Studio", "tag": "v1.0.0", "commit": "ff791807d560bf997780f740a1fa5927b6fa16d4"},
+    {"kind": "tag_peels_to", "repo": "zarc-master-srs", "tag": "v5.0.0", "commit": "f4b406dc2a202513121dea0fc7a2508399a4e894"},
+    {"kind": "tag_is_lightweight", "repo": "OAIF", "tag": "v6.0.1", "commit": "1114e5a2ac7ad6d445b9a4d613cb460302673de8"},
+    {"kind": "blob_matches", "repo": "OAIF", "revision": "9d48210b6fa6d75092d448657a5715a930abe3d0", "path": "edition6/genesis-zonal.json", "blob": "83e8a3d5bf16ad705ac4ff8dd81f36a819704eb9"},
+    {"kind": "blob_matches", "repo": "OAIF", "revision": "9d48210b6fa6d75092d448657a5715a930abe3d0", "path": "edition6/release.json", "blob": "8e0c4abc0b44d393b207f27a78cd4c839e6d3bdf"},
+    {"kind": "blob_matches", "repo": "ZARC", "revision": "db30a2c40c27776c9d7abac4e8741415ff5444fe", "path": "src/engineering/integration/oaif/contract/edition6/release.json", "blob": "3869a4c4eac2d2e740e708253474c2d08832a4e4"},
+    {"kind": "blob_differs", "repo_a": "OAIF", "rev_a": "9d48210b6fa6d75092d448657a5715a930abe3d0", "path_a": "edition6/release.json", "repo_b": "ZARC", "rev_b": "db30a2c40c27776c9d7abac4e8741415ff5444fe", "path_b": "src/engineering/integration/oaif/contract/edition6/release.json"},
+    {"kind": "file_content_matches", "repo": "OAIF", "revision": "9d48210b6fa6d75092d448657a5715a930abe3d0", "path": "VERSION", "expected": "6.0.1"},
+    {"kind": "file_content_matches", "repo": "ZARC", "revision": "8d338adcf7f5ab280606e9b66bc56d25439cbeff", "path": "pyproject.toml", "expected_substring": "version = \"6.0.0\""},
+    {"kind": "file_content_matches", "repo": "ZARC-Studio", "revision": "4286b4ad343657459018ff1a55fa96d4982f25ee", "path": "package.json", "expected_substring": "\"version\": \"6.0.0\""},
+    {"kind": "file_content_matches", "repo": "zarc-master-srs", "revision": "b59af9fee9b2f56902b89a99fe615b8857052d4a", "path": "package.json", "expected_substring": "\"version\": \"5.0.0\""},
+    {"kind": "file_content_matches", "repo": "ZARC", "revision": "8d338adcf7f5ab280606e9b66bc56d25439cbeff", "path": "docs/architecture/27-readiness.md", "expected_substring": "3.0.0-draft.1"},
+    {"kind": "file_absent", "repo": "OAIF-verification", "revision": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb", "path": "package.json"},
+    {"kind": "file_content_matches", "repo": "OAIF-verification", "revision": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb", "path": "source-lock.json", "expected_substring": "375c31866d393bcd2ff56307db25efa4daa2400f"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "OAIF", "revision": "375c31866d393bcd2ff56307db25efa4daa2400f", "upstream": "1a04f4a1c65047a312e090398404244fdf13baf9", "note": "the OAIF revision the verifier source-locks is a strict ancestor of today's OAIF main, i.e. 260 commits behind, not the shipped subject"},
+    {"kind": "tracked_file_count_at_least", "repo": ".github", "revision": "ebf33f58f070008b6a4445416e33d9193f5dbb47", "expected_min": 17},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "ZARC", "revision": "db30a2c40c27776c9d7abac4e8741415ff5444fe", "upstream": "8d338adcf7f5ab280606e9b66bc56d25439cbeff", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "zarc-master-srs", "revision": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e", "upstream": "b59af9fee9b2f56902b89a99fe615b8857052d4a", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": ".github", "revision": "cc153ee82a900eb03768d6e6d2618fd70799cb81", "upstream": "ebf33f58f070008b6a4445416e33d9193f5dbb47", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"}
+  ]
+}

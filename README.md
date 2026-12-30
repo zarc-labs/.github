@@ -10,6 +10,58 @@ Start with the [organization profile](profile/README.md).
 - Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - Issue templates for org-wide matters: [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/)
 
+## Genesis: the coordinated release initiative
+
+**Status: RC1 engineering evaluation candidate. Not a production release, not an authorization, and not a
+supported release of any component.** Genesis is an initiative name; it renumbers no component version.
+
+Six repositories, with their relationship measured on 2026-12-31 rather than asserted — a declared version
+and a published release are different facts, and in this estate they disagree:
+
+| Repository | Role | Declared | Published release | Tested | Approved |
+|---|---|---|---|---|---|
+| [OAIF](https://github.com/zarc-labs/OAIF) | interface specification | release 6.0.1, format `oaif/6.0.0` | **v6.0.1, v6.0.0, v4.0.0** | green at `main` | **no** — `publication: blocked`, review/rights/owner `pending` |
+| [zarc-master-srs](https://github.com/zarc-labs/zarc-master-srs) | master requirements | 5.0.0 | v5.0.0 (3 assets) | green at `main` | **no** — 15 of 1,183 rows classified, `approved: false` |
+| [ZARC](https://github.com/zarc-labs/ZARC) | evidence tooling / runtime | **6.0.0** | **v1.0.0 only** (8 assets) | suite in progress at `main` | **no** — baseline is `3.0.0-draft.1` |
+| [ZARC-Studio](https://github.com/zarc-labs/ZARC-Studio) | visual workbench | **6.0.0** | **v1.0.0 only** (8 assets) | green at `main` | **no** |
+| [OAIF-verification](https://github.com/zarc-labs/OAIF-verification) | reference verifier | **no version string exists** | **none** | green at `main` only; 0 runs ever on `pre-main` | **no** |
+| [.github](https://github.com/zarc-labs/.github) (this repository) | coordination, presentation | n/a | none | citation gate path-filtered | n/a |
+
+Compatibility matrix, `NOT_VERIFIED` overall. Byte-identical carried files are not interoperability
+evidence, and a shared version label is not a working interchange:
+
+| Pair | Measured state | Basis |
+|---|---|---|
+| Studio embedded sources ↔ OAIF | match on 4 of 5 files | text reconstructed and compared at the recorded revisions |
+| ZARC carried contract ↔ OAIF | **divergent** | `edition6/release.json` is OAIF `8e0c4abc0b44…` vs ZARC `3869a4c4eac2…`; Studio reconstructs to ZARC's variant |
+| Verifier ↔ OAIF release | declared only | `source-lock.json` pins OAIF `375c3186…`, **260 commits behind** `main`, dated before `v6.0.0` |
+| ZARC ↔ srs requirements | declared only | ZARC names `3.0.0-draft.1`; srs is at 5.0.0; no measured mapping located |
+| Ecosystem ↔ hardware | **none** | no qualified platform exists anywhere; only `linux-x64` has execution evidence, and it disclaims installation |
+
+Entry points, all in [`genesis/`](genesis/):
+
+- [Ecosystem release manifest](genesis/ecosystem-release-manifest.json) — exact revisions, artifacts with
+  digests, verification run ids, and declared/tested/approved/published as four separate states per component.
+- [How it was measured](genesis/ecosystem-release-manifest-method.md) — the command set behind every value.
+- [Kickoff corrections 2026-12-31](genesis/kickoff-corrections-2026-12-31.md) — eleven dated corrections to
+  the 2026-12-30 register, with the superseded values left in place.
+- [Gate assessment](genesis/gate-assessment.md) — 15 gates: 3 FAIL, 11 INCOMPLETE, 1 EXTERNAL DECISION REQUIRED, **0 PASS**.
+- [Maturity assessment](genesis/maturity-assessment.md) — M3 is the highest measured level; **M4 is the
+  target, not a result of this document**; M5/M6 are unassigned because they need external evidence.
+- [Hardware roadmap](genesis/hardware-roadmap.md) · [Evaluator / sponsorship package](genesis/sponsorship-package.md).
+
+**The manifest is checkable, not aspirational.** `node genesis/compare-reference.mjs --self-test` and
+`node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <dir>` return
+`PASS — 28 pass, 0 fail, 0 skip`. The source comparison returns `DIFFERENT` and exits 1, which is the
+accurate result rather than a green one; see the reconciliation item in
+[genesis/README.md](genesis/README.md).
+
+Nothing on this page, and no GitHub Actions badge anywhere in the estate, makes a repository
+production-ready. A successful workflow run proves that a recorded workflow executed at a revision — not
+that it covered Genesis scope, not that a human reviewed it, and not that anything is installable. This
+initiative is reviewed by internal engineering only, including by AI agents; that is not independent
+qualification, and `skipped` is not `passed`.
+
 ## Community documents are org-level fallbacks, not the governing copies
 
 GitHub serves `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` and `LICENSE` from this repository
