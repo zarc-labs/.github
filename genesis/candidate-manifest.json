@@ -1,0 +1,159 @@
+{
+  "schema": "zarc-labs.genesis-candidate-status/1",
+  "initiative": "ZARC Labs Genesis",
+  "observed_date": "2026-12-30",
+  "phase": "RC1_IN_PROGRESS",
+  "release_scope": "Proposed engineering evaluation scope; not frozen",
+  "publication_disposition": "NOT_AUTHORIZED",
+  "compatibility": "NOT_VERIFIED",
+  "maturity_target": "M4",
+  "maturity_achieved": "NOT_ASSESSED",
+  "components": [
+    {
+      "repository": "zarc-labs/zarc-master-srs",
+      "main_start": "ef6cad19c9208d24748ed598e08681115f039dc4",
+      "candidate_revision": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e",
+      "declared_version": "5.0.0",
+      "changed_paths": [
+        "README.md"
+      ],
+      "change_summary": "Document initial Genesis requirements applicability slice",
+      "push_ci_observed": [],
+      "verification_disposition": "NOT_RUN",
+      "installation_evidence": null,
+      "release_artifacts": [],
+      "authorization_reference": null
+    },
+    {
+      "repository": "zarc-labs/OAIF",
+      "main_start": "1a04f4a1c65047a312e090398404244fdf13baf9",
+      "candidate_revision": "9d48210b6fa6d75092d448657a5715a930abe3d0",
+      "declared_version": "6.0.1",
+      "interface_format": "oaif/6.0.0",
+      "changed_paths": [
+        "README.md",
+        "RELEASE_NOTES.md"
+      ],
+      "change_summary": "Clarify Genesis evaluation and candidate release subject",
+      "push_ci_observed": [],
+      "verification_disposition": "NOT_RUN",
+      "installation_evidence": null,
+      "release_artifacts": [],
+      "authorization_reference": null
+    },
+    {
+      "repository": "zarc-labs/OAIF-verification",
+      "main_start": "3a569a77a05c31f4b78464d01b016cb32fe31c23",
+      "candidate_revision": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb",
+      "declared_version": null,
+      "changed_paths": [
+        "README.md"
+      ],
+      "change_summary": "Genesis: document reproducible local candidate evaluation",
+      "push_ci_observed": [],
+      "verification_disposition": "NOT_RUN",
+      "installation_evidence": null,
+      "release_artifacts": [],
+      "authorization_reference": null
+    },
+    {
+      "repository": "zarc-labs/ZARC",
+      "main_start": "9144e01c9628f38a42fcc83344a6c36887ae826a",
+      "candidate_revision": "db30a2c40c27776c9d7abac4e8741415ff5444fe",
+      "declared_version": "6.0.0",
+      "requirements_baseline": "3.0.0",
+      "changed_paths": [
+        "docs/guides/getting-started.md",
+        "simulation/virtual-lab/surface_report.py",
+        "tests/test_scenario_snapshot.py"
+      ],
+      "change_summary": "Genesis: support documented virtual-lab snapshot option and evaluator walkthrough",
+      "push_ci_observed": [],
+      "verification_disposition": "NOT_RUN",
+      "installation_evidence": null,
+      "release_artifacts": [],
+      "authorization_reference": null
+    },
+    {
+      "repository": "zarc-labs/ZARC-Studio",
+      "main_start": "648f671a005265bd51a17b5a1397ea41e54b4360",
+      "candidate_revision": "4286b4ad343657459018ff1a55fa96d4982f25ee",
+      "declared_version": "6.0.0",
+      "changed_paths": [
+        "README.md",
+        "docs/virtual-demo-coverage.md"
+      ],
+      "change_summary": "Document Genesis synthetic evaluator walkthrough",
+      "push_ci_observed": [
+        {
+          "id": 52855262163,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "verification_disposition": "INCOMPLETE",
+      "installation_evidence": null,
+      "release_artifacts": [],
+      "authorization_reference": null
+    },
+    {
+      "repository": "zarc-labs/.github",
+      "main_start": "e8e16b5ffcbead85b5fb1e5116259d5cf912aefe",
+      "candidate_revision": "cc153ee82a900eb03768d6e6d2618fd70799cb81",
+      "candidate_revision_note": "Coordination record revision preceding this manifest; manifest-containing commit is not self-referential.",
+      "declared_version": null,
+      "changed_paths": [
+        "genesis/README.md"
+      ],
+      "change_summary": "Establish Genesis candidate coordination register",
+      "push_ci_observed": [],
+      "verification_disposition": "NOT_RUN",
+      "installation_evidence": null,
+      "release_artifacts": [],
+      "authorization_reference": null
+    }
+  ],
+  "requirements": {
+    "master_rows": 1183,
+    "domains": 57,
+    "initial_proposed_classifications": 15,
+    "untriaged": 1168,
+    "approved": false
+  },
+  "scope_limitations": [
+    "No complete Genesis run",
+    "No clean-install or performance evidence",
+    "No new release artifacts",
+    "No independent qualification",
+    "No final scope approval",
+    "Operational cybersecurity work not assessed in this package"
+  ],
+  "gates": {
+    "architecture": "INCOMPLETE",
+    "requirements": "INCOMPLETE",
+    "interfaces": "INCOMPLETE",
+    "implementation": "INCOMPLETE",
+    "compatibility": "INCOMPLETE",
+    "testing": "INCOMPLETE",
+    "distribution": "INCOMPLETE",
+    "installation": "INCOMPLETE",
+    "documentation": "INCOMPLETE",
+    "performance": "INCOMPLETE",
+    "licensing": "INCOMPLETE",
+    "release_evidence": "INCOMPLETE",
+    "demonstration": "INCOMPLETE",
+    "sponsorship_package": "INCOMPLETE",
+    "authorization": "EXTERNAL_DECISION_REQUIRED"
+  },
+  "issue_observation": {
+    "open_issue_records_returned": 86,
+    "future_work_title_prefix_count": 46,
+    "prior_audit_title_prefix_count": 9,
+    "disposition": "Title-level triage only; no issues closed; individual evidence review pending"
+  },
+  "notes": [
+    "Candidate source changes read back from remote. This is not a test result.",
+    "The exact OAIF verifier pin and consumer identities still require measured reconciliation.",
+    "Existing authorized approvals, rights and independent review requirements remain in effect."
+  ]
+}
