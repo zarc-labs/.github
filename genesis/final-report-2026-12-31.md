@@ -19,20 +19,23 @@ not authorized.** Fifteen gates: **2 FAIL, 12 INCOMPLETE, 1 EXTERNAL DECISION RE
 owner had merged three promotion PRs — srs #6, verifier #18 and verifier #19 — each a tree-identical carry of a
 green-verified head, with all three merged tips green on their own post-merge push runs. The single new red that
 appeared during drafting (srs #7) was repaired by its own lane before this report was committed, by regenerating the
-stale artifact rather than relaxing the assertion (§2.1); it is recorded as a red-then-green, not omitted.
+stale artifact rather than relaxing the assertion (§2.1); it is recorded as a red-then-green, not omitted. As of
+01:45Z this report's own commit `b133f0529861` is the `.github` `pre-main` tip and is green on both triggers
+(`52879910102`, `52879912347`), and PR #31 is blocked on exactly one thing: a human approval. No gate verdict moved
+because of it — the coordination job validates these records, not a product.
 
 | measured aggregate | value |
 |---|---|
 | repositories changed | 6 of 6, all on `pre-main` |
-| candidate commits, files, churn | **69 commits · 129 paths · +18,541 / −106 lines** (re-measured 01:31Z: the five pending `origin/main…origin/pre-main` deltas — ZARC 9/16/+1,543/−18, Studio 11/24/+2,494/−15, OAIF 12/19/+2,478/−42, srs 3/6/+89/−4, `.github` 18/20/+3,255/−1 — plus the three merged PRs, srs #6 8/21/+3,782/−4 and verifier #18 7/16/+4,655/−0 and #19 1/7/+245/−22; excludes this report file). The 01:10Z reading of the same predicate was **65 · 116 · +18,207 / −80**; it grew by srs #7, verifier #19 and the two external `.github` hardening commits, and that earlier figure is kept here as the sibling rather than rewritten. |
-| promotion PRs | **3 merged** (srs #6 at 01:07:04Z, verifier #18 at 01:07:54Z, verifier #19 at 01:15:25Z) · **4 open** (OAIF #528, ZARC #1913, Studio #1099, `.github` #31) · **1 follow-up opened during drafting** (srs #7: red at two heads, green at its third) · **2 lane PRs opened outside this lane** (ZARC #1914, Studio #1100) |
+| candidate commits, files, churn | **70 commits · 130 paths · +19,135 / −106 lines** (re-measured **01:40:24Z**: the pending `origin/main..origin/pre-main` deltas — ZARC 9/16/+1,543/−18, Studio 11/24/+2,494/−15, OAIF 12/19/+2,478/−42, srs 3/6/+89/−4, `.github` 19/21/+3,849/−1, verifier 0/0/0 — plus the three merged PRs, srs #6 8/21/+3,782/−4 and verifier #18 7/16/+4,655/−0 and #19 1/7/+245/−22; predicate is the sum of per-repository `git diff --numstat origin/main origin/pre-main`, no cross-repository path dedup). The 01:31Z reading of the same predicate was **69 · 129 · +18,541 / −106** and the 01:10Z reading **65 · 116 · +18,207 / −80**; the difference since 01:31Z is only this report's own commit, and both earlier figures are kept here as siblings rather than rewritten. |
+| promotion PRs | **3 merged** (srs #6 at 01:07:04Z, verifier #18 at 01:07:54Z, verifier #19 at 01:15:25Z) · **7 PRs open at 01:40Z** — five into `main` (srs #7, OAIF #528, ZARC #1913, ZARC-Studio #1099, `.github` #31) and two into `pre-main` from lanes outside this one (ZARC #1914, ZARC-Studio #1100) · srs #7 is a follow-up opened during drafting: red at two heads, green at its third |
 | merge carry proof | every merge is **tree-identical to its certified candidate tree** (`0766c9f7bc1c…` for srs, `ca27bdb63b04…` for verifier #18) — no third tree was created; #19 merged a single follow-up commit whose parent chain contains the verified candidate |
 | post-merge verification | all three promoted tips settled their **own** green push runs — srs `52875988202` at `7adb9838d155`, verifier `52876099772` at `598dfcc7e982` and `52877120139` at `67e2ba6e903b` — and ZARC's `main` tip consolidated run `52847353103` settled **completed/success** at `9144e01c9628` between the 00:05Z and 01:25Z readings |
 | reviews recorded on the merged PRs | **0** (none asserted as a review; see §8) |
 | candidate heads with green hosted evidence | **6 of 6** as of 01:03Z — two of those are partial: ZARC's is the pre-merge *subset*, `.github`'s covers the coordination records only |
 | open issues | 83 (from 86; 3 closed with run-level evidence, none closed to shrink a count) |
 | requirement rows classified | **1,183 of 1,183** (was 15 at kickoff), `approved: false` retained |
-| manifest assertions machine-checked | **33 pass, 0 fail, 0 skip of 33** (`compare-reference.mjs --check-manifest`, exit 0, re-run 01:23Z against the local estate), including the two carry proofs for the merges and three added at 01:25Z for verifier PR #19's ancestry, the released-subject verification run and the promoted srs candidate still being an ancestor of live `pre-main`. The comparator's own `--self-test` now prints **8** assertions, not the 7 the kickoff record documents, because `f9cc293`/`f9df1c4` hardened it outside this lane (see §2.6) |
+| manifest assertions machine-checked | **36 pass, 0 fail, 0 skip of 36** (`compare-reference.mjs --check-manifest`, exit 0, re-run 01:44Z against the local estate at `C:/workspace`), including the two carry proofs for the merges, three added at 01:25Z for verifier PR #19's ancestry, the released-subject verification run and the promoted srs candidate still being an ancestor of live `pre-main`, and three added at 01:44Z on the `.github` side: the hardening commits being ancestors of the records head, the `absence cannot be verified` guard being present in the checker at that head, and the coordination workflow actually invoking the comparator. The register therefore now machine-checks its own gate, which is the weakest of the three kinds of assertion in it — it proves the tool that runs in CI is the tool whose output is quoted here. The comparator's own `--self-test` prints **8** assertions, not the 7 the kickoff record documents, because `f9cc293`/`f9df1c4` hardened it outside this lane (see §2.6) |
 | cross-repository demonstration | executed, `HOST_REFERENCE_PASS`, one leg measured disconnected |
 
 Achieved in this campaign: a derived Genesis requirements baseline over the whole register; OAIF's nine identity axes
@@ -203,8 +206,10 @@ limbs, one-way traceability, and no integrated six-repository campaign at a sing
 - **Maturity: M3.**
 
 ### 2.6 .github — coordination and presentation
-- **Starting `main`** `e8e16b5ffcbead85b5fb1e5116259d5cf912aefe` · **candidate** `f9df1c49ce07ce3bbb831446f17347fe86679b83`
-  (PR **#31**) · 18 commits, 20 files, +3,255 / −1.
+- **Starting `main`** `e8e16b5ffcbead85b5fb1e5116259d5cf912aefe` · **candidate** `b133f05298612291dd9300626b91092b395f68f7`
+  (PR **#31**) · 19 commits, 21 files, +3,849 / −1 (measured 01:40:56Z; the 01:31Z candidate was `f9df1c49ce07`,
+  18 commits / 20 files / +3,255 / −1, advanced by this report's own commit, which adds exactly one path:
+  `genesis/final-report-2026-12-31.md`).
 - **Implemented:** the ecosystem release manifest (16 components, four independent states each, and
   `checkable_assertions` evaluated against real git objects), the fifteen-gate assessment, the maturity ladder, the
   hardware roadmap, the evaluator package, the §20 disposition register, the executed §12 demonstration record, the
@@ -216,17 +221,30 @@ limbs, one-way traceability, and no integrated six-repository campaign at a sing
   Studio declared blob from its reconstructed content instead of trusting the declaration. Re-verified here at
   `f9df1c4`: `--self-test` → comparator **8 assertions passed** plus manifest self-tests including empty and
   malformed inputs, and `--check-manifest` → **28 pass, 0 fail, 0 skip of 28** at that moment; the register reports
-  30 of 30 from 01:12Z and **33 of 33 from 01:31Z**, the difference being two carry-proof assertions added for the
-  merges in §2.1 and §2.3, then three more for verifier PR #19's ancestry, the released-subject verification run and
-  the promoted srs candidate's continued ancestry.
-- **Verification:** the coordination repository **acquired hosted CI at 01:00:47Z**. `Genesis coordination checks` is
-  completed/success at the candidate head on both triggers — push run `52875481887` and pull-request run
-  `52875487348` at `f9df1c4`, and `52875117837` / `52875124205` at `f9cc293`. Before 01:00Z this repository had
-  **zero runs on `pre-main` of any kind**; `Security citation integrity` still runs on `main` and schedule only
-  (last: run `52772012918` at `e8e16b5ffcbe`, completed/success). The new job is a self-test plus JSON parse plus
-  structural assertions on the manifest; it gates the coordination records, not the release.
-- **Protection:** on `main`, 1 approving review, `required_status_checks.contexts = []`, `strict = false`;
-  **no `CODEOWNERS`** (HTTP 404).
+  30 of 30 from 01:12Z, **33 of 33 from 01:31Z** and **36 of 36 from 01:44Z** — two carry-proof assertions added for
+  the merges in §2.1 and §2.3, then three more for verifier PR #19's ancestry, the released-subject verification run
+  and the promoted srs candidate's continued ancestry, then three `.github`-scoped ones for the gate that runs in CI.
+- **Verification:** the coordination repository **acquired hosted CI at 01:00:47Z** and is green at every head since.
+  At the current records head `b133f0529861` the job settled on both triggers — push `52879910102` (created
+  01:36:46Z, completed 01:36:55Z) and pull_request `52879912347` (01:36:47Z → 01:36:57Z), **one job each**, all four
+  step conclusions `success`. Earlier: push `52875481887` / pull_request `52875487348` at `f9df1c4`, and
+  `52875117837` / `52875124205` at `f9cc293` — so `.github` now has exactly **6 runs on `pre-main`, 3 push and 3
+  pull_request, all completed/success**, where before 01:00Z it had **zero of any kind**. `Security citation
+  integrity` still runs on `main` and schedule only (last: run `52772012918` at `e8e16b5ffcbe`, completed/success).
+  The job's three substantive steps are `node genesis/compare-reference.mjs --self-test`, a JSON parse of every
+  `genesis/**/*.json`, and structural assertions (six components, six distinct repositories, every assertion carrying
+  a non-empty `kind` string) — **it never invokes `--check-manifest`**, so the 36-assertion evaluation against real
+  git objects remains a local act whose command and output are published in
+  [ecosystem-release-manifest-method.md](ecosystem-release-manifest-method.md). Because the inventory step pins no
+  assertion count, growing the register 28 → 30 → 33 → 36 required no CI edit — checked before assuming the number was
+  frozen.
+- **Protection and the blocking limb:** on `main`, `required_approving_review_count = 1`,
+  `dismiss_stale_reviews = true`, `require_code_owner_reviews = false`, `required_conversation_resolution = true`,
+  `required_status_checks.contexts = []` with `strict = false`, `enforce_admins = false`, `required_signatures =
+  false`, and **no `CODEOWNERS`** (HTTP 404, so nobody is nominated to approve). PR #31 therefore reads
+  `mergeStateStatus = BLOCKED` / `reviewDecision = REVIEW_REQUIRED` with 0 reviews, and unlike OAIF there is **no
+  unsatisfiable required status context here** — one human approval unblocks it. A third-party `Kilo Code Review`
+  check appears twice at this head as `completed/action_required`, which is not a review and is not recorded as one.
 - **Maturity: not maturity-bearing** (coordination repository).
 
 ## 3. Cross-repository report
@@ -241,7 +259,7 @@ not a recommendation to pair tips.
 | ZARC | `9ca24174634273b834cedcc80b5ae5afad784e16` (`pre-main`) | executes the Genesis host reference, exit 0 |
 | ZARC-Studio | `648f671a005265bd51a17b5a1397ea41e54b4360` (`main`) | CI journey legs only, not this host |
 | zarc-master-srs | `ef6cad19c9208d24748ed598e08681115f039dc4` | register read; **no reverse edge exists** |
-| .github | `f9df1c49ce07ce3bbb831446f17347fe86679b83` | carries the manifest binding all of the above |
+| .github | `f9df1c49ce07ce3bbb831446f17347fe86679b83` | carries the manifest binding all of the above — advanced to `b133f0529861` at 01:36:36Z by this report's own commit, which is the head CI is green on now; the row keeps the revision the hardened comparator was re-verified against |
 
 **Shared release identity.** Genesis is an initiative name and renumbers nothing: OAIF release `6.0.1` / format
 `oaif/6.0.0`; ZARC and Studio `6.0.0` declared / `1.0.0` published; srs `5.0.0`; verifier unidentified. The manifest
@@ -304,7 +322,8 @@ were unexecuted in CI (the job log prints them passing; the residue is a `check_
 | ZARC-Studio | Generated-surface drift gate | candidate `c5dd1ac3c3f7` | **passed** | `52865696319` |
 | ZARC-Studio | Consolidated main verification | `main` `648f671a0052` | passed | `52846794524` |
 | OAIF-verification | OAIF external reference verification | `main` `3a569a77a05c` | passed | `52641528535` |
-| .github | Genesis coordination checks (new workflow) | candidate `f9df1c49ce07` | **passed, push + pull_request** | `52875481887`, `52875487348` |
+| .github | Genesis coordination checks (new workflow) | **records head** `b133f0529861` = live `pre-main` tip | **passed, push + pull_request, 1 job each** | `52879910102`, `52879912347` |
+| .github | Genesis coordination checks | prior candidate `f9df1c49ce07` | **passed, push + pull_request** | `52875481887`, `52875487348` |
 | .github | Genesis coordination checks | prior candidate `f9cc293dc5a8` | passed, push + pull_request | `52875117837`, `52875124205` |
 | .github | Security citation integrity | `main` `e8e16b5ffcbe` | passed (schedule) | `52772012918` |
 | .github | any | `pre-main` before 01:00:40Z | **no runs existed** | — |
@@ -321,7 +340,10 @@ were unexecuted in CI (the job log prints them passing; the residue is a `check_
 
 Executed and green: **6 candidate-head campaigns** (srs, OAIF, verifier, ZARC subset, Studio drift gate, `.github`
 coordination checks) **+ 6 `main`-tip campaigns + 3 post-merge push campaigns + 1 host campaign + 1 repaired PR head**
-(srs `3c9cc72867ba`). Failed: 5 — three at superseded heads (each named above), one at the superseded second head of
+(srs `3c9cc72867ba`) **+ 1 records-head re-run** (`.github` `b133f0529861`, both triggers, settled 01:36:57Z). Every
+`.github` coordination run is the same campaign at a successive head, so it is counted once above and listed three
+times in the table; counting heads and counting campaigns are different predicates and only the latter appears in the
+bold aggregate. Failed: 5 — three at superseded heads (each named above), one at the superseded second head of
 srs PR #7, and one earlier head of the same PR; all four srs/verifier failures were followed by a green at a later
 head of the same branch, and the manifest keeps the red rows beside the green ones rather than only the winners.
 Skipped: 1 job (ZARC's `verify-distribution-packaging` image leg, gated by
@@ -348,16 +370,30 @@ source or date is asserted, because none exists in any record read.
 1. **Merge the remaining promotion PRs** — **done for srs #6 (01:07:04Z), verifier #18 (01:07:54Z) and verifier #19
    (01:15:25Z)**; still owed for
    **OAIF #528 → ZARC #1913 → Studio #1099 → `.github` #31**, in that order, since ZARC and Studio re-vendor the OAIF
-   release that #528 promotes. Pending work re-measured 01:31Z as `origin/main…origin/pre-main`: OAIF **12 commits /
-   19 paths / +2,478/−42**, ZARC **9 / 16 / +1,543/−18**, Studio **11 / 24 / +2,494/−15**, `.github` **18 / 20 /
-   +3,255/−1**, srs **3 / 6 / +89/−4** (PR #7, now green at `3c9cc72867ba`, so it is a promotable follow-up rather
+   release that #528 promotes. Pending work re-measured **01:40:24Z** as `origin/main..origin/pre-main`: OAIF **12 commits /
+   19 paths / +2,478/−42**, ZARC **9 / 16 / +1,543/−18**, Studio **11 / 24 / +2,494/−15**, `.github` **19 / 21 /
+   +3,849/−1** (advanced by this report's own commit since the 01:31Z reading of 18 / 20 / +3,255/−1), srs **3 / 6 / +89/−4**
+   (PR #7, still open, green at `3c9cc72867ba`, so it is a promotable follow-up rather
    than a blocker), verifier **0** — its `pre-main` is fully contained in `main` (`main..pre-main = 0`, and the two
    `pre-main..main` commits are the merges themselves). Two more lane PRs opened outside this lane and are counted in
-   the queue, not merged by it: ZARC #1914, Studio #1100. For OAIF, ZARC and Studio the merge requires an admin act
-   **bypassing** `Required consolidated verification verdict`, a context no workflow can report on a PR (OAIF#519);
-   the bypass must be disclosed in the merge record, and the alternative — naming a PR job after the required context
-   — was refused as manufacturing gate satisfaction. Carry the verdict by tree identity, not by ancestry:
-   `merge^{tree}` must equal the certified candidate tree, as it did for all three completed merges.
+   the queue, not merged by it: ZARC #1914, Studio #1100. **The four limbs differ per repository, measured 01:47Z, and
+   this changes what "merge them" actually costs:** OAIF, ZARC and ZARC-Studio `main` each require exactly one status
+   context — `Required consolidated verification verdict`, `strict = true` — plus 1 approving review **and**
+   `require_code_owner_reviews`; their merge therefore requires an admin act **bypassing** a context no workflow can
+   report on a PR (OAIF#519), and the bypass must be disclosed in the merge record, the alternative — naming a PR job
+   after the required context — being refused as manufacturing gate satisfaction. `.github` `main` requires 1 approving
+   review and **zero** status contexts (`strict = false`), so #31 needs only a human signature and no bypass at all.
+   `zarc-master-srs` and `OAIF-verification` `main` return **`protected = false` with no rulesets**, which is why the
+   three completed merges required neither a review nor an override — and is itself a finding: two of six trunks accept
+   a direct push today, and this report does not describe that as a control. Carry the verdict by tree identity, not by
+   ancestry: `merge^{tree}` must equal the certified candidate tree, as it did for all three completed merges.
+   **Predicted before recommending, at 01:47Z:** `git merge-tree --write-tree origin/main origin/pre-main` returns a
+   tree for all five pending PRs with rc=0, and in every case that tree is **identical to the candidate's own tree**
+   (OAIF `4b8eedac123b`, ZARC `ce754df4fffb`, Studio `d60edf988473`, srs `1fa3b06aec12`, `.github` `4324de7b17e8`) —
+   no conflicts, and no third tree would be created by any of the five merges, so each green candidate verdict carries
+   on identity if the owner merges now. The prediction expires the moment a branch moves; re-run the command, and note
+   that all five read `mergeable = UNKNOWN` / `mergeStateStatus = UNKNOWN` right now simply because GitHub recomputes
+   after a base move — an `UNKNOWN` is a transient read, not a conflict finding.
 2. **The release decision:** publish ZARC and Studio at the declared 6.0.0, or declare 1.0.0 the supported line. This
    alone moves two FAIL gates.
 3. **Whether to publish the Genesis OAIF distribution** (6.0.2 via the tree-archive route, or widen the 34-file
@@ -397,6 +433,11 @@ node genesis/compare-reference.mjs <OAIF> <ZARC> <Studio>
 node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <estate-root>
 for r in OAIF ZARC ZARC-Studio OAIF-verification zarc-master-srs .github; do
   gh api "repos/zarc-labs/$r/issues?state=open&per_page=100" --jq '[.[]|select(.pull_request==null)]|length'; done
+for r in OAIF ZARC ZARC-Studio OAIF-verification zarc-master-srs .github; do        # what a merge actually costs
+  gh api "repos/zarc-labs/$r/branches/main/protection" --jq '"\(.required_status_checks.contexts|length) contexts, reviews=\(.required_pull_request_reviews.required_approving_review_count)"'; done
+git -C <repo> merge-tree --write-tree origin/main origin/pre-main | head -1          # predicted merge tree
+git -C <repo> rev-parse <candidate>^{tree}                                           # must equal it for a carried verdict
+gh api "repos/zarc-labs/.github/actions/runs?branch=pre-main" --jq '.workflow_runs[]|"\(.id) \(.event) \(.status)/\(.conclusion)"'
 ```
 
 ---

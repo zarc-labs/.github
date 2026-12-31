@@ -87,7 +87,28 @@ What changed:
 - **Two new lane PRs appeared outside this lane** and were censused, not touched: ZARC #1914 (`bd92cb31d7a7`,
   subset green after 5723c16100a4 failed) and Studio #1100 (`9d797249dad1`). They add to the promotion queue rather
   than reducing it.
-|
+
+## 01:48Z re-measurement: the records are now CI-covered, and two trunks have no control at all
+
+Re-measured 2026-12-31T01:38–01:48Z. The roll-up is again **unchanged: FAIL 2 · INCOMPLETE 12 · EXTERNAL DECISION
+REQUIRED 1 · PASS 0**, and nothing below moves a threshold.
+
+- **This report's own commit is a green revision.** `b133f0529861` became `.github` `pre-main` at 01:36:36Z and
+  settled `completed/success` on both triggers (`52879910102` push, `52879912347` pull_request), one job each. The
+  register grew 33 → **36** (`--check-manifest`, exit 0) with three rows that machine-check the gate quoted in these
+  records. Row 6's residue is unchanged: the coordination job validates the records, and no gate in this table turns
+  on it.
+- **A control absence, not a control exercised:** `zarc-master-srs` and `OAIF-verification` `main` measure
+  `protected = false` with no rulesets, so the three merges in this window needed neither a review nor an override.
+  `.github` `main` requires 1 approving review and **zero** required status contexts. Only OAIF, ZARC and ZARC-Studio
+  enforce `Required consolidated verification verdict` (`strict = true`) plus review plus code-owner review, so only
+  those three merges are admin bypasses that must be disclosed as such. Recorded under row 15, because "approved"
+  means a human decision exists and is locatable — and for two of six repositories there is no requirement to satisfy
+  in the first place.
+- **Merge cost predicted before recommending it:** `git merge-tree --write-tree origin/main origin/pre-main` returned
+  rc=0 with a tree identical to each candidate's own tree for all five pending PRs, so none of them would create an
+  unverified third tree if merged as of 01:47Z. The API reads all five `mergeable = UNKNOWN` at the same moment, which
+  is GitHub recomputing after a base move, not a conflict.
 
 ## Provenance
 

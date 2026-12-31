@@ -87,6 +87,31 @@ to another lane.
 > campaign's own evidence depends on, and it is why the method document now states the current output instead of the
 > promised one. Two lane PRs also appeared outside this lane (ZARC #1914, Studio #1100); both were censused and left
 > untouched.
+>
+> **Amended a fourth time 2026-12-31T01:48Z — the records themselves are now a CI-covered revision, and the merge cost
+> of each pending PR turned out to differ per repository.** This report's own commit `b133f0529861` became the `.github`
+> `pre-main` tip at 01:36:36Z and settled green on both triggers (push `52879910102` 01:36:46Z→01:36:55Z,
+> pull_request `52879912347` 01:36:47Z→01:36:57Z), **one job each**, making the repository's `pre-main` history exactly
+> 6 runs — 3 push, 3 pull_request, all completed/success — against **zero of any kind before 01:00Z**. Two things
+> about that job are worth stating precisely because they bound what the green means: it runs the comparator
+> `--self-test`, parses every `genesis/**/*.json` and asserts manifest *structure* (six components, six distinct
+> repositories, non-empty `kind` strings), and it **never invokes `--check-manifest`** — so the 36-assertion evaluation
+> against live git objects is still a local act whose command is published beside its output. The inventory step pins no
+> assertion count, which is why the register grew 28 → 30 → 33 → 36 without touching CI.
+>
+> The measurement that changes an owner-facing recommendation: **the four blocking limbs are not the same in every
+> repository.** `zarc-master-srs` and `OAIF-verification` `main` return `protected = false` with no rulesets, so the
+> three merges completed in this window required neither a review nor an override — recorded here as an *absence of
+> control*, not as a control exercised, and it means two of six trunks accept a direct push today. `.github` `main`
+> requires 1 approving review and **zero** required contexts, so #31 needs a human signature only. OAIF, ZARC and
+> Studio `main` each require `Required consolidated verification verdict` with `strict = true`, 1 approving review
+> **and** code-owner review, so those three still need a disclosed admin bypass. And before recommending the merges I
+> predicted them: `git merge-tree --write-tree origin/main origin/pre-main` returned rc=0 with a tree **identical to
+> each candidate's own tree** for all five pending PRs (`4b8eedac123b`, `ce754df4fffb`, `d60edf988473`, `1fa3b06aec12`,
+> `4324de7b17e8`), so none of them would create an unverified third tree if merged now — a prediction against refs that
+> move, and the API simultaneously reads all five `mergeable = UNKNOWN` because GitHub recomputes after a base move.
+> An `UNKNOWN` is a transient read, never a conflict finding. Gate verdicts are unchanged by all of this: **FAIL 2 ·
+> INCOMPLETE 12 · EXTERNAL DECISION REQUIRED 1 · PASS 0.**
 
 ## 2. The strategy assessment's premises, corrected with today's numbers
 
@@ -210,17 +235,28 @@ unmeasured).
    is therefore a raw SHA in every consumer, including the carried copy in item 2.
 9. **`pre-main` push-triggered CI is absent in srs, the verifier and `.github`** (§3 item 5 for the exact split), so
    the branch Genesis is assembled on is guarded by PR runs only in two of them and by nothing in `.github`.
-   **Partly superseded 2026-12-31T01:05Z:** `.github` gained `genesis-coordination.yml` at `f9cc293` and has green
-   push + pull-request runs at `f9df1c4` (§3 item 6); srs and the verifier remain push-uncovered.
+   **Partly superseded 2026-12-31T01:05Z and again at 01:48Z:** `.github` gained `genesis-coordination.yml` at
+   `f9cc293` and now has green push + pull-request runs at all three of its subsequent heads — `f9cc293`, `f9df1c4`
+   and the records commit `b133f0529861` (`52879910102` / `52879912347`), 6 runs on `pre-main` in total (§3 item 6).
+   srs and the verifier remain push-uncovered on `pre-main` (5 and 4 runs, every one `pull_request`), though each
+   *does* have a green push run at its promoted `main` tip, which is where their evidence now lives.
 10. **Performance coverage is Studio-only and single-host**; no measurement exists for ZARC's runtime, and no GPU
     qualification is claimed anywhere (correctly — one unmasked ANGLE string is not qualification).
+11. **Two of six trunks are unprotected, measured 01:47Z.** `zarc-master-srs` and `OAIF-verification` `main` return
+    `protected = false` with an empty ruleset list, so anyone with write access can push a commit straight to the
+    branch the release is assembled from — no review, no required context, no code-owner gate. That is the *mechanism*
+    by which the three merges in this window landed with zero reviews, and it means those merges demonstrate nothing
+    about approval discipline; the review limb is genuinely exercised only on OAIF, ZARC and Studio, which require 1
+    review + code-owner review + an unsatisfiable status context, and on `.github`, which requires the review alone.
+    Narrowing this asymmetry is an owner/platform act, not a code change, and it is deliberately **not** listed as a
+    task an agent may perform: adding protection to a branch could invalidate the very evidence rows above.
 
 ## 5. Release-readiness checklist, re-marked against measurement
 
 | # | checklist item | state | the measured reason |
 |---|---|---|---|
 | 1 | Consistent release identities / compatible component versions | **not met** | §4 items 1–2: 6.0.0-declared trees publish 1.0.0; carried identity names a superseded release |
-| 2 | Every release-critical CI campaign passes on the exact release revision | **partially met** | 5/6 candidate heads green; ZARC candidate at subset only; `.github` ungated |
+| 2 | Every release-critical CI campaign passes on the exact release revision | **partially met** | **6/6** candidate heads green as of 01:36Z (`.github` joined at 01:00:47Z and is green at its records head), but ZARC's candidate is the pre-merge *subset* only, Studio's is the drift gate plus roll-up, and `.github`'s job checks these coordination records rather than any component — so "green at the exact revision" is true while "release-critical campaign" is not yet satisfied anywhere in the required sense |
 | 3 | A new user can install the supported software successfully | **partially met** | ZARC wheel installs and uninstalls cleanly on one Windows host; Studio, verifier, other OSes unmeasured |
 | 4 | The complete Genesis demonstration executes end to end | **partially met** | legs 2–5 executed (`HOST_REFERENCE_PASS`); srs→implementation leg measured disconnected |
 | 5 | OAIF contracts validated against the pinned verifier | **met at the pins, stale by choice** | run `52869338073` success at `97aeb11c7831`; pins 38/28 commits behind |
@@ -239,8 +275,9 @@ unmeasured).
 2. **Owner: the release decision** — publish at the declared version, or declare 1.0.0 as the supported line
    (§4 item 1). Either closes two gates; silence closes none.
 3. **Coordinator: re-derive the affected registers once at the merged tips** — the ecosystem manifest's
-   `checkable_assertions` (**PASS — 33 pass, 0 fail, 0 skip of 33** at the 01:31Z refresh; 30 after the 01:12Z refresh,
-   and 28 before the two merges added their carry proofs), gate rows 2/3/6/8/10/13, and the drift figures. For srs and
+   `checkable_assertions` (**PASS — 36 pass, 0 fail, 0 skip of 36** at the 01:44Z refresh; 33 at 01:31Z, 30 after the
+   01:12Z refresh, and 28 before the two merges added their carry proofs), gate rows 2/3/6/8/10/13, and the drift
+   figures. For srs and
    the verifier this step is now due because their tips moved under the register.
 4. **Agent, after merges: re-vendor + re-pin** ZARC/Studio onto the shipped OAIF release, then re-run
    `compare-reference.mjs` expecting `MATCH` on four of five inputs rather than `DIFFERENT` (§4 item 2).
@@ -281,7 +318,8 @@ Note on `--check-manifest`: its third argument is the **directory holding the si
 Pointed at a single repo it resolves nothing and reports `1 pass, 27 fail` — a failed read, not a finding; the
 in-block control is that the same manifest returns the full-pass row for its whole assertion inventory from the estate
 root (`28 pass, 0 fail, 0 skip of 28` at this writing, `30 of 30` after the 01:12Z carry proofs, `33 of 33` after the
-01:31Z refresh — the count is the register's size, so quote it with its revision).
+01:31Z refresh and `36 of 36` after the 01:44Z `.github` gate checks — the count is the register's size, so quote it
+with its revision).
 
 ---
 
