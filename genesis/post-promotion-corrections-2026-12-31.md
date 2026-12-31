@@ -264,3 +264,36 @@ human-authored authorization artifact** at any revision measured here; that weak
 `human_authorization_references` rather than papered over. No tag, release, approval, sign-off,
 qualification or publication was created, altered, restored or implied by these corrections, and no
 superseded value was deleted.
+
+## C-11 — The ZARC half of the release act executed at 04:41Z (2026-12-31)
+
+C-10's table carried "**ZARC still has neither** — its namespace is still `v1.0.0` + `v6.0.0`" as a live
+remote fact measured at 04:10Z. Twenty-nine minutes later the owner's own wait condition was met and the
+act executed, so that clause is now historical too:
+
+| Where | As written at 04:10Z | Measured at 04:41–04:56Z |
+|---|---|---|
+| C-10 table, "ZARC still has neither" | the namespace is `v1.0.0` + `v6.0.0` only | **Superseded.** The annotated tag `v6.0.1` (object `5fba3ac02ccb…`, tagger `ZARC Labs Agent`) peels to `cff09ef6ea69…` and GitHub Release [`v6.0.1`](https://github.com/zarc-labs/ZARC/releases/tag/v6.0.1) (id `504915331`, `published_at 2026-12-31T04:41:18Z`, `draft=false`, `prerelease=false`) carries 8 CI-produced assets. |
+| C-10, "whose gap is now only the missing tag and verdict" | the verdict is pending at the intended tag target | **Closed.** The verdict arrived: consolidated run [`52892952883`](https://github.com/zarc-labs/ZARC/actions/runs/52892952883) attempt 2 `completed`/`success` at exactly `cff09ef6ea69` — 96 jobs success, 1 designed skip (`verify-distribution-packaging / Build the local lab image and smoke-run its entrypoint`, gated by `needs.container-scope.outputs.build == 'true'`), 0 failed. Attempt 1's sole red was `native-review / Zephyr native simulator runtime fixtures`, an `apt-get` killed twice at `apt-run.sh`'s per-attempt 240 s ceiling by an `azure.archive.ubuntu.com` mirror stall — attributed runner-local and re-dispatched at the same SHA with `rerun --failed`; the pinned ceiling was not raised. |
+| C-6 ordered act list, step 3 (records flip) | pending | **Done.** `PRD-059-version-tag-gap` retired into `deviations_retired_2026-12-31` and four dated prose corrections landed as ZARC PRs #1922 → `pre-main 43d911b5` and #1923 → `main cae6e5f5`, tree `ca0e625b…` identical on the tested head, `pre-main` and `main` — no third tree at either merge; `reviews` = 0 at both, a bypass recorded as one. The register re-publish is the final records commit (3,392 files, TREE-bound); local gates Ran 97 tests, OK. |
+
+The assertion register grew **65 → 70** with five ZARC rows (tag peel, records-tip resolution, `pyproject.toml`
+declaring `6.0.1` at the tagged tree, the `v6_0_1_publication` block existing at the records tip, and the
+CHANGELOG's dated publication paragraph). Re-measure with
+`node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <dir-with-the-checkouts>`
+→ `70 pass, 0 fail, 0 skip of 70` at this revision. The same machine rows as C-10 plus
+`publication_2026_12_31T0441Z` (ZARC component), `zarc_resolution_2026_12_31T0441Z` /
+`studio_promoted_tip_2026_12_31T0422Z` (inside `publication_act_2026_12_31T0410Z`) and
+`publication_disposition_2026_12_31T0500Z` carry the values. **`publication_disposition` still stays
+NOT_AUTHORIZED for the ecosystem** — two component Releases do not authorize one.
+
+Studio side-note, same window: the push-triggered consolidated run at Studio's promoted tip settled
+`completed`/`success` — run [`52899460549`](https://github.com/zarc-labs/ZARC-Studio/actions/runs/52899460549),
+35 jobs success at exactly `c8c1e1275ae2`, portal publish leg succeeded, served page digest equal to
+`public-site/index.html` at that tip — so the "monitored and cited to its own conclusion" sentence in the
+publication act is now a settled measurement, recorded in
+`publication_act_2026_12_31T0410Z.studio_promoted_tip_2026_12_31T0422Z`.
+
+Provenance: DELEGATED_AGENT_GENESIS_RELEASE_PREP_2026-12-31. Review status NOT_RECORDED — an agent
+measurement is not an independent human review and cannot satisfy a human review requirement. No superseded
+value was deleted; the originals above stay verbatim.
