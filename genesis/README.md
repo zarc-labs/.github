@@ -9,7 +9,8 @@
 > [method record](ecosystem-release-manifest-method.md), plus
 > [kickoff-corrections-2026-12-31.md](kickoff-corrections-2026-12-31.md) for the eleven places today's
 > measurement differs from what is written below. Nothing below was edited; each superseded value stays where
-> it was recorded.
+> it was recorded. Issue dispositions under directive §20, including the two corrections this act made to its own
+> triage inputs, are in [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md).
 
 ## Starting inventory
 
