@@ -3,7 +3,14 @@
 Measured and executed **2026-12-31T00:58–01:05Z**. This is a *performed* run, not a plan; the machine-readable
 result of the ZARC↔OAIF↔verifier legs is committed at
 [evidence/oaif6-genesis-campaign-2026-12-31.json](evidence/oaif6-genesis-campaign-2026-12-31.json)
-(20,950 bytes, `sha256 6280f5bc8f213f2bffcebfa0102ffee2e330c9b0aed2bf29f992a9c64aa46996`).
+(20,348 bytes as committed, `sha256 b38830f9e9f1a5a483dd8019fa56e37a4cfda11a7c473fa017f21a3c45141ec9`).
+
+The digest is quoted for the **committed** bytes, not for the first file my shell produced. The raw stdout capture on
+this Windows host was 20,950 bytes / `6280f5bc8f213f2bffcebfa0102ffee2e330c9b0aed2bf29f992a9c64aa46996`, because
+Python's text-mode `print` emitted CRLF on Windows and this repository's `.gitattributes:2` (`* text=auto eol=lf`)
+normalises them to LF on commit — which silently changes any digest taken before staging. The LF form is what the
+same command produces on `ubuntu-24.04`, so it is the portable identity and the working copy has been normalised to
+match it. Anyone re-hashing this artifact should expect `b38830f9…`.
 
 ## Revision set the demonstration binds
 
