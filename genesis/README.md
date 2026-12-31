@@ -9,8 +9,9 @@
 > [method record](ecosystem-release-manifest-method.md), plus
 > [kickoff-corrections-2026-12-31.md](kickoff-corrections-2026-12-31.md) for the eleven places today's
 > measurement differs from what is written below. Nothing below was edited; each superseded value stays where
-> it was recorded. Issue dispositions under directive §20, including the two corrections this act made to its own
-> triage inputs, are in [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md).
+> it was recorded. Issue dispositions under directive §20, including four corrections — to a paged job count, to a
+> conflated metric predicate, to counting a skipped job as a pass, and to one claim this act itself published — are in
+> [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md).
 
 ## Starting inventory
 

@@ -37,7 +37,7 @@ the takedown for an approval.
 | class | n | records |
 |---|---:|---|
 | release-blocker (open) | 1 | OAIF#519 — `main` protection demands `Required consolidated verification verdict`, a context no workflow on `main` can report. **Also carries `owner-decision`; counted once here.** |
-| confirmed live implementation defects | 3 | ZARC#1857 (2 core C tests never registered in CTest or CI + selector-grammar limb), ZARC-Studio#885 (147 declared-but-absent evidence paths), ZARC-Studio#1035 (bare `playwright` import with no boundary admission) |
+| confirmed live implementation defects | 3 | ZARC#1857 (2 core C tests unregistered in CTest, hence invisible to the scope gate — **not** unexecuted: they run in the Python pair, see correction 4 below), ZARC-Studio#885 (147 declared-but-absent evidence paths), ZARC-Studio#1035 (bare `playwright` import with no boundary admission) |
 | awaiting owner decision | 5 | OAIF#513, OAIF#366, ZARC#1716, ZARC-Studio#961, OAIF-verification#14 |
 | external dependency | 4 | OAIF#349, #353, #362, #373 |
 | era-bound measurement anchors, kept open | 2 | OAIF#448, OAIF#488 |
@@ -47,7 +47,7 @@ the takedown for an approval.
 | Studio interop / assurance / product asks | 7 | ZARC-Studio#880, #881, #882, #883, #884, #886, #888 |
 | | **83** | |
 
-## Corrections to this lane's own inputs, recorded as siblings
+## Corrections recorded as siblings — including against this act's own published claims
 
 1. **Job-count paging.** The triage record cited "30 jobs success" for run `52847353103`. `GET /actions/runs/{id}/jobs`
    pages at 30; with `per_page=100` the run has **97** jobs (96 success, 1 skipped). The conclusion was right, the
@@ -73,6 +73,18 @@ was created in `zarc-master-srs` or `.github`, which have no open issues. Applyi
 reversible; ZARC's pre-existing `owner-gated`, `external-blocked` and `gap-study` were left in place, which is why
 ZARC#1857 carries `gap-study` and not a Genesis label. The owner queue is queryable directly:
 `GET /repos/zarc-labs/OAIF/issues?labels=owner-decision&state=open` → 519, 513, 366.
+
+4. **My own ZARC#1857 claim was wrong about CI, and a log read caught it.** At 00:38Z I posted that
+   `test_broker_quota.c` and `test_model_deploy.c` "contribute zero coverage while still reporting as skipped".
+   In run `52847353103`, job `native-review / Full Python discovery on provisioned host` (id `163595999473`) prints
+   `test_broker_quota_module_regression_passes (…OrphanModuleRegressionPairTests) … ok` and the same for
+   `model_deploy`, with `no host C compiler available` occurring **0** times and `Ran 8516 tests … OK, skipped=43`.
+   The true residue is narrower: the files are absent from `src/runtime/core/CMakeLists.txt` (0 occurrences at both
+   tips, while `test_native_trust` and three siblings are registered), and
+   `check_ctest_scope.py:13` computes every difference from the *registered* inventory, so an unregistered test
+   cannot surface as `missing_execution`. That is a scope-gate blind spot, not a coverage hole. Retracted publicly on
+   the issue at 00:52Z and retitled again. The lesson generalises: absence of a registration is not absence of
+   execution, and the two are measured by different instruments.
 
 ## What this register does not establish
 
