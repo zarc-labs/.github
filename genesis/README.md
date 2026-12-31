@@ -90,3 +90,39 @@ Consolidate in pre-main; preserve unique work. Record exact candidate revisions,
 Use the exact source revisions recorded in [the source comparison record](reference-source-comparison.json), or select and record a new explicit set. From the coordination checkout, run `node genesis/compare-reference.mjs <OAIF-checkout> <ZARC-checkout> <Studio-checkout>`. Run `node genesis/compare-reference.mjs --self-test` to exercise the comparator's focused assertions without source checkouts.
 
 The 2026-12-30 source comparison measured three matching carried inputs (Genesis declaration, bundle schema and language), one inventory-only ZARC entry (migrated temperature), and one different carried release manifest. The declared verifier pin and consumer identities must also be reconciled; matching declaration text does not authorize or verify a release. The comparator exits nonzero on difference. The record distinguishes direct remote observations from its local synthetic self-test; no integrated runtime, installation or conformance verdict follows from either. Use the [candidate manifest](candidate-manifest.json) for the current candidate status and outstanding gates.
+
+## Genesis OAIF distribution: the two-asset route for 6.0.2
+
+Measured 2026-12-31 against OAIF `1ed6caec127a` (the Genesis integration tip, `governance/README.md` register of
+184 tracked paths): the published `OAIF-6.0.1.zip` carries **34 files**, and the paths absent from it include the
+whole schema collection (13), the conformance corpus (44), the specification text (8) and the governance records
+(15). Directive §8 lists the schema collection and the portable conformance vectors as Genesis contents, so the
+published bundle is incomplete for an independent evaluator who installs only the release asset.
+
+Widening that bundle is refused by the pinned verifier, not by OAIF: `edition6/candidate.py:56` requires
+`artifacts` to equal exactly the tracked `edition6/` set, and `edition6/distribute.py:15` requires `distribution`
+to equal a closed literal of seven paths. Either edit raises before any archive is written, so the 34-file review
+bundle stays as it is and carries what it has always carried.
+
+`genesis/oaif-tree-archive.sh` therefore produces the complementary asset: every tracked path at one revision,
+verified path by path and blob by blob against `git ls-tree` rather than by size. From an OAIF checkout:
+
+```
+bash genesis/oaif-tree-archive.sh <revision> 6.0.2 <output-dir>
+```
+
+It writes `OAIF-6.0.2-tree.tar.gz` plus a `.sha256` sidecar and refuses to run outside a checkout, against an
+unknown revision, or on a version token that is not a plain version string. Measured at
+`1ed6caec127a`: 184 tracked paths, every blob byte-identical, coverage `conformance=44, schemas=13,
+specification=8, governance=15, edition6=27`, and
+`sha256 ba58b99f7f41e527caa56ac483b1dd9ab4eac57536918888350853ad3bad353c` reproduced on a second run three
+seconds later and verified with `sha256sum -c`. Two runs of the same command must agree; if they do not, the
+script has gained a wall-clock dependency and is wrong. Note that `git archive --mtime` is the trap: it emits a
+`pax_global_header` stamped with the current time, which made the digest differ by one second in measurement.
+
+This section records a mechanism, not a publication act. No tag, release or asset was created or changed here:
+`v6.0.1` and its assets remain byte-identical with the dated bundle-completeness notice appended to release
+`501442517`, `edition6/release.json` still reads `publication: blocked` with all three decisions `pending`, and
+the 34-file review bundle remains a CI product because `distribute.py` needs the `evidence/` inputs that only
+`.github/workflows/edition6.yml` creates. Publishing 6.0.2 requires the OAIF promotion to land, a green run at
+that tip, and an owner release decision.
