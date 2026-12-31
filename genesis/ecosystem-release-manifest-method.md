@@ -41,14 +41,17 @@ The manifest checker runs offline against injected fake `git` results, so it nee
 one verdict per row. At the revisions recorded on 2026-12-31 it returns:
 
 ```
-Genesis manifest check: PASS — 33 pass, 0 fail, 0 skip of 33
+Genesis manifest check: PASS — 36 pass, 0 fail, 0 skip of 36
 ```
 
 The count tracks the register, not a fixed number: it was 28 at the 00:05Z measurement, 30 at 01:12Z when two carry
 proofs were added for the merges of srs PR #6 and verifier PR #18 (candidate revision is an ancestor of the new
-`main`), and 33 at 01:25Z after verifier PR #19 merged (second-merge ancestry, the released-subject verification run
-as a substring pin, and the promoted srs candidate remaining an ancestor of the live `pre-main`). A record quoting 28
-or 30 is quoting an earlier, true measurement — the register's shape, not its size, is the claim.
+`main`), 33 at 01:31Z after verifier PR #19 merged (second-merge ancestry, the released-subject verification run
+as a substring pin, and the promoted srs candidate remaining an ancestor of the live `pre-main`), and 36 at 01:44Z
+when three `.github`-scoped rows were added: the external hardening commits being ancestors of the records head CI
+went green on, the `file_absent` revision-guard text being present in the checker at that head, and the coordination
+workflow actually invoking `node genesis/compare-reference.mjs --self-test`. A record quoting 28, 30 or 33 is quoting
+an earlier, true measurement — the register's shape, not its size, is the claim.
 
 Design decisions worth knowing before you trust it:
 
@@ -63,6 +66,30 @@ Design decisions worth knowing before you trust it:
 Assertion kinds: `revision_is_commit`, `tag_peels_to`, `tag_is_lightweight`, `blob_matches`,
 `blob_differs`, `file_content_matches`, `file_absent`, `tracked_file_count_at_least`,
 `revision_is_ancestor_of_revision`.
+
+## What hosted CI checks, and what this file still depends on locally
+
+`.github/workflows/genesis-coordination.yml` (added at `f9cc293`, 01:00:40Z) triggers on `push` to `main` or
+`pre-main`, on `pull_request` whose **base is `main`**, and on `workflow_dispatch` — in all three cases gated by the
+paths `genesis/**` or the workflow file itself — as one job named `Genesis manifest checker self-tests`
+(`ubuntu-24.04`, `timeout-minutes: 5`, `permissions: contents: read`, an SHA-pinned checkout with
+`persist-credentials: false`) with three substantive steps:
+
+1. `node genesis/compare-reference.mjs --self-test` → `Genesis static comparator: 8 assertions passed` plus
+   `Genesis manifest checker: self-tests passed (including empty and malformed inputs)`;
+2. a `python3` load of every `genesis/**/*.json`;
+3. a `node` structural assert: `checkable_assertions` is a non-empty array whose every entry carries a non-empty
+   `kind` string, `components.length === 6`, and six distinct repositories — then prints
+   `Structure checks passed; no release or compatibility authorization asserted.`
+
+**It does not run `--check-manifest`.** CI therefore proves the checker is self-consistent and the records parse; it
+does not evaluate the 36 assertions against real git objects, because a hosted runner has no checkout of the other
+five repositories. The full-pass line above is reproducible only from a machine holding all six clones, with the
+command in §Re-measurement below. Two consequences worth stating rather than leaving implicit: the assertion count is
+not frozen by CI, so the register can grow without a workflow edit (it went 28 → 30 → 33 → 36 that way), and a green
+coordination run is evidence about *these documents*, never about a component release. Locally replicating the job on
+this host is done in Node for steps 1 and 3 because `python3` resolves to the Windows App Execution alias here, not to
+a Python.
 
 ## Re-measurement commands
 

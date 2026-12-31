@@ -77,8 +77,9 @@ node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-ma
 The second evaluates **30 assertions** against local git objects — revisions resolve, tags peel to the
 commits recorded, blob identities match, declared version strings are present, the verifier's missing
 `package.json` is genuinely absent, ancestry holds — and exits nonzero on any failure. At the 2026-12-31
-revisions it returns `PASS — 33 pass, 0 fail, 0 skip of 33` (28 at the 00:05Z reading, 30 after two merge carry proofs
-were added at 01:12Z, 33 after the 01:31Z refresh; the number is the register's size and grows when new proofs are
+revisions it returns `PASS — 36 pass, 0 fail, 0 skip of 36` (28 at the 00:05Z reading, 30 after two merge carry proofs
+were added at 01:12Z, 33 after the 01:31Z refresh, 36 after the 01:44Z gate checks; the number is the register's size
+and grows when new proofs are
 demanded, never when an old one is relaxed). Unknown assertion kinds are a SKIP and force
 the verdict to INCOMPLETE; a checker that approves what it cannot evaluate would be worthless here.
 
