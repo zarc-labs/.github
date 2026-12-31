@@ -1,0 +1,602 @@
+{
+  "acceptance": "NOT RUN",
+  "admission": {
+    "authority": {
+      "consumer_cutover": "NOT_AUTHORIZED",
+      "independent_review": "NOT_RUN",
+      "normative_admission": "NOT_APPROVED",
+      "release_authorization": "NOT_GRANTED",
+      "rights_clearance": "NOT_RECORDED"
+    },
+    "bundle_digest": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+    "contract_digest": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+    "contract_id": "org.example.genesis.zonal",
+    "contract_version": "1.0.0",
+    "format": "oaif/6.0.0",
+    "limitations": [
+      "Pinned upstream declaration admission, not independent conformance.",
+      "No native binding, transport, deployment or provider authentication."
+    ],
+    "members": 21,
+    "profiles": [
+      "core",
+      "embedded",
+      "automotive",
+      "realtime",
+      "distributed",
+      "hpc",
+      "streaming",
+      "sessions"
+    ],
+    "source_digest": "sha256:dac1e2f2fb8bfe8514e64c590b6610566df05a6fd31eec7be30e13542a4b5dc6",
+    "specification": "154a7585881b06a0e45547a9b7536eec277e62d3",
+    "specification_tree": "6b3383249af01d112cf28739d8de2ceb5b4786de",
+    "status": "CANDIDATE_ADMITTED",
+    "verifier": "e3abfa19259351655c8884bd89a5faec5eea93ac",
+    "verifier_tree": "557aec356dd1c01445624504332113847d6e7558"
+  },
+  "can_projections": [
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "edition": "ISO 11898-1:2015",
+      "fd": true,
+      "identifier": 291,
+      "members": [
+        {
+          "declared_loss": [
+            "identity"
+          ],
+          "meaning": "front-left-obstacle-distance",
+          "member": "frontLeftDistance",
+          "quality": "valid",
+          "selector": "291:0:16",
+          "unit": "mm",
+          "value": 500
+        }
+      ],
+      "payload_hex": "f401",
+      "schema": "zarc.oaif6-can-projection/1",
+      "scope": "FORWARD_UNSIGNED_SIGNAL_PROJECTION_ONLY",
+      "target": "CAN FD",
+      "unused_bits": "ZERO_FILLED_ZARC_PROFILE",
+      "used_bits_hex": "ffff"
+    },
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "edition": "ISO 11898-1:2015",
+      "fd": true,
+      "identifier": 292,
+      "members": [
+        {
+          "declared_loss": [
+            "identity"
+          ],
+          "meaning": "front-right-obstacle-distance",
+          "member": "frontRightDistance",
+          "quality": "valid",
+          "selector": "292:0:16",
+          "unit": "mm",
+          "value": 750
+        }
+      ],
+      "payload_hex": "ee02",
+      "schema": "zarc.oaif6-can-projection/1",
+      "scope": "FORWARD_UNSIGNED_SIGNAL_PROJECTION_ONLY",
+      "target": "CAN FD",
+      "unused_bits": "ZERO_FILLED_ZARC_PROFILE",
+      "used_bits_hex": "ffff"
+    },
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "edition": "OAIF CAN subset 1",
+      "fd": false,
+      "identifier": 293,
+      "members": [
+        {
+          "declared_loss": [
+            "identity"
+          ],
+          "meaning": "rear-left-wheel-speed-sample",
+          "member": "rearLeftWheelSpeed",
+          "quality": "valid",
+          "selector": "293:0:16",
+          "unit": "1",
+          "value": 100
+        }
+      ],
+      "payload_hex": "6400",
+      "schema": "zarc.oaif6-can-projection/1",
+      "scope": "FORWARD_UNSIGNED_SIGNAL_PROJECTION_ONLY",
+      "target": "CAN",
+      "unused_bits": "ZERO_FILLED_ZARC_PROFILE",
+      "used_bits_hex": "ffff"
+    },
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "edition": "OAIF CAN subset 1",
+      "fd": false,
+      "identifier": 294,
+      "members": [
+        {
+          "declared_loss": [
+            "identity"
+          ],
+          "meaning": "rear-right-wheel-speed-sample",
+          "member": "rearRightWheelSpeed",
+          "quality": "valid",
+          "selector": "294:0:16",
+          "unit": "1",
+          "value": 128
+        }
+      ],
+      "payload_hex": "8000",
+      "schema": "zarc.oaif6-can-projection/1",
+      "scope": "FORWARD_UNSIGNED_SIGNAL_PROJECTION_ONLY",
+      "target": "CAN",
+      "unused_bits": "ZERO_FILLED_ZARC_PROFILE",
+      "used_bits_hex": "ffff"
+    }
+  ],
+  "data_projections": [
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "data": {
+        "datatype": "float",
+        "path": "Vehicle.Speed",
+        "value": 42.25
+      },
+      "declared_loss": [
+        "authorization"
+      ],
+      "delivery": "NOT RUN",
+      "edition": "4.0",
+      "identity": {
+        "attributes_missing": [
+          "unit",
+          "meaning",
+          "quality",
+          "source_id",
+          "run_id",
+          "sequence",
+          "clock",
+          "epoch",
+          "provenance"
+        ],
+        "configuration_axis": "DECLARED_BY_ADMITTED_CONTRACT",
+        "hardware_inference": "NOT_PERMITTED",
+        "observation_axis": "PROVENANCE_NOT_DECLARED_BY_CALLER",
+        "producer_authenticity": "NOT_ESTABLISHED",
+        "reason": "the caller supplied no identity block; this projection publishes the value it checked and names the gap rather than inventing a run or a source",
+        "state": "NOT_DECLARED"
+      },
+      "meaning": "vehicle-ground-speed",
+      "quality": "valid",
+      "schema": "zarc.oaif6-data-projection/1",
+      "scope": "VSS_KUKSA_VALUE_PROJECTION_NOT_RPC",
+      "selector": "Vehicle.Speed",
+      "source_authenticity": "NOT_ESTABLISHED",
+      "source_member": "speed",
+      "source_scalar_sha256": "a709032d9a2b5ff374b3462039c9e93ad6d4db87e0dc86ed69cc180d06d59a2b",
+      "source_stamp": {
+        "clock": "fixture",
+        "epoch": "reference",
+        "sequence": "1",
+        "source": "synthetic-main-ci",
+        "timestamp_ns": "1"
+      },
+      "target": "VSS",
+      "unit": "km/h"
+    },
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "data": {
+        "datatype": "float",
+        "path": "Vehicle.Speed",
+        "value": 42.25
+      },
+      "declared_loss": [
+        "authorization"
+      ],
+      "delivery": "NOT RUN",
+      "edition": "VAL v1",
+      "identity": {
+        "attributes_missing": [
+          "unit",
+          "meaning",
+          "quality",
+          "source_id",
+          "run_id",
+          "sequence",
+          "clock",
+          "epoch",
+          "provenance"
+        ],
+        "configuration_axis": "DECLARED_BY_ADMITTED_CONTRACT",
+        "hardware_inference": "NOT_PERMITTED",
+        "observation_axis": "PROVENANCE_NOT_DECLARED_BY_CALLER",
+        "producer_authenticity": "NOT_ESTABLISHED",
+        "reason": "the caller supplied no identity block; this projection publishes the value it checked and names the gap rather than inventing a run or a source",
+        "state": "NOT_DECLARED"
+      },
+      "meaning": "vehicle-ground-speed",
+      "quality": "valid",
+      "schema": "zarc.oaif6-data-projection/1",
+      "scope": "VSS_KUKSA_VALUE_PROJECTION_NOT_RPC",
+      "selector": "Vehicle.Speed",
+      "source_authenticity": "NOT_ESTABLISHED",
+      "source_member": "speed",
+      "source_scalar_sha256": "a709032d9a2b5ff374b3462039c9e93ad6d4db87e0dc86ed69cc180d06d59a2b",
+      "source_stamp": {
+        "clock": "fixture",
+        "epoch": "reference",
+        "sequence": "1",
+        "source": "synthetic-main-ci",
+        "timestamp_ns": "1"
+      },
+      "target": "KUKSA",
+      "unit": "km/h"
+    },
+    {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+      "data": {
+        "datatype": "bool",
+        "payload_hex": "01",
+        "uri": "//example/1/1/8001",
+        "value": true
+      },
+      "declared_loss": [
+        "delivery"
+      ],
+      "delivery": "NOT RUN",
+      "edition": "1.0",
+      "identity": {
+        "attributes_missing": [
+          "unit",
+          "meaning",
+          "quality",
+          "source_id",
+          "run_id",
+          "sequence",
+          "clock",
+          "epoch",
+          "provenance"
+        ],
+        "configuration_axis": "DECLARED_BY_ADMITTED_CONTRACT",
+        "hardware_inference": "NOT_PERMITTED",
+        "observation_axis": "PROVENANCE_NOT_DECLARED_BY_CALLER",
+        "producer_authenticity": "NOT_ESTABLISHED",
+        "reason": "the caller supplied no identity block; this projection publishes the value it checked and names the gap rather than inventing a run or a source",
+        "state": "NOT_DECLARED"
+      },
+      "meaning": "simulated-obstacle-warning",
+      "quality": "valid",
+      "schema": "zarc.oaif6-data-projection/1",
+      "scope": "UPROTOCOL_SELECTOR_AND_PAYLOAD_PROJECTION_NOT_ENVELOPE",
+      "selector": "//example/1/1/8001",
+      "source_authenticity": "NOT_ESTABLISHED",
+      "source_member": "warning",
+      "source_scalar_sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "source_stamp": {
+        "clock": "fixture",
+        "epoch": "reference",
+        "sequence": "1",
+        "source": "synthetic-main-ci",
+        "timestamp_ns": "1"
+      },
+      "target": "uProtocol",
+      "unit": "1"
+    }
+  ],
+  "diagnostic": {
+    "acceptance": "NOT RUN",
+    "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+    "client": 1,
+    "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+    "deadline": "NOT ASSERTED",
+    "declared_loss": [
+      "deadline"
+    ],
+    "independent_peer": "NOT RUN",
+    "mapping": "1234:0001",
+    "member": "requestDiagnostics",
+    "outcome": {
+      "result": {
+        "code": 4660,
+        "state": 1,
+        "zone": 5
+      }
+    },
+    "request": {
+      "zone": 5
+    },
+    "request_hex": "1234000100000009000100010101000005",
+    "request_sha256": "468e5af878d5cd5010a5e3b78bc2f83ecf13a9d7e09398142bf00ce9c0a68ec6",
+    "response_hex": "123400010000000c000100010101800005013412",
+    "response_sha256": "a12fb58eed47b23843e6d9172e2c863e88366bf7c529e419b1c2c805aaf31d45",
+    "schema": "zarc.oaif6-someip-diagnostic/1",
+    "scope": "LOCAL_UDP_CALLER_SUPPLIED_READ_PROVIDER",
+    "session": 1
+  },
+  "health": {
+    "final": {
+      "acceptance": "NOT RUN",
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "capacity_drops": 0,
+      "checkpoint": 1,
+      "clock": "HOST_MONOTONIC_NOT_SHARED",
+      "declaration": {
+        "access": "read",
+        "basis": "ADMITTED_CANDIDATE_DECLARATION_NOT_AN_OBSERVATION",
+        "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+        "flow": {
+          "capacity": 32,
+          "delivery": "best-effort",
+          "direction": "out",
+          "lifetimeNs": 1000000000,
+          "ordering": "source",
+          "overflow": "drop-oldest",
+          "ownership": "copy"
+        },
+        "kind": "stream",
+        "meaning": "virtual-zone-health-sample",
+        "member": "zoneHealth",
+        "type": "@ZoneHealth",
+        "unit": "1"
+      },
+      "expiry_drops": 0,
+      "next_sequence": 2,
+      "provenance_states": {
+        "live": 0,
+        "recorded": 0,
+        "synthetic": 0,
+        "unavailable": 0
+      },
+      "retained": 0,
+      "retention": {
+        "capacity": 32,
+        "capacity_drops": 0,
+        "durable": false,
+        "expiry_drops": 0,
+        "headroom": 32,
+        "lifetime_ns": 1000000000,
+        "resume_watermark": 2,
+        "retained": 0
+      },
+      "schema": "zarc.oaif6-health-stream-status/1",
+      "state": "CLOSED",
+      "synthetic_basis": "NOT_PRODUCED_BY_THIS_STREAM_PROVIDER_ROUTE"
+    },
+    "first": {
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "clock": "HOST_MONOTONIC_NOT_SHARED",
+      "declaration": {
+        "access": "read",
+        "basis": "ADMITTED_CANDIDATE_DECLARATION_NOT_AN_OBSERVATION",
+        "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+        "flow": {
+          "capacity": 32,
+          "delivery": "best-effort",
+          "direction": "out",
+          "lifetimeNs": 1000000000,
+          "ordering": "source",
+          "overflow": "drop-oldest",
+          "ownership": "copy"
+        },
+        "kind": "stream",
+        "meaning": "virtual-zone-health-sample",
+        "member": "zoneHealth",
+        "type": "@ZoneHealth",
+        "unit": "1"
+      },
+      "kind": "SAMPLE",
+      "meaning": "virtual-zone-health-sample",
+      "member": "zoneHealth",
+      "ownership": "COPY",
+      "provenance_state": "live",
+      "recovered_after_resume": false,
+      "retained_from": "IN_MEMORY_BOUNDED_BUFFER",
+      "sequence": 1,
+      "unit": "1",
+      "value": {
+        "sampleTime": 1,
+        "sequence": 1,
+        "state": 0,
+        "zone": 5
+      }
+    },
+    "replayed": {
+      "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+      "clock": "HOST_MONOTONIC_NOT_SHARED",
+      "declaration": {
+        "access": "read",
+        "basis": "ADMITTED_CANDIDATE_DECLARATION_NOT_AN_OBSERVATION",
+        "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+        "flow": {
+          "capacity": 32,
+          "delivery": "best-effort",
+          "direction": "out",
+          "lifetimeNs": 1000000000,
+          "ordering": "source",
+          "overflow": "drop-oldest",
+          "ownership": "copy"
+        },
+        "kind": "stream",
+        "meaning": "virtual-zone-health-sample",
+        "member": "zoneHealth",
+        "type": "@ZoneHealth",
+        "unit": "1"
+      },
+      "kind": "SAMPLE",
+      "meaning": "virtual-zone-health-sample",
+      "member": "zoneHealth",
+      "ownership": "COPY",
+      "provenance_state": "live",
+      "recovered_after_resume": true,
+      "retained_from": "IN_MEMORY_BOUNDED_BUFFER",
+      "sequence": 1,
+      "unit": "1",
+      "value": {
+        "sampleTime": 1,
+        "sequence": 1,
+        "state": 0,
+        "zone": 5
+      }
+    }
+  },
+  "native_ecu_execution": "NOT RUN",
+  "node_ids": [
+    "cabin",
+    "central",
+    "front-left",
+    "front-right",
+    "rear-left",
+    "rear-right"
+  ],
+  "peer": {
+    "acceptance": "NOT RUN",
+    "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+    "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+    "exchanges": [
+      {
+        "request_sha256": "111e6d705a3685f328f4ce7aa4aebc1c49b7124ca183e275a01dffe820ec0890",
+        "response": {
+          "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+          "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+          "features": [
+            "invoke",
+            "read"
+          ],
+          "kind": "opened",
+          "lease_ns": "60000000000",
+          "schema": "zarc.oaif6-local-peer/1",
+          "scope": "LOCAL_SESSION_NOT_AUTHENTICATED",
+          "session": "835640819d89e0ea5eea2f5dc91aa545"
+        },
+        "response_sha256": "4dda0f3f50c71947d2daea97619affabded065fe4c21a68f6007e7a4c914707f"
+      },
+      {
+        "request_sha256": "430afb9652e17639ec6579e212d1fcb1c3a0b9cbd18ef819d21c2c3c42a241f8",
+        "response": {
+          "declaration": {
+            "access": "read",
+            "basis": "ADMITTED_CANDIDATE_DECLARATION_NOT_AN_OBSERVATION",
+            "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+            "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+            "kind": "property",
+            "meaning": "vehicle-ground-speed",
+            "member": "speed",
+            "quality_vocabulary": [
+              "valid",
+              "stale",
+              "invalid",
+              "unavailable"
+            ],
+            "type": "float32",
+            "unit": "km/h"
+          },
+          "kind": "response",
+          "member": "speed",
+          "outcome": {
+            "quality": "valid",
+            "value": 42.25
+          },
+          "provenance": {
+            "state": "NOT_DECLARED"
+          },
+          "run_id": "NOT_DECLARED",
+          "schema": "zarc.oaif6-local-peer/1",
+          "scope": "TYPED_LOCAL_OBSERVATION_NOT_STREAM_REPLAY",
+          "sequence": 1,
+          "session": "835640819d89e0ea5eea2f5dc91aa545"
+        },
+        "response_sha256": "d677a06eb9313b7a7975fb48b210afb0bf838a0b837beb2fba3f8beb60c4b31b"
+      },
+      {
+        "request_sha256": "9d7580f0acc7128523c171ee5f7bd54a2320c818c28bcc7f57d5e09a0a3ccb6d",
+        "response": {
+          "declaration": {
+            "access": "invoke",
+            "basis": "ADMITTED_CANDIDATE_DECLARATION_NOT_AN_OBSERVATION",
+            "bundle_sha256": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+            "contract_sha256": "sha256:b490a09b7f015dc429b8942bbf13da2b033609a3d204c5fe18469b70d573434f",
+            "kind": "operation",
+            "meaning": "virtual-diagnostic-read-result",
+            "member": "requestDiagnostics",
+            "quality_vocabulary": null,
+            "type": "@DiagnosticReply",
+            "unit": "1"
+          },
+          "kind": "response",
+          "member": "requestDiagnostics",
+          "outcome": {
+            "quality": null,
+            "value": {
+              "code": 0,
+              "state": 0,
+              "zone": 5
+            }
+          },
+          "provenance": {
+            "state": "NOT_DECLARED"
+          },
+          "run_id": "NOT_DECLARED",
+          "schema": "zarc.oaif6-local-peer/1",
+          "scope": "TYPED_LOCAL_OBSERVATION_NOT_STREAM_REPLAY",
+          "sequence": 2,
+          "session": "835640819d89e0ea5eea2f5dc91aa545"
+        },
+        "response_sha256": "8cb7012f310a86475f09a6f370ed07d480778755c7ae5210d47e5251423af34a"
+      },
+      {
+        "request_sha256": "0cec3f80862fd36ecf38419dbd0eb106ce71a29d66043f691812791ca586018e",
+        "response": {
+          "kind": "closed",
+          "schema": "zarc.oaif6-local-peer/1",
+          "sequence": 3,
+          "session": "835640819d89e0ea5eea2f5dc91aa545"
+        },
+        "response_sha256": "f07229d26ffc1a44928fa4300d63de81785668b5518d9730b191296f1721a9e9"
+      }
+    ],
+    "independent_peer": "NOT RUN",
+    "schema": "zarc.oaif6-local-peer-campaign/1",
+    "scope": "LOCAL_SOCKETPAIR_CALLER_SUPPLIED_PROVIDER",
+    "stream_delivery": "NOT RUN"
+  },
+  "physical_timing": "NOT ASSERTED",
+  "schema": "zarc.genesis-oaif6-main-campaign/1",
+  "scope": "SYNTHETIC_HOST_REFERENCE_WITH_ACTUAL_LOCAL_SOCKETS",
+  "status": "HOST_REFERENCE_PASS",
+  "timing_boundary": {
+    "bounds_source": "DERIVED_FROM_VENDORED_SCHEMA",
+    "bundle_digest": "sha256:fb85bfa38c8f057d6b95a34e4d83c5c5fce51e6b0a73412a3dd1698e45f298b6",
+    "ceiling": 9007199254740991,
+    "schema": "zarc.oaif6-timing-boundary/1",
+    "sections": {
+      "delivery": {
+        "checked": 1,
+        "rows": 1,
+        "status": "ROWS_PRESENT"
+      },
+      "timing": {
+        "checked": 5,
+        "rows": 5,
+        "status": "ROWS_PRESENT"
+      }
+    }
+  }
+}
