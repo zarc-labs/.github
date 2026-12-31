@@ -4,8 +4,8 @@
   "ecosystem_release_identifier": "genesis-rc1",
   "release_scope": "Engineering evaluation scope for six coordinated repositories. NOT a frozen product scope, NOT a supported release, NOT a publication. Genesis is an initiative identity; it does not renumber any component version.",
   "generated_by": "lane L9-dotgithub, internal engineering review",
-  "measured_utc": "2026-12-31T01:55Z",
-  "measured_utc_history": ["2026-12-30 kickoff burst", "2026-12-31T00:05Z", "2026-12-31T01:12Z", "2026-12-31T01:25Z", "2026-12-31T01:31Z", "2026-12-31T01:40Z", "2026-12-31T01:45Z", "2026-12-31T01:55Z"],
+  "measured_utc": "2026-12-31T04:10Z",
+  "measured_utc_history": ["2026-12-30 kickoff burst", "2026-12-31T00:05Z", "2026-12-31T01:12Z", "2026-12-31T01:25Z", "2026-12-31T01:31Z", "2026-12-31T01:40Z", "2026-12-31T01:45Z", "2026-12-31T01:55Z", "2026-12-31T04:10Z"],
   "promotion_2026_12_31T0107Z": {
     "summary": "Two of the six promotion PRs merged to main while this manifest was being refreshed. Each merge is tree-identical to the green-verified candidate head, so the prior verdict carries rather than needing re-derivation, and no third tree exists.",
     "zarc-master-srs": {"pr": 6, "merged_at": "2026-12-31T01:07:04Z", "merged_by": "the repository owner account (NewtonRedRing)", "main": "7adb9838d155d37488a12ea2875e1fbe1d778417", "parents": ["ef6cad19c9208d24748ed598e08681115f039dc4", "58d7211f4fac69c8f00433996f58965bda67f315"], "merge_tree": "0766c9f7bc1c6b057500640a42a16cb5f4b05949", "candidate_tree": "0766c9f7bc1c6b057500640a42a16cb5f4b05949", "tree_identical": true, "diff_main_vs_candidate": "empty", "pre_main_to_main": 1, "main_to_pre_main": 0, "reviews": 0, "review_comments": 0, "post_merge_run": {"id": 52875988202, "workflow": "Consolidated verification", "event": "push", "state_at_0112Z": "in_progress — not cited as verification"}},
@@ -80,6 +80,61 @@
     "asset_provenance": "ZARC has no release-asset workflow at any promoted revision (only verify-distribution-packaging.yml, verify-package-layering.yml and publish-engineering-portal.yml), whereas Studio has release-distribution.yml; the existing v1.0.0 releases in both repositories each carry 8 assets, so a v6.0.1 Release either reproduces assets from a recorded pipeline or is published with none — an empty or hand-uploaded asset set must not be described as build provenance",
     "standing_constraints": "v6.0.0 and v1.0.0 are never re-pointed; an annotated tag's tagger comes from host git config, so the delegated-agent token belongs in the tag message body rather than in an identity field"
   },
+  "publication_act_2026_12_31T0410Z": {
+    "writer": "lane L9-dotgithub (DELEGATED_AGENT_GENESIS_RELEASE_PREP_2026-12-31)",
+    "owner_directive": "Do both - refresh the .github/genesis records against the promoted revisions now, and publish v6.0.1 for ZARC and Studio once those three consolidated runs land green at their exact SHAs",
+    "summary": "One of the two directed component Releases is executed and measured on the remote; the other is still precondition-blocked on its own verdict. This block records both without asserting an ecosystem-level publication.",
+    "studio_v6_0_1": {
+      "status": "TAGGED_AND_PUBLISHED",
+      "tag_object": "42ddff0cd371856e8a700d5e8a6c1c72c4cbb3f3",
+      "peels_to": "cf276dbdf77e384fe56d0b38301a620aad84d10b",
+      "tag_target_tree": "b4911d02e230ece743d440990556d581e0650436",
+      "release": {
+        "releaseId": 504873349,
+        "draft": false,
+        "prerelease": false,
+        "publishedAt": "2026-12-31T03:46:06Z",
+        "assetCount": 9,
+        "assets": ["BUILD_SHA", "VERSION", "dependency-sbom.json", "distribution-SHA256SUMS.txt", "platform-support-declaration.json", "reproduce-v1.0.0-SHA256.txt", "zarc-studio-6.0.1-cf276dbdf77e-source.SHA256SUMS.txt", "zarc-studio-6.0.1-cf276dbdf77e-source.manifest.json", "zarc-studio-6.0.1-cf276dbdf77e-source.zip"]
+      },
+      "release_basis_run": {"attempt": 1, "conclusion": "success", "event": "push", "head": "cf276dbdf77e384fe56d0b38301a620aad84d10b", "html_url": "https://github.com/zarc-labs/ZARC-Studio/actions/runs/52893921838", "id": 52893921838, "name": "Consolidated main verification", "status": "completed"},
+      "basis_job_tally": {
+        "count": 35,
+        "conclusions": {"success": 35}
+      },
+      "basis_is_push_event_at_the_tagged_commit": true,
+      "assets_are_ci_artifacts": "the 9 assets are the studio-release-distribution and studio-release-metadata artifacts of run 52893921838 (ids 18300223349, 18300238421), downloaded from the actions artifact endpoint and uploaded unchanged; no local build produced an uploaded byte",
+      "content_class": "unsigned SOURCE distribution only - no installer, package-registry entry, update channel or signature exists",
+      "immovable_refs_untouched": {
+        "v1.0.0": {"object": "cd41a66e719867bf0ab287bfec2d82cb34292615", "peeled": "ff791807d560bf997780f740a1fa5927b6fa16d4"},
+        "v6.0_0": {"object": "27d87466614a4f05a9cd1508ecac236d81cb6052", "peeled": "7df5df3ff32f1af3686f7fb5072967a674da0cf2"},
+        "note": "both peel to the same commits the 2026-12-24 and 2026-12-29 blocks record; this act added one ref and moved none, and no v1.0.0 asset was re-uploaded"
+      },
+      "still_absent": "`gh api repos/zarc-labs/ZARC-Studio/releases/tags/v6.0.0` answers 404, so the superseded 6.0.0 declaration remains a tag with no Release",
+      "committed_record": {"register": "evidence/release-publication-register-2026-12-24.json in ZARC-Studio at head 98bf3118b3ee8c1bcbd6422e720c93519618e6fb (publishedReleases[1], productVersionLine, tag_namespace_2026_12_31, verificationRuns)", "pr": "zarc-labs/ZARC-Studio#1106 -> pre-main", "suite_evidence_for_that_head": "Consolidated main verification run 52897314639, event workflow_dispatch, dispatched at exactly 98bf3118b3ee and cited here as DISPATCHED, not green; Studio has no pull_request CI on the pilot and a Push on pre-main row is CodeQL legs only"},
+      "re_measure": ["git ls-remote --tags https://github.com/zarc-labs/ZARC-Studio 'refs/tags/v*'", "gh api repos/zarc-labs/ZARC-Studio/releases/tags/v6.0.1 --jq '{id:.id,published:.published_at,assets:[.assets[].name]}'", "gh api repos/zarc-labs/ZARC-Studio/actions/runs/52893921838 --jq '\"\\(.status)/\\(.conclusion) head=\\(.head_sha) event=\\(.event_type)\"'"]
+    },
+    "zarc_v6_0_1": {
+      "status": "NOT_TAGGED_NOT_PUBLISHED",
+      "measured_namespace": {
+        "v1.0.0": {"object": "f71a559f178c2609c7400c80824e4b560c476496", "peeled": "30db685b5337e01063f9bcd12db84e5e2d01eb66"},
+        "v6.0.0": {"object": "d165d12efc136c7d10ab4215bbea48a1639d3cbd", "peeled": "53480e6b13dac13c82e71ec25f568f5e9b4860e9"}
+      },
+      "releases": {
+        "v1.0.0": {"releaseId": 488611360, "draft": false, "prerelease": false, "publishedAt": "2026-12-18T23:51:49Z", "assetCount": 8}
+      },
+      "declared_version_at_main": "6.0.1 (pyproject.toml:16 at cff09ef6ea69; the authority bump landed, so unlike the 01:55Z reading the tag and the declaration now agree in intent)",
+      "blocking_condition": "the owner's condition is a consolidated run green AT THE EXACT SHA that the tag will name. Run 52892952883 is in_progress at exactly main cff09ef6ea69, which is the revision intended to be tagged, so the act waits.",
+      "pending_run": {"attempt": 1, "conclusion": null, "event": "push", "head": "cff09ef6ea69cde7400375b598a6e9520d37e0fa", "html_url": "https://github.com/zarc-labs/ZARC/actions/runs/52892952883", "id": 52892952883, "name": "Consolidated main verification", "status": "in_progress"},
+      "why_it_can_take_hours": "two legs are long by design: verify-studio-recordings / synthetic-soak runs a one-hour paced acquisition (started 03:22:09Z) and verify-renode / p01-hpc declares timeout-minutes: 360 in .github/workflows/verify-renode.yml, whose worst observed duration is 13,869 s. A pending row at a fresh tip is therefore an expected state, not a stuck run.",
+      "one_leg_was_rerun_not_repaired": "the sole substantive red on the earlier attempt was verify-distribution-packaging / apt stall: the runner log shows two attempts of the same `apt-get` killed at the wrapper's own 240 s per-attempt ceiling inside a 55.6 MB fetch, and the leg is green 11/11 across the recent consolidated runs. It was re-dispatched at the same SHA; the ceiling was NOT raised, because tests/test_dependency_shared_provisioning.py pins the wrapper defaults against every caller's timeout-minutes, so a larger number cascades into the CI-bound register and the bound tests. A runner-local mirror stall is not a repository defect.",
+      "re_measure": ["gh api repos/zarc-labs/ZARC/actions/runs/52892952883 --jq '\"\\(.status)/\\(.conclusion) head=\\(.head_sha)\"'", "git ls-remote --tags https://github.com/zarc-labs/ZARC 'refs/tags/v*'"]
+    },
+    "protection_measured_for_the_two_trunks": {"ZARC-Studio_main": "requires the unsatisfiable context check-suite / verify-required-context plus a code-owner review; both merges into it were performed with --admin and reviews = 0, which is a bypass of a control recorded as one, not a satisfied gate", "measure_command": "gh api repos/zarc-labs/ZARC-Studio/branches/main --jq '.protection'"},
+    "what_this_does_not_change": ["Genesis ecosystem publication_disposition stays NOT_AUTHORIZED: two component Releases are not an ecosystem publication, and no block here authorizes one.", "No component gains tested, approved, accepted, signed or qualified status from this act; product acceptance NOT RUN, independent review NOT RUN, signing NOT RUN, hardware/target qualification NOT_QUALIFIED for the published Studio distribution as for v1.0.0.", "v1.0.0 and v6.0.0 in ZARC and ZARC-Studio were not moved, re-pointed, edited or re-uploaded.", "OAIF's pre-existing v6.0.1 tag and release 501442517 are untouched by this act; they were created on 2026-12-28 by a different lane.", "Section 30 baseline states, conformance results and the zonal-lab duties are not edited here."],
+    "recorded_utc": "2026-12-31T04:08:12Z"
+  },
+  "publication_disposition_2026_12_31T0410Z": "UNCHANGED at NOT_AUTHORIZED for the Genesis ecosystem. Scoped component publication: ZARC-Studio v6.0.1 is EXECUTED (tag + Release measured on the remote); ZARC v6.0.1 is NOT EXECUTED, waiting on the green consolidated verdict at its own exact SHA that the owner's directive requires. OAIF v6.0.1 was published 2026-12-28 by another lane and is not part of this act.",
   "measurement_basis": "Every revision, tag, release, asset, blob and run id below was re-read on 2026-12-30/31 from the live remotes with the commands recorded in genesis/ecosystem-release-manifest-method.md. Values from the 2026-12-30 kickoff are superseded siblings, retained in genesis/candidate-manifest.json and genesis/kickoff-corrections-2026-12-31.md, not rewritten.",
   "authority": {
     "this_file_is": "the measured ecosystem release manifest for Genesis RC1 evaluation",
@@ -262,14 +317,24 @@
         "declared_at_promoted_main": "still 6.0.0 at main 7b5a9a110b3b — pyproject.toml:16, blob 32f104c76613d40c0e951b24e6446390994f6eee. The owner-directed release identity is v6.0.1, so the tree and the intended tag disagree; see release_identity_gap_2026_12_31T0155Z",
         "published_release": "v1.0.0 only (release 488611360, published 2026-12-18T23:51:49Z)",
         "v6_0_0_tag": "annotated tag object d165d12efc136c7d10ab4215bbea48a1639d3cbd peeling to commit 53480e6b13dac13c82e71ec25f568f5e9b4860e9, dated 2026-12-29T05:07Z, ancestor of main and pre-main",
-        "consequence": "a v6.0.0 tag exists with NO GitHub Release and NO artifacts; the only published artifacts are 1.0.0-versioned. An installer that resolves 'latest release' gets 1.0.0."
+        "consequence": "a v6.0.0 tag exists with NO GitHub Release and NO artifacts; the only published artifacts are 1.0.0-versioned. An installer that resolves 'latest release' gets 1.0.0. Re-measured 2026-12-31T04:10Z: unchanged, and no v6.0.1 tag or Release exists either — see publication_2026_12_31T0410Z."
       },
+      "publication_2026_12_31T0410Z": {
+      "component_release": "v6.0.1 NOT TAGGED and NOT PUBLISHED at 04:10Z. Namespace is still v1.0.0 + v6.0.0 only; the only Release is v1.0.0 (488611360, 8 assets).",
+      "wait_condition": "Consolidated main verification run 52892952883 must settle completed/success at exactly cff09ef6ea69 (the intended tag target) before a tag or Release is created.",
+      "pending_run": {"attempt": 1, "conclusion": null, "event": "push", "head": "cff09ef6ea69cde7400375b598a6e9520d37e0fa", "html_url": "https://github.com/zarc-labs/ZARC/actions/runs/52892952883", "id": 52892952883, "name": "Consolidated main verification", "status": "in_progress"},
+      "prior_reading_2026_12_31T0155Z": {
+        "states_published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; declared 6.0.0 has no release and no artifact"}
+      }
+    },
       "requirements_baseline": "3.0.0-draft.1",
       "requirements_baseline_source": "docs/architecture/27-readiness.md:69 at 8d338adcf7f5: 'The architecture baseline remains 3.0.0-draft.1' — the same line states a draft merge is not approval and must not be cited as evidence of approval",
       "exact_source_revisions": {
-        "main": "7b5a9a110b3b3dabbc1d8557844d5db281965967",
-        "main_tree": "ce754df4fffb24f55d26b332da60755c76f2789e",
-        "pre_main": "9ca24174634273b834cedcc80b5ae5afad784e16",
+        "main": "cff09ef6ea69cde7400375b598a6e9520d37e0fa",
+        "main_tree": "1670de7f99f12b14c0e675378d5388eebbce0530",
+        "pre_main": "51b875fd74e46df838d270cd407d70b211512fba",
+        "main_tip_note": "re-read 2026-12-31T04:10Z; merge commits #1915-#1920 moved main from 7b5a9a110b3b, among them #1916 (genesis/version-601-prep) which carried the 6.0.1 authority bump. pyproject.toml declares 6.0.1 at this tip, so the version string is no longer the gap; the gap is the absent tag.",
+        "superseded_2026_12_31T0410Z": {"main": "7b5a9a110b3b3dabbc1d8557844d5db281965967", "main_tree": "ce754df4fffb24f55d26b332da60755c76f2789e", "pre_main": "9ca24174634273b834cedcc80b5ae5afad784e16", "candidate": "9ca24174634273b834cedcc80b5ae5afad784e16", "note": "the 01:55Z values, preserved verbatim"},
         "candidate": "9ca24174634273b834cedcc80b5ae5afad784e16",
         "candidate_status": "promoted to main by PR #1913 at 01:43:03Z, tree-identical (main..pre-main = 0); the consolidated suite at this tip was still in_progress at 01:54Z, so the carried verdict is the pre-merge subset only",
         "superseded_2026_12_31T0155Z": {"main": "9144e01c9628f38a42fcc83344a6c36887ae826a", "note": "the main recorded at 01:45Z, whose own green consolidated run 52847353103 is now one promotion behind the tip"},
@@ -284,7 +349,7 @@
         "tested_2026_12_31T0145Z": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52847353103 settled completed/success at 9144e01c9628 (measured 01:25Z, dispatched 2026-12-30T21:51:54Z); PR #1913's candidate 9ca241746342 has Pre-merge verification subset 52865915492 completed/success", "limit": "no consolidated-suite run exists at ZARC's own candidate head — only the pre-merge subset — and a Push-on-pre-main row is CodeQL-class legs, not suite evidence", "superseded_by": "PR #1913 merged 01:43:03Z, moving main to 7b5a9a110b3b"},
         "tested_2026_12_31T0005Z": {"state": "IN_PROGRESS_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52847353103 was still in_progress at 9144e01c9628 when measured; last completed/success was 52813946240 at 93a10c15a6a1; Push on pre-main completed/success at 8d338adcf7f5 and at db30a2c40c27", "limit": "per the campaign brief a Push-on-pre-main row is CodeQL-class legs, not suite evidence", "superseded_by": "the same run id settled between 00:05Z and 01:25Z; recorded as a sibling, not rewritten"},
         "approved": {"state": "NO", "evidence": "architecture baseline is a draft; no human release approval located"},
-        "published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; declared 6.0.0 has no release and no artifact"}
+        "published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets (release 488611360, 2026-12-18T23:51:49Z); the declared 6.0.1 at main cff09ef6ea69 has NO tag and NO Release. Re-measured 2026-12-31T04:10Z with `gh api repos/zarc-labs/ZARC/releases` and `git ls-remote --tags https://github.com/zarc-labs/ZARC 'refs/tags/v*'`.", "supersedes_note": "the 01:55Z row read 'declared 6.0.0 has no release and no artifact'. The declaration has since moved to 6.0.1 via PR #1916 while the absence is unchanged, so the state stays PARTIAL and the gap that remains is the tag and its Release, not the version string."}
       },
       "distribution_artifacts": [
         {"release": "v1.0.0", "name": "zarc_engineering-1.0.0-py3-none-any.whl", "bytes": 1384790, "sha256": "7d8f1401f86c0514ff3ec8be45bc7da3ec69bc076d3ac9b1ca797576539387c9", "version_matches_declaration": false},
@@ -317,15 +382,26 @@
       "version_split": {
         "declared": "package.json name zarc-studio version 6.0.0 at pre-main 4286b4ad3436",
         "declared_at_promoted_main": "still 6.0.0 at main ef22b1828f23 — package.json:4, blob 88b720ca188944d34e696e462fadd8067c4d05b3. The owner-directed release identity is v6.0.1, so the tree and the intended tag disagree; see release_identity_gap_2026_12_31T0155Z",
-        "published_release": "v1.0.0 only (release 488400521, published 2026-12-18T19:50:15Z)",
+        "published_release": "v1.0.0 (release 488400521, published 2026-12-18T19:50:15Z, 8 assets) AND v6.0.1 (release 504873349, published 2026-12-31T03:46:06Z, 9 assets). Re-measured 2026-12-31T04:10Z with `gh api repos/zarc-labs/ZARC-Studio/releases`. The prior reading - v1.0.0 only - is preserved in publication_2026_12_31T0410Z.prior_reading_2026_12_31T0155Z.",
         "v6_0_0_tag": "annotated tag object d165d12e-form peer; peels to commit 7df5df3ff32f1af3686f7fb5072967a674da0cf2, dated 2026-12-29T02:33Z, ancestor of pre-main",
-        "consequence": "same split as ZARC: the tag moves, the release does not."
+        "consequence": "The split closed for the current authority: v6.0.1 is tagged AND published, and pyproject-independent package.json declares 6.0.1 at the tagged commit. v6.0.0 remains a tag with no Release, which is the intended retired state, and v1.0.0 stays immutable."
       },
+      "publication_2026_12_31T0410Z": {
+      "component_release": "v6.0.1 TAGGED and PUBLISHED (release 504873349, 9 assets, published_at 2026-12-31T03:46:06Z) at main cf276dbdf77e; tag object 42ddff0cd371 peels to that commit",
+      "supersedes": "version_split.published_release and states.published as read at 01:55Z, which said v1.0.0 only; those texts are preserved below rather than rewritten",
+      "prior_reading_2026_12_31T0155Z": {
+        "published_release": "v1.0.0 only (release 488400521, published 2026-12-18T19:50:15Z)",
+        "states_published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; 6.0.0 has no release"}
+      },
+      "basis_run": {"attempt": 1, "conclusion": "success", "event": "push", "head": "cf276dbdf77e384fe56d0b38301a620aad84d10b", "html_url": "https://github.com/zarc-labs/ZARC-Studio/actions/runs/52893921838", "id": 52893921838, "name": "Consolidated main verification", "status": "completed"}
+    },
       "dependency_surface": "1 runtime dependency, 0 devDependencies, no node_modules committed (kickoff measurement, relied on for scope only)",
       "exact_source_revisions": {
-        "main": "ef22b1828f23b86ae728afbf62de27abb157f365",
-        "main_tree": "d60edf988473261cc6e6d5829bc19f46adfde72b",
-        "pre_main": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659",
+        "main": "cf276dbdf77e384fe56d0b38301a620aad84d10b",
+        "main_tree": "b4911d02e230ece743d440990556d581e0650436",
+        "pre_main": "c457c67a1625640a6fdebadcf78be2180ae309ee",
+        "main_tip_note": "re-read 2026-12-31T04:10Z with `git ls-remote https://github.com/zarc-labs/ZARC-Studio refs/heads/main refs/heads/pre-main`; the tag v6.0.1 names exactly this main tip",
+        "superseded_2026_12_31T0410Z": {"main": "ef22b1828f23b86ae728afbf62de27abb157f365", "main_tree": "d60edf988473261cc6e6d5829bc19f46adfde72b", "pre_main": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659", "candidate": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659", "note": "the 01:55Z values, preserved verbatim"},
         "candidate": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659",
         "candidate_status": "promoted to main by PR #1099 at 01:43:07Z, tree-identical (main..pre-main = 0); consolidated main verification 52880748411 was still in_progress at 01:53Z, so the carried verdict is the drift gate plus surface regeneration, not the consolidated suite",
         "superseded_2026_12_31T0155Z": {"main": "648f671a005265bd51a17b5a1397ea41e54b4360", "note": "the main recorded at 01:45Z, whose green consolidated run 52846794524 is now one promotion behind the tip"},
@@ -339,7 +415,7 @@
         "tested": {"state": "CARRIED_NOT_SETTLED_AT_MAIN_TIP", "evidence": "PR #1099's candidate c5dd1ac3c3f7 has Generated-surface drift gate 52865696319 and Regenerate every published surface and compare completed/success, and the merge that produced main ef22b1828f23 is tree-identical to it (d60edf988473 on both sides). Consolidated main verification 52880748411 was in_progress at 01:53:17Z at exactly this sha — dispatched, not cited. Previous main 648f671a0052 had settled green on consolidated run 52846794524 at its own revision.", "limit": "the drift gate is documented non-idempotent upstream (Studio issue #1031) and a bare playwright resolution defect exists (Studio issue #1035); a green pre-main row is not suite proof, and no consolidated verdict yet exists for the promoted tip", "supersedes_note": "this row was YES_AT_MAIN_TIP while main was 648f671a0052, which had its own green consolidated run"},
         "tested_2026_12_31T0145Z": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52846794524 completed/success at 648f671a0052; Push on pre-main and Generated-surface drift gate both completed/success at 4286b4ad3436", "limit": "the drift gate is documented non-idempotent upstream (Studio issue #1031) and a bare playwright resolution defect exists (Studio issue #1035); a green pre-main row is not suite proof", "superseded_by": "PR #1099 merged 01:43:07Z, moving main to ef22b1828f23"},
         "approved": {"state": "NO", "evidence": "no human release approval located; platform declaration's own refusal field disclaims qualification"},
-        "published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; 6.0.0 has no release"}
+        "published": {"state": "YES_FOR_COMPONENT_RELEASE_V6_0_1_ONLY", "evidence": "release 504873349 exists at the tagged commit with 9 CI-artifact assets; see publication_2026_12_31T0410Z. The basis verdict is Consolidated main verification push run 52893921838, completed/success, 35 jobs all success, none skipped, at exactly cf276dbdf77e.", "limit": "a component Release is not a Genesis ecosystem publication (publication_disposition stays NOT_AUTHORIZED) and carries no acceptance, review, signature or qualification; the assets are an unsigned source distribution.", "supersedes_note": "the 01:55Z row read NOT_PUBLISHED_FOR_6_x - preserved in publication_2026_12_31T0410Z.prior_reading_2026_12_31T0155Z - and was correct when measured."}
       },
       "distribution_artifacts": [
         {"release": "v1.0.0", "name": "zarc-studio-1.0.0-ff791807d560-source.zip", "note": "artifact name embeds the v1.0.0 revision, so the published source bundle is revision-anchored"},
@@ -590,6 +666,11 @@
     {"kind": "file_content_matches", "repo": "OAIF", "revision": "cb0761963682b7a9d517b564f1bf7374a4e2c829", "path": "VERSION", "expected": "6.0.1", "note": "re-pinned from 9d48210b6fa6 to the promoted main tip, so the OAIF declared version is asserted where a release would be cut"},
     {"kind": "file_content_matches", "repo": "ZARC", "revision": "7b5a9a110b3b3dabbc1d8557844d5db281965967", "path": "tests/test_release_version_consistency.py", "expected_substring": "is the single authoritative declaration", "note": "the fail-closed version authority that makes a v6.0.1 tag on a 6.0.0-declaring tree a gate violation is present at the promoted main tip, not just at an older pre-main"},
     {"kind": "file_content_matches", "repo": "ZARC", "revision": "7b5a9a110b3b3dabbc1d8557844d5db281965967", "path": "src/engineering/tooling/verification/verify_release_identity.py", "expected_substring": "never tags, never edits a Release", "note": "the release-identity reconciler's own docstring, read at the promoted tip, is the estate's written proof that no CI path performs the release act — so the tag and Release are an out-of-band act requiring a named actor"},
-    {"kind": "file_content_matches", "repo": "ZARC", "revision": "7b5a9a110b3b3dabbc1d8557844d5db281965967", "path": ".github/workflows/verify-renode.yml", "expected_substring": "timeout-minutes: 360", "note": "the bound that explains why ZARC's consolidated verdict can sit open for hours after a promotion; recorded so a pending run is not misread as a stuck one"}
+    {"kind": "file_content_matches", "repo": "ZARC", "revision": "7b5a9a110b3b3dabbc1d8557844d5db281965967", "path": ".github/workflows/verify-renode.yml", "expected_substring": "timeout-minutes: 360", "note": "the bound that explains why ZARC's consolidated verdict can sit open for hours after a promotion; recorded so a pending run is not misread as a stuck one"},
+    {"kind": "tag_peels_to", "repo": "ZARC-Studio", "tag": "v6.0.1", "commit": "cf276dbdf77e384fe56d0b38301a620aad84d10b", "note": "the directed Studio component release names exactly the green promoted main tip; re-measure with `git ls-remote --tags https://github.com/zarc-labs/ZARC-Studio 'refs/tags/v6.0.1'`"},
+    {"kind": "revision_is_commit", "repo": "ZARC-Studio", "revision": "cf276dbdf77e384fe56d0b38301a620aad84d10b", "note": "the tag names a real commit that exists in the local objects — the promoted main tip cf276dbdf77e. Equality with the branch is not asserted here because `revision_is_ancestor_of_revision` resolves a branch ref from whatever revision the local clone happens to hold, and an identity between a tag and a moving trunk is not a strict ancestry anyway; re-read the live pairing with `git ls-remote https://github.com/zarc-labs/ZARC-Studio refs/tags/v6.0.1 refs/heads/main`"},
+    {"kind": "blob_matches", "repo": "ZARC-Studio", "revision": "98bf3118b3ee8c1bcbd6422e720c93519618e6fb", "path": "evidence/release-publication-register-2026-12-24.json", "blob": "6d2e14a90eb709e28e0dcf5f57b2163f22049212", "note": "the Studio record that carries the v6.0.1 row is pinned by blob, so a later silent rewrite shows here as a FAIL rather than going unnoticed"},
+    {"kind": "file_content_matches", "repo": "ZARC-Studio", "revision": "98bf3118b3ee8c1bcbd6422e720c93519618e6fb", "path": "evidence/release-publication-register-2026-12-24.json", "expected_substring": "\"tag\": \"v6.0.1\"", "note": "the tag exists in the committed register, whose acting identity is DELEGATED_AGENT_GENESIS_RELEASE_PREP_2026-12-31 — no human reviewer, approval, signature or acceptance is recorded in that file"},
+    {"kind": "file_content_matches", "repo": "ZARC-Studio", "revision": "cf276dbdf77e384fe56d0b38301a620aad84d10b", "path": "package.json", "expected_substring": "\"version\": \"6.0.1\"", "note": "the tagged tree declares the identity it is tagged with, so the version authority and the tag agree on this side of the estate"}
   ]
 }

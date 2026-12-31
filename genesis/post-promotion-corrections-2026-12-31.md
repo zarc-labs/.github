@@ -217,6 +217,31 @@ version blobs and their `6.0.0` substrings, the OAIF/`.github` tracked-path floo
 and the renode bound, all read at the promoted tips). The `.github` inventory step pins no numeric count, which
 is why the register can grow without a CI edit — the same property the earlier growth relied on.
 
+## C-10 — Two statements in this file were overtaken by the release act of 03:46Z (2026-12-31)
+
+This file is the record of the promotion pass at ~01:48Z and its text is left verbatim. Two of its claims
+stopped being remote facts about two hours later, and they are corrected here rather than edited in place:
+
+| Where | As written at 01:48Z | Measured at 04:10Z |
+|---|---|---|
+| "What this pass did not change", bullet 1 | "No `v6.0.1` tag or release exists for either." | **True of that pass, superseded as a remote fact.** `v6.0.1` exists in ZARC-Studio: tag object `42ddff0cd371…` peeling to `cf276dbdf77e…` (the `main` tip) and Release `504873349` with 9 assets, `published_at 2026-12-31T03:46:06Z`. **ZARC still has neither** — its namespace is still `v1.0.0` + `v6.0.0`. |
+| "What this pass did not change", bullet "No GitHub Release published, edited or re-uploaded" | correct for the promotion pass | **Superseded for Studio.** A Release was created at 03:46Z by the directed release act; nothing was edited or re-uploaded, and `v1.0.0`/`v6.0.0` and their assets are untouched. |
+
+Also carried by the same act: the assertion register grew **60 → 65** with five rows that machine-check the
+Studio publication (tag peel, tag-target commit resolution, the register blob identity, the `"tag": "v6.0.1"`
+row in that register, and `package.json` declaring `6.0.1` at the tagged tree). Re-measure with
+`node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <dir-with-the-checkouts>`
+→ `65 pass, 0 fail, 0 skip of 65` at this revision. The count is deliberately not pinned in CI: the inventory
+step asserts structure (`components.length === 6`, non-empty `kind` on every row), not a number — which is why
+28 → 30 → 33 → 36 → 60 → 65 needed no workflow edit.
+
+The full measurement, the asset provenance, the tree-identity carry proofs and the ZARC wait condition are in
+[publication-act-2026-12-31.md](publication-act-2026-12-31.md), and the machine rows are
+`publication_act_2026_12_31T0410Z`, `publication_disposition_2026_12_31T0410Z` and the two component
+`publication_2026_12_31T0410Z` blocks in `ecosystem-release-manifest.json`. `publication_disposition` itself
+stays **NOT_AUTHORIZED** for the ecosystem; C-6's diagnosis also stands as written for ZARC, whose gap is now
+only the missing tag and verdict, the version string having moved to `6.0.1` via PR #1916.
+
 ## What this pass did not change
 
 - No tag created or moved. ZARC `v6.0.0` still peels to `53480e6b13da`, `v1.0.0` to `30db685b5337`; Studio

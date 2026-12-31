@@ -20,7 +20,11 @@
 > repositories, with per-repository evidence, the CI table of run ids, the issue disposition summary, sponsorship
 > readiness and the remaining owner decisions, is
 > [final-report-2026-12-31.md](final-report-2026-12-31.md); it is a timestamped snapshot and carries a re-measurement
-> command because the estate moves.
+> command because the estate moves. The release act that followed those promotions — Studio `v6.0.1` tagged and
+> published at the green promoted `main` tip, ZARC `v6.0.1` still waiting on its own verdict at its own SHA —
+> is measured in [publication-act-2026-12-31.md](publication-act-2026-12-31.md), with the machine rows under
+> `publication_act_2026_12_31T0410Z` in the manifest. Ecosystem `publication_disposition` is unchanged at
+> `NOT_AUTHORIZED`.
 
 ## Starting inventory
 
