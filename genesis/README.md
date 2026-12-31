@@ -13,7 +13,10 @@
 > conflated metric predicate, to counting a skipped job as a pass, and to one claim this act itself published — are in
 > [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md). Directive §12's executed cross-repository
 > run, including the one leg that measurement shows does not connect, is in
-> [cross-repo-demonstration-2026-12-31.md](cross-repo-demonstration-2026-12-31.md).
+> [cross-repo-demonstration-2026-12-31.md](cross-repo-demonstration-2026-12-31.md). The gate table and the release
+> strategy's own premises were then re-measured against the candidate tips — five stale assertions retired, one
+> over-scored FAIL corrected, and the open gaps re-ranked — in
+> [gap-reevaluation-2026-12-31.md](gap-reevaluation-2026-12-31.md).
 
 ## Starting inventory
 

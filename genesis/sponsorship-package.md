@@ -98,7 +98,7 @@ red would not be describing anything.
 | Pair | Status | Evidence |
 |---|---|---|
 | Studio embedded sources ↔ OAIF | **measured match** on 4 of 5 files | reconstructed text compared to the OAIF bytes at the recorded revisions |
-| ZARC carried contract ↔ OAIF | **measured divergence** on the release identity | two different blob ids for `edition6/release.json` |
+| ZARC carried contract ↔ OAIF | **measured divergence** on the release identity | two different blob ids for `edition6/release.json` — **measured cause, added 2026-12-31T00:50Z:** ZARC's copy is byte-identical to OAIF's file at ZARC's own declared pin (`154a7585881b`), so this is a **stale vendor pin naming release 6.0.0 while OAIF's canonical document names 6.0.1**, not a mis-vendored file. The vendor manifest is internally consistent (162 records, `source_tree 6b338324…`). |
 | Verifier ↔ OAIF release | **declared only** | `source-lock.json` pins OAIF `375c3186…`, **260 commits behind** `main`, dated before the `v6.0.0` tag; its scope line reads "Historical reference implementation … Not a qualification decision" |
 | ZARC ↔ requirements baseline | **declared only** | ZARC names `3.0.0-draft.1` (a **draft**; its own text warns a draft merge "must not be cited as evidence of approval"); srs is at 5.0.0; no measured mapping between them |
 | Genesis ↔ hardware | **none** | no qualified platform exists anywhere in the estate (section 8) |
@@ -110,6 +110,12 @@ labels are not evidence of interoperability. A shared label is not a working int
 
 [genesis/gate-assessment.md](gate-assessment.md) gives one row per gate with either the specific evidence
 or the specific missing thing. Result: **3 FAIL, 11 INCOMPLETE, 1 EXTERNAL DECISION REQUIRED, 0 PASS.**
+
+**Corrected 2026-12-31T00:50Z to 2 FAIL, 12 INCOMPLETE, 1 EXTERNAL DECISION REQUIRED, 0 PASS.** Re-measuring at the
+candidate tips showed the Interfaces divergence is a stale vendor pin rather than a false claim, so it is no longer
+scored FAIL; Distribution and Release evidence remain FAIL because published artifacts still contradict published
+version declarations. PASS is still zero, and four other rows had stale premises retired rather than scores changed
+([gap re-evaluation](gap-reevaluation-2026-12-31.md)).
 
 FAIL is reserved for a published claim measured false: **Interfaces** (the carried release manifest
 differs), **Distribution** (artifact versions and names contradict declarations; a "portable SDK" is a
@@ -151,7 +157,11 @@ M4 is a target, not a result of this document.
 ## 10. Guided evaluation path (what to actually run)
 
 1. **Requirements.** Read the srs register; note that classification coverage was 15 of 1,183 rows at the
-   kickoff reading and the register's own field is `approved: false`.
+   kickoff reading and the register's own field is `approved: false`. **Measured 2026-12-31T00:50Z:** at
+   `zarc-master-srs@58d7211f4fac` classification coverage is **1,183 of 1,183** (107 genesis-mandatory, 6 optional,
+   644 subsequent, 137 not-applicable, 123 hardware-dependent, 122 qualification-dependent, 44 experimental) across
+   twelve derived registers, and `approved: false` **stays** — draft status is retained until the approval process is
+   genuinely completed, so more rows classified is not more rows approved.
 2. **Contract.** Open `edition6/release.json` and `edition6/bundle.schema.json` at the pinned revision.
    Record `format: oaif/6.0.0` and `publication: blocked` with review, rights and owner `pending`.
 3. **Verifier.** Read `source-lock.json`; run the checks it describes; observe which are synthetic.
@@ -166,13 +176,34 @@ treat the inter-repository story as described rather than shown (gate 13, INCOMP
 
 ## 11. Known limitations register
 
-- No integrated Genesis campaign has been run across the six repositories.
-- No clean-install evidence exists on any platform for any component.
+- No integrated Genesis campaign has been run across the six repositories. **Measured 2026-12-31T00:50Z:** one
+  executed three-repository pairing run now exists
+  ([cross-repo-demonstration-2026-12-31.md](cross-repo-demonstration-2026-12-31.md), `HOST_REFERENCE_PASS` at
+  ZARC's own pinned OAIF/verifier revisions); an integrated campaign across all six at one candidate set still does
+  not, and the srs→implementation leg measures disconnected.
+- No clean-install evidence exists on any platform for any component. **Corrected 2026-12-31T00:50Z: false as
+  written.** `ZARC@9ca241746342 docs/verification/clean-install-2026-12-31.json` records a PEP 517 build, an offline
+  `pip install`, entry-point resolution and a residue-free uninstall for `zarc-engineering 6.0.0` on one named
+  Windows host (Python 3.14.10, which the record itself flags as above every band CI proves). The same record
+  measures the installed console surface failing: 139 commands probed, exit codes 0:2 / 1:51 / 2:86, **40 raw
+  tracebacks**, `zarc --help` printing `python -m engineering …`, and `zarc doctor` instructing the user to read a
+  `pyproject.toml` that no wheel contains. No clean-install evidence exists for Studio, for the verifier, or on any
+  Linux or macOS target.
 - No performance measurement exists for any component (gate 10, INCOMPLETE; the review host has no
-  native toolchain, accelerator stack or browser engine).
-- ZARC's main-tip suite record was **in progress** at measurement, not complete.
+  native toolchain, accelerator stack or browser engine). **Corrected 2026-12-31T00:50Z: both sentences are false.**
+  This host has Chrome 159.0.8154.113 and Edge 159.0.4402.78 (re-measured by a concurrent lane, refuting my premise),
+  and `ZARC-Studio@c5dd1ac3c3f7 docs/product-capture-and-performance-2026-12-30.md` carries the reference machine read
+  from the OS (i7-1355U, 12 logical processors, 16,876,888,064 B RAM, Node v26.13.0, Intel Iris Xe), the measured
+  renderer string `ANGLE (Intel, Intel(R) Iris(R) Xe Graphics … Direct3D11 …)`, and eleven SHA-256-distinct
+  1600×1000 product screenshots indexed by `evidence/product-screenshots/capture-manifest.json`. Still true: no ZARC
+  runtime performance measurement, no second host, and — correctly — no hardware-accelerated *qualification* claim.
+- ZARC's main-tip suite record was **in progress** at measurement, not complete. **Settled 2026-12-31T00:50Z:**
+  completed/success at `9144e01c9628`, 97 jobs = 96 success + 1 designed skip + 0 failure (run `52847353103`).
 - `pre-main` has **zero workflow runs ever recorded** in three repositories (srs, verifier, .github);
-  for srs and the verifier that is a genuine missing CI trigger, not a path filter.
+  for srs and the verifier that is a genuine missing CI trigger, not a path filter. **Corrected 2026-12-31T00:50Z:**
+  srs now has 2 `pre-main` runs and the verifier 3 — all `pull_request`-triggered and green at the candidate heads.
+  The measured gap is **push**-triggered coverage: 0 push runs on `pre-main` in srs, the verifier and `.github`, and
+  `.github` has no `pre-main` run of any kind.
 - The published OAIF subject `v6.0.1` is **33 commits behind** `main`, and the `v6.0.1` release is an
   owner-directed waiver of pending review and rights records — not a review.
 - OAIF has a `v5.0.0` tag with **no release** and a `v4.0.0` release with **no assets**; all four OAIF

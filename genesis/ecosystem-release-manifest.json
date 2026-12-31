@@ -106,7 +106,7 @@
       "tag_type": "annotated",
       "states": {
         "declared": {"state": "YES", "evidence": "package.json name zarc-master-srs version 5.0.0 at pre-main b59af9fee9b2"},
-        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated verification run 52638771114 completed/success at ef6cad19c920, 2026-12-29T23:40Z", "limit": "pre-main has 0 workflow runs ever recorded; the candidate revision has none either"},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated verification run 52638771114 completed/success at ef6cad19c920, 2026-12-29T23:40Z", "limit": "pre-main has 0 workflow runs ever recorded; the candidate revision has none either", "limit_recheck_2026_12_31T0050Z": "SUPERSEDED. Measured against the live API: zarc-master-srs pre-main now has 2 workflow runs, both pull_request-triggered, and Consolidated verification is completed/success at the Genesis candidate head 58d7211f4fac, which additionally reports the required context Required consolidated verification verdict (the only candidate head of the six that carries it). The residue that stays true is the trigger gap: push-triggered pre-main runs = 0."},
         "approved": {"state": "NO", "evidence": "requirement classifications are draft; the register itself records approved: false"},
         "published": {"state": "YES", "evidence": "release 499240917 v5.0.0 published 2026-12-27T06:14:15Z with 3 assets"}
       },
@@ -117,8 +117,8 @@
       ],
       "requirements_baseline_note": "This repository is the requirements source; the ZARC architecture baseline that consumes it is 3.0.0-draft.1, a separate identity.",
       "known_limitations": [
-        "No CI path exists for pre-main; the Genesis requirements lane is unverified by any hosted run at its candidate revision.",
-        "Requirement classification coverage was 15 of 1183 rows at the kickoff reading and is being extended by the srs lane concurrently."
+        "No push-triggered CI path exists for pre-main (0 runs ever); PR-triggered Consolidated verification does reach pre-main and is completed/success at the candidate revision 58d7211f4fac, measured 2026-12-31T00:50Z.",
+        "Requirement classification coverage was 15 of 1183 rows at the kickoff reading; measured 2026-12-31T00:50Z at pre-main 58d7211f4fac it is 1183 of 1183 (644 subsequent-product-release, 137 not-applicable-to-initial-supported-release, 123 hardware-dependent, 122 external-qualification-dependent, 107 genesis-mandatory, 44 experimental-research, 6 genesis-optional), with the register still recording approved: false — coverage rose without any requirement becoming approved."
       ],
       "authorization_reference": null,
       "compatibility_status": "DECLARED_ONLY"
@@ -149,7 +149,7 @@
       "tag_type": "no tags at all",
       "states": {
         "declared": {"state": "PARTIAL", "evidence": "no version identity is declared; only source-lock.json and the commit itself identify it"},
-        "tested": {"state": "YES_AT_MAIN_TIP_STALE", "evidence": "OAIF external reference verification run 52641528535 completed/success at 3a569a77a05c, 2026-12-29T23:59Z", "limit": "pre-main has 0 workflow runs ever recorded; its workflow triggers on main only"},
+        "tested": {"state": "YES_AT_MAIN_TIP_STALE", "evidence": "OAIF external reference verification run 52641528535 completed/success at 3a569a77a05c, 2026-12-29T23:59Z", "limit": "pre-main has 0 workflow runs ever recorded; its workflow triggers on main only", "limit_recheck_2026_12_31T0050Z": "SUPERSEDED for run existence: OAIF-verification pre-main now has 3 workflow runs, all pull_request-triggered, and run 52869338073 is completed/success at the candidate head 97aeb11c7831 across all four legs (Locked predecessor reference exercise, OAIF 6 main integration and Genesis contract, Pinned OAIF 5 checker regression suite, Pinned OAIF 4 representation peer). Still true: push-triggered pre-main runs = 0, and no release or tag exists to name this revision by."},
         "approved": {"state": "NO", "evidence": "no approval record; self-attested reference checks"},
         "published": {"state": "NO", "evidence": "0 releases, 0 tags — nothing is published as an artifact"}
       },
@@ -335,7 +335,19 @@
       "No component has a hosted suite run recorded at its own Genesis candidate revision.",
       "No integrated six-repository Genesis campaign has been executed.",
       "No clean-install evidence exists for any component on any platform."
-    ]
+    ],
+    "absent_evidence_recheck_2026_12_31T0050Z": {
+      "method": "Re-measured against the live GitHub API and detached worktrees at each candidate tip; commands in genesis/gap-reevaluation-2026-12-31.md section 8. The array above is kept verbatim as the record of what was true when written; each item is graded here rather than edited in place.",
+      "item_1": "FALSE for two of three: zarc-master-srs has 2 pre-main runs and OAIF-verification 3 (both pull_request-triggered, both green at the candidate head). TRUE for .github, which has 0 pre-main runs of any kind.",
+      "item_2": "FALSE as written: five of six candidate heads carry a completed/success hosted run at the exact revision (OAIF Edition 6 contract checks + contracts at 1ed6caec127a; Studio Regenerate every published surface and compare + Generated-surface drift gate at c5dd1ac3c3f7; all four reference-verification legs at 97aeb11c7831; srs Required consolidated verification verdict at 58d7211f4fac; ZARC Required pre-merge verification verdict (subset) at 9ca241746342). TRUE residue: ZARC's candidate evidence is the subset, not its 97-job consolidated suite, and .github has no gate beyond a third-party review app.",
+      "item_3": "TRUE, unchanged. One executed three-repository pairing run now exists (ZARC simulation/oaif6_genesis_main.py, HOST_REFERENCE_PASS at the pinned revisions, recorded in genesis/cross-repo-demonstration-2026-12-31.md), but no integrated six-repository campaign at one candidate set has been executed.",
+      "item_4": "FALSE as written: ZARC@9ca241746342 carries docs/verification/clean-install-2026-12-31.json (zarc.clean-install-record/1) recording a PEP 517 build of zarc_engineering-6.0.0-py3-none-any.whl (2,576,287 bytes, sha256 46ecb82f6467f33dca212bf56029a1b3d914eb3509772eda486bc44f6cce6cc0, 767 entries), an offline pip install with entry-point resolution, and a residue-free uninstall on host ANNA (Windows 10.0.26300, Python 3.14.10, an interpreter the record flags as above every band CI proves). TRUE residue: no clean-install evidence for ZARC-Studio or OAIF-verification, and none on any Linux or macOS target; the same record measures the installed console surface failing (139 commands, exit 0:2 / 1:51 / 2:86, 40 raw tracebacks).",
+      "additional_measured_evidence_2026_12_31": [
+        "ZARC-Studio@c5dd1ac3c3f7 docs/product-capture-and-performance-2026-12-30.md: named reference machine (i7-1355U, 12 logical processors, 16,876,888,064 bytes RAM, Node v26.13.0, Intel Iris Xe), measured renderer string ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11), and eleven SHA-256-distinct 1600x1000 product screenshots indexed by evidence/product-screenshots/capture-manifest.json.",
+        "zarc-master-srs@58d7211f4fac registers/genesis-classification.csv classifies all 1183 rows across seven classes, with twelve registers/genesis-*.csv derived registers and approved: false retained.",
+        "The Interfaces divergence is a stale vendor pin, not a mis-vendored file: git -C OAIF rev-parse 154a7585881b:edition6/release.json equals the blob ZARC and Studio carry (3869a4c4eac2), while OAIF pre-main names 3f3b6f9c69d8 with release 6.0.1 and verifier e46f7f6dbc40."
+      ]
+    }
   },
 
   "supported_platforms": {

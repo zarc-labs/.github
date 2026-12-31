@@ -1,7 +1,10 @@
 # Genesis §20 — issue disposition register
 
-Measured **2026-12-31T00:40Z**. Authority for every number here is the re-count command at the bottom, run against
-the live GitHub API, not a prior lane's summary.
+Measured **2026-12-31T00:24–00:33Z**. Authority for every number here is the re-count command at the bottom, run
+against the live GitHub API, not a prior lane's summary. The times in this record are the API's own
+`created_at` values, which are server-side UTC: the four closure/correction comments are 00:23:30Z, 00:26:08Z,
+00:26:09Z, 00:26:15Z and the ZARC#1857 retraction is 00:33:07Z. An earlier draft of this file carried stamps
+~25 minutes ahead of these; the cause was this host's `+0100` offset being read as UTC, corrected 00:50Z.
 
 ## Census
 
@@ -66,7 +69,9 @@ the takedown for an approval.
 
 ## Labels created (auditable estate change)
 
-Three labels were added, `2026-12-31T00:36Z`, to **OAIF, ZARC, ZARC-Studio and OAIF-verification** only
+Three labels were added **no later than 00:26:08Z** (bounded by the first closure comment that queries them; the
+labels API returns `created_at = null`, so this is a bound and not a measured creation time), to **OAIF, ZARC,
+ZARC-Studio and OAIF-verification** only
 (`release-blocker`, `owner-decision`, `external-dependency`, colour-coded, description "Genesis §20 disposition
 (measured 2026-12-31)"), because those repos had no disposition vocabulary — OAIF had three labels total. No label
 was created in `zarc-master-srs` or `.github`, which have no open issues. Applying a label is additive and
@@ -74,7 +79,8 @@ reversible; ZARC's pre-existing `owner-gated`, `external-blocked` and `gap-study
 ZARC#1857 carries `gap-study` and not a Genesis label. The owner queue is queryable directly:
 `GET /repos/zarc-labs/OAIF/issues?labels=owner-decision&state=open` → 519, 513, 366.
 
-4. **My own ZARC#1857 claim was wrong about CI, and a log read caught it.** At 00:38Z I posted that
+4. **My own ZARC#1857 claim was wrong about CI, and a log read caught it.** At 00:27:50Z (comment `8239316552`,
+   retitle `8239316552`→00:27:51Z) I posted that
    `test_broker_quota.c` and `test_model_deploy.c` "contribute zero coverage while still reporting as skipped".
    In run `52847353103`, job `native-review / Full Python discovery on provisioned host` (id `163595999473`) prints
    `test_broker_quota_module_regression_passes (…OrphanModuleRegressionPairTests) … ok` and the same for
@@ -83,8 +89,8 @@ ZARC#1857 carries `gap-study` and not a Genesis label. The owner queue is querya
    tips, while `test_native_trust` and three siblings are registered), and
    `check_ctest_scope.py:13` computes every difference from the *registered* inventory, so an unregistered test
    cannot surface as `missing_execution`. That is a scope-gate blind spot, not a coverage hole. Retracted publicly on
-   the issue at 00:52Z and retitled again. The lesson generalises: absence of a registration is not absence of
-   execution, and the two are measured by different instruments.
+   the issue at 00:33:07Z (comment `8239428965`) and retitled again at 00:33:08Z. The lesson generalises: absence of
+   a registration is not absence of execution, and the two are measured by different instruments.
 
 ## What this register does not establish
 

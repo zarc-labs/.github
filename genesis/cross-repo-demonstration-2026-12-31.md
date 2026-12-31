@@ -1,6 +1,6 @@
 # Genesis §12 — one executed cross-repository demonstration
 
-Measured and executed **2026-12-31T00:58–01:05Z**. This is a *performed* run, not a plan; the machine-readable
+Measured and executed **2026-12-31T00:34–00:40Z**. This is a *performed* run, not a plan; the machine-readable
 result of the ZARC↔OAIF↔verifier legs is committed at
 [evidence/oaif6-genesis-campaign-2026-12-31.json](evidence/oaif6-genesis-campaign-2026-12-31.json)
 (20,348 bytes as committed, `sha256 b38830f9e9f1a5a483dd8019fa56e37a4cfda11a7c473fa017f21a3c45141ec9`).
@@ -11,6 +11,17 @@ Python's text-mode `print` emitted CRLF on Windows and this repository's `.gitat
 normalises them to LF on commit — which silently changes any digest taken before staging. The LF form is what the
 same command produces on `ubuntu-24.04`, so it is the portable identity and the working copy has been normalised to
 match it. Anyone re-hashing this artifact should expect `b38830f9…`.
+
+> **Correction, 2026-12-31T00:50Z.** An earlier version of this line read "measured and executed
+> 2026-12-31T00:58–01:05Z", which was later than the moment of writing: this host is `+0100`, and the stamps were
+> taken from local-clock arithmetic rather than from `date -u`. The window above is bounded by server- and
+> filesystem-side evidence, not by recollection: the campaign artifact's own mtime is `2026-12-31 01:40:02 +0100`
+> (= 00:40:02Z), commit `72aaf88` ("record the executed §12 cross-repository run") is `2026-12-31T01:39:44+01:00`
+> (= 00:39:44Z) and `2b500ec` ("cite the committed digest") is `00:40:21Z`. The commands were therefore run between
+> the §20 retraction commit at 00:33:39Z and the artifact at 00:40:02Z. No measured value in this document changes;
+> only the label on when it was measured did. The same forward-rounding affected three gate-row update stamps and
+> four times in [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md); both are corrected in place,
+> and the API `created_at` values quoted there are server-authoritative.
 
 ## Revision set the demonstration binds
 
