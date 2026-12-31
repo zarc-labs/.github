@@ -16,7 +16,11 @@
 > [cross-repo-demonstration-2026-12-31.md](cross-repo-demonstration-2026-12-31.md). The gate table and the release
 > strategy's own premises were then re-measured against the candidate tips — five stale assertions retired, one
 > over-scored FAIL corrected, and the open gaps re-ranked — in
-> [gap-reevaluation-2026-12-31.md](gap-reevaluation-2026-12-31.md).
+> [gap-reevaluation-2026-12-31.md](gap-reevaluation-2026-12-31.md). The consolidated §24 report over all six
+> repositories, with per-repository evidence, the CI table of run ids, the issue disposition summary, sponsorship
+> readiness and the remaining owner decisions, is
+> [final-report-2026-12-31.md](final-report-2026-12-31.md); it is a timestamped snapshot and carries a re-measurement
+> command because the estate moves.
 
 ## Starting inventory
 

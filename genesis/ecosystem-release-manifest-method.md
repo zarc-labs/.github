@@ -14,24 +14,41 @@ node genesis/compare-reference.mjs --self-test
 node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <dir-holding-checkouts>
 ```
 
-`--self-test` prints two lines and must exit 0:
+`--self-test` prints two lines and must exit 0. Measured 2026-12-31T01:21Z at `f9df1c49ce07`:
 
 ```
-Genesis static comparator: 7 assertions passed
-Genesis manifest checker: 20 assertions passed
+Genesis static comparator: 8 assertions passed
+Genesis manifest checker: self-tests passed (including empty and malformed inputs)
 ```
 
-The first line is the pre-existing contract and is unchanged: the kickoff record
-[reference-source-comparison.json](reference-source-comparison.json) `comparator.self_test` block
-documents it as 7 assertions, and it still is 7. The manifest checker runs offline against injected
-fake `git` results, so it needs no checkout.
+Those two lines are **not** what this document said at 00:05Z, and the difference is worth naming because it is the
+whole reason to re-run rather than restate. The earlier block read `Genesis static comparator: 7 assertions passed`
+and `Genesis manifest checker: 20 assertions passed`, and the paragraph underneath it asserted that the comparator
+line was "the pre-existing contract and is unchanged: the kickoff record
+[reference-source-comparison.json](reference-source-comparison.json) `comparator.self_test` block documents it as 7
+assertions, and it still is 7." That sentence was true for about an hour. Two commits landed outside this lane —
+`f9cc293` (01:00:40Z, fail-closed checker plus `genesis-coordination.yml`) and `f9df1c4` (01:03:23Z, revision and
+blob-identity hardening) — and they made it false in both lines: the comparator gained an eighth assertion (the
+derived-versus-declared Studio blob identity case, `compareRow` returning `DIFFERENT` when the Studio text matches but
+its declared blob does not), and the manifest checker stopped printing an assertion count at all, because a count of
+injected fakes is not a useful contract when the point is that empty and malformed inventories are refused. The
+kickoff record's `comparator.self_test.assertions: 7` is a measurement of `genesis_continuation/compare-reference.mjs`
+at the kickoff revision and is left alone; the current file is `genesis/compare-reference.mjs` at 8.
+
+The manifest checker runs offline against injected fake `git` results, so it needs no checkout.
 
 `--check-manifest` executes every entry in `checkable_assertions` against local git objects and prints
 one verdict per row. At the revisions recorded on 2026-12-31 it returns:
 
 ```
-Genesis manifest check: PASS — 28 pass, 0 fail, 0 skip of 28
+Genesis manifest check: PASS — 33 pass, 0 fail, 0 skip of 33
 ```
+
+The count tracks the register, not a fixed number: it was 28 at the 00:05Z measurement, 30 at 01:12Z when two carry
+proofs were added for the merges of srs PR #6 and verifier PR #18 (candidate revision is an ancestor of the new
+`main`), and 33 at 01:25Z after verifier PR #19 merged (second-merge ancestry, the released-subject verification run
+as a substring pin, and the promoted srs candidate remaining an ancestor of the live `pre-main`). A record quoting 28
+or 30 is quoting an earlier, true measurement — the register's shape, not its size, is the claim.
 
 Design decisions worth knowing before you trust it:
 

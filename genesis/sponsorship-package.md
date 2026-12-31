@@ -74,10 +74,12 @@ node genesis/compare-reference.mjs --self-test
 node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-manifest.json <dir-with-checkouts>
 ```
 
-The second evaluates **28 assertions** against local git objects — revisions resolve, tags peel to the
+The second evaluates **30 assertions** against local git objects — revisions resolve, tags peel to the
 commits recorded, blob identities match, declared version strings are present, the verifier's missing
 `package.json` is genuinely absent, ancestry holds — and exits nonzero on any failure. At the 2026-12-31
-revisions it returns `PASS — 28 pass, 0 fail, 0 skip of 28`. Unknown assertion kinds are a SKIP and force
+revisions it returns `PASS — 33 pass, 0 fail, 0 skip of 33` (28 at the 00:05Z reading, 30 after two merge carry proofs
+were added at 01:12Z, 33 after the 01:31Z refresh; the number is the register's size and grows when new proofs are
+demanded, never when an old one is relaxed). Unknown assertion kinds are a SKIP and force
 the verdict to INCOMPLETE; a checker that approves what it cannot evaluate would be worthless here.
 
 The five carried OAIF inputs are compared separately:
@@ -203,7 +205,10 @@ treat the inter-repository story as described rather than shown (gate 13, INCOMP
   for srs and the verifier that is a genuine missing CI trigger, not a path filter. **Corrected 2026-12-31T00:50Z:**
   srs now has 2 `pre-main` runs and the verifier 3 — all `pull_request`-triggered and green at the candidate heads.
   The measured gap is **push**-triggered coverage: 0 push runs on `pre-main` in srs, the verifier and `.github`, and
-  `.github` has no `pre-main` run of any kind.
+  `.github` has no `pre-main` run of any kind. **Corrected again 2026-12-31T01:05Z:** `.github` gained
+  `genesis-coordination.yml` at `f9cc293` (01:00:40Z) and now has green push and pull-request runs at its candidate
+  head `f9df1c4` (`52875481887`, `52875487348`), so the push-coverage gap is srs (0 push / 2 PR) and the verifier
+  (0 push / 3 PR) only.
 - The published OAIF subject `v6.0.1` is **33 commits behind** `main`, and the `v6.0.1` release is an
   owner-directed waiver of pending review and rights records — not a review.
 - OAIF has a `v5.0.0` tag with **no release** and a `v4.0.0` release with **no assets**; all four OAIF

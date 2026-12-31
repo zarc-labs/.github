@@ -4,7 +4,25 @@
   "ecosystem_release_identifier": "genesis-rc1",
   "release_scope": "Engineering evaluation scope for six coordinated repositories. NOT a frozen product scope, NOT a supported release, NOT a publication. Genesis is an initiative identity; it does not renumber any component version.",
   "generated_by": "lane L9-dotgithub, internal engineering review",
-  "measured_utc": "2026-12-31T00:05Z",
+  "measured_utc": "2026-12-31T01:25Z",
+  "measured_utc_history": ["2026-12-30 kickoff burst", "2026-12-31T00:05Z", "2026-12-31T01:12Z"],
+  "promotion_2026_12_31T0107Z": {
+    "summary": "Two of the six promotion PRs merged to main while this manifest was being refreshed. Each merge is tree-identical to the green-verified candidate head, so the prior verdict carries rather than needing re-derivation, and no third tree exists.",
+    "zarc-master-srs": {"pr": 6, "merged_at": "2026-12-31T01:07:04Z", "merged_by": "the repository owner account (NewtonRedRing)", "main": "7adb9838d155d37488a12ea2875e1fbe1d778417", "parents": ["ef6cad19c9208d24748ed598e08681115f039dc4", "58d7211f4fac69c8f00433996f58965bda67f315"], "merge_tree": "0766c9f7bc1c6b057500640a42a16cb5f4b05949", "candidate_tree": "0766c9f7bc1c6b057500640a42a16cb5f4b05949", "tree_identical": true, "diff_main_vs_candidate": "empty", "pre_main_to_main": 1, "main_to_pre_main": 0, "reviews": 0, "review_comments": 0, "post_merge_run": {"id": 52875988202, "workflow": "Consolidated verification", "event": "push", "state_at_0112Z": "in_progress — not cited as verification"}},
+    "OAIF-verification": {"pr": 18, "merged_at": "2026-12-31T01:07:54Z", "merged_by": "the repository owner account (NewtonRedRing)", "main": "598dfcc7e982ef454daf44cf3f6c5f6cc1449378", "merge_tree": "ca27bdb63b046c38f9f4ce9f411b8d0dc10ed87f", "candidate_tree": "ca27bdb63b046c38f9f4ce9f411b8d0dc10ed87f", "candidate": "97aeb11c7831c779ea85cf0e5fe7920b7a56be6f", "tree_identical": true, "diff_main_vs_candidate": "empty", "main_to_pre_main": 0, "reviews": 0, "review_comments": 0, "post_merge_run": {"id": 52876099772, "workflow": "OAIF external reference verification", "event": "push", "state_at_0112Z": "in_progress — not cited as verification"}, "still_true": "0 tags and 0 releases, so the promoted verifier is identified only by SHA; source-lock.json still locks OAIF 375c31866d39"},
+    "remaining_open": ["OAIF #528 (candidate advanced to fea70f26b26c at 01:07:35Z)", "ZARC #1913", "ZARC-Studio #1099", ".github #31"],
+    "not_established": ["any review or approval — both merges record zero reviews", "publication — neither merge created or moved a tag or a release", "any gate that a merged repository is production-ready"]
+  },
+  "promotion_2026_12_31T0125Z": {
+    "supersedes": "the in_progress fields inside promotion_2026_12_31T0107Z, which were true at 01:12Z and are left unrewritten",
+    "third_merge": {"repo": "OAIF-verification", "pr": 19, "merged_at": "2026-12-31T01:15:25Z", "merged_by": "the repository owner account (NewtonRedRing)", "main": "67e2ba6e903bb028879295cd1bc87dbda3f7497f", "candidate": "193e990074aca64c6f8d867435a70cc132c35fbd", "merge_tree": "7b6c23d788b6e1bf446f488cfa5338bc9339c7d7", "pre_main_tree": "7b6c23d788b6e1bf446f488cfa5338bc9339c7d7", "tree_identical": true, "main_to_pre_main": 2, "pre_main_to_main": 0, "reviews": 0, "own_green_push_run": 52877120139, "note": "the first promotion 598dfcc7e982 remains an ancestor of main, so the estate now has one verifier main carrying the exact-release verification work; still 0 tags and 0 releases"},
+    "settled_post_merge_runs": [{"id": 52875988202, "repo": "zarc-master-srs", "result": "completed/success", "revision": "7adb9838d155d37488a12ea2875e1fbe1d778417"}, {"id": 52876099772, "repo": "OAIF-verification", "result": "completed/success", "revision": "598dfcc7e982ef454daf44cf3f6c5f6cc1449378"}],
+    "srs_pr_7": {"state": "open", "head": "3c9cc72867ba", "base": "main", "commits": 3, "diff": "+89/-4 across 6 paths", "history": "d9ae5a2 (01:10:57Z) then fe2ba76 (01:13:30Z) were both RED — run 52876558329 and run 52876873331, the second failing the post-suite dirty-tree gate on ' M SRS.md' while the Node suite itself was clean (78 tests, 77 pass, 0 fail, 1 skipped). Reported on that PR as comment 8240405751; this lane pushed nothing to that branch.", "repair": "3c9cc72 01:19:00Z 'Genesis: regenerate SRS annex inventory for reference proposals' — the register was regenerated rather than the assertion relaxed", "now": "completed/success run 52877610779 at 3c9cc72867ba, and the required context Required consolidated verification verdict reports completed/success; Kilo Code Review is action_required, which is not an approval"},
+    "drift_after_promotions": {"zarc-master-srs": 3, "OAIF-verification": 0, "OAIF": 12, "ZARC": 9, "ZARC-Studio": 11, ".github": 18, "predicate": "git rev-list --count origin/main..origin/pre-main measured 01:25Z, i.e. commits pending promotion"},
+    "new_lane_prs_not_owned_by_this_lane": {"ZARC": "PR #1914 open, base pre-main, head bd92cb31d7a7 (Pre-merge subset 52876213183 success after 52875385050 failed at 5723c16100a4)", "ZARC-Studio": "PR #1100 open, base pre-main, head 9d797249dad1 (roll-up 52875949324 success)"},
+    "zarc_main_tip_verdict": "Consolidated main verification 52847353103 settled completed/success at 9144e01c9628, so ZARC's main tip is no longer verdict-less. This changes the evidence row only; it is not a production-readiness gate.",
+    "still_open": ["OAIF #528, ZARC #1913, ZARC-Studio #1099, .github #31", "no tag or release created or moved by any of the three merges", "zero reviews on all three merges"]
+  },
   "measurement_basis": "Every revision, tag, release, asset, blob and run id below was re-read on 2026-12-30/31 from the live remotes with the commands recorded in genesis/ecosystem-release-manifest-method.md. Values from the 2026-12-30 kickoff are superseded siblings, retained in genesis/candidate-manifest.json and genesis/kickoff-corrections-2026-12-31.md, not rewritten.",
   "authority": {
     "this_file_is": "the measured ecosystem release manifest for Genesis RC1 evaluation",
@@ -64,8 +82,9 @@
       "interface_format": "oaif/6.0.0",
       "exact_source_revisions": {
         "main": "1a04f4a1c65047a312e090398404244fdf13baf9",
-        "pre_main": "9d48210b6fa6d75092d448657a5715a930abe3d0",
-        "candidate": "9d48210b6fa6d75092d448657a5715a930abe3d0",
+        "pre_main": "fea70f26b26c7299fc52a4ed6bd29c1549001029",
+        "candidate": "fea70f26b26c7299fc52a4ed6bd29c1549001029",
+        "superseded_2026_12_31T0112Z": {"pre_main": "9d48210b6fa6d75092d448657a5715a930abe3d0", "candidate": "9d48210b6fa6d75092d448657a5715a930abe3d0", "note": "the 00:05Z values; between them and 01:12Z the candidate moved 1ed6caec127a then fea70f26b26c, adding 185 tracked paths"},
         "released_tag_v6_0_1": "1114e5a2ac7ad6d445b9a4d613cb460302673de8",
         "released_tag_v6_0_0": "b78f386513d1b143edf129ffbe020ed0db838687",
         "released_tag_v4_0_0": "453a17322da7322cc7f901c53063d5ce701bf020",
@@ -98,9 +117,13 @@
       "role": "master requirements specification",
       "component_release_version": "5.0.0",
       "exact_source_revisions": {
-        "main": "ef6cad19c9208d24748ed598e08681115f039dc4",
-        "pre_main": "b59af9fee9b2f56902b89a99fe615b8857052d4a",
-        "candidate": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e",
+        "main": "7adb9838d155d37488a12ea2875e1fbe1d778417",
+        "pre_main": "3c9cc72867baf9e5658278d401f62097a703cb04",
+        "pre_main_tree": "1fa3b06aec12926b39d8b6a066bb4ea9df0f6969",
+        "candidate": "58d7211f4fac69c8f00433996f58965bda67f315",
+        "candidate_status": "promoted to main by PR #6 at 01:07:04Z; pre-main has since advanced by PR #7 (3 commits, +89/-4 over 6 paths), whose head 3c9cc72867ba is completed/success on run 52877610779",
+        "main_tree": "0766c9f7bc1c6b057500640a42a16cb5f4b05949",
+        "superseded_2026_12_31T0112Z": {"main": "ef6cad19c9208d24748ed598e08681115f039dc4", "pre_main": "b59af9fee9b2f56902b89a99fe615b8857052d4a", "candidate": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e", "pre_main_at_0112Z": "58d7211f4fac69c8f00433996f58965bda67f315", "note": "the 00:05Z values; main advanced by the 01:07:04Z merge of PR #6"},
         "released_tag_v5_0_0_peeled": "f4b406dc2a202513121dea0fc7a2508399a4e894"
       },
       "tag_type": "annotated",
@@ -142,14 +165,19 @@
         }
       },
       "exact_source_revisions": {
-        "main": "3a569a77a05c31f4b78464d01b016cb32fe31c23",
-        "pre_main": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb",
-        "candidate": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb"
+        "main": "67e2ba6e903bb028879295cd1bc87dbda3f7497f",
+        "pre_main": "193e990074aca64c6f8d867435a70cc132c35fbd",
+        "candidate": "193e990074aca64c6f8d867435a70cc132c35fbd",
+        "main_tree": "7b6c23d788b6e1bf446f488cfa5338bc9339c7d7",
+        "pre_main_tree": "7b6c23d788b6e1bf446f488cfa5338bc9339c7d7",
+        "merged_tip_after_first_promotion": "598dfcc7e982ef454daf44cf3f6c5f6cc1449378",
+        "superseded_2026_12_31T0112Z": {"main": "3a569a77a05c31f4b78464d01b016cb32fe31c23", "pre_main": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb", "candidate": "57d9a5b7ed79c84a6f92f178fbe8c1d0b9369efb", "note": "the 00:05Z values; main advanced by the 01:07:54Z merge of PR #18 and again by the 01:15:25Z merge of PR #19. 57d9a5b7 and 97aeb11c both remain ancestors of main, verified. pre-main is now fully contained in main (main..pre-main = 0)"}
       },
       "tag_type": "no tags at all",
       "states": {
         "declared": {"state": "PARTIAL", "evidence": "no version identity is declared; only source-lock.json and the commit itself identify it"},
-        "tested": {"state": "YES_AT_MAIN_TIP_STALE", "evidence": "OAIF external reference verification run 52641528535 completed/success at 3a569a77a05c, 2026-12-29T23:59Z", "limit": "pre-main has 0 workflow runs ever recorded; its workflow triggers on main only", "limit_recheck_2026_12_31T0050Z": "SUPERSEDED for run existence: OAIF-verification pre-main now has 3 workflow runs, all pull_request-triggered, and run 52869338073 is completed/success at the candidate head 97aeb11c7831 across all four legs (Locked predecessor reference exercise, OAIF 6 main integration and Genesis contract, Pinned OAIF 5 checker regression suite, Pinned OAIF 4 representation peer). Still true: push-triggered pre-main runs = 0, and no release or tag exists to name this revision by."},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "OAIF external reference verification run 52877120139 completed/success on push at the current main tip 67e2ba6e903b, which carries tree 7b6c23d788b6 identical to pre-main; PR-side evidence 52869338073 at 97aeb11c7831 and 52876694869 at 193e990074ac", "limit": "the suite is the repository's own reference checking, not independent proof; still 0 push-triggered pre-main runs, 0 tags and 0 releases, so the verified tip can only be named by SHA"},
+        "tested_2026_12_31T0005Z": {"state": "YES_AT_MAIN_TIP_STALE", "evidence": "OAIF external reference verification run 52641528535 completed/success at 3a569a77a05c, 2026-12-29T23:59Z", "limit": "pre-main has 0 workflow runs ever recorded; its workflow triggers on main only", "limit_recheck_2026_12_31T0050Z": "SUPERSEDED for run existence: OAIF-verification pre-main now has 3 workflow runs, all pull_request-triggered, and run 52869338073 is completed/success at the candidate head 97aeb11c7831 across all four legs (Locked predecessor reference exercise, OAIF 6 main integration and Genesis contract, Pinned OAIF 5 checker regression suite, Pinned OAIF 4 representation peer). Still true: push-triggered pre-main runs = 0, and no release or tag exists to name this revision by.", "superseded_by": "the 01:25Z row above — main advanced twice by promotion, and 52877120139 gives the merged tip its own green push run"},
         "approved": {"state": "NO", "evidence": "no approval record; self-attested reference checks"},
         "published": {"state": "NO", "evidence": "0 releases, 0 tags — nothing is published as an artifact"}
       },
@@ -176,15 +204,17 @@
       "requirements_baseline_source": "docs/architecture/27-readiness.md:69 at 8d338adcf7f5: 'The architecture baseline remains 3.0.0-draft.1' — the same line states a draft merge is not approval and must not be cited as evidence of approval",
       "exact_source_revisions": {
         "main": "9144e01c9628f38a42fcc83344a6c36887ae826a",
-        "pre_main": "8d338adcf7f5ab280606e9b66bc56d25439cbeff",
-        "candidate": "db30a2c40c27776c9d7abac4e8741415ff5444fe",
+        "pre_main": "9ca24174634273b834cedcc80b5ae5afad784e16",
+        "candidate": "9ca24174634273b834cedcc80b5ae5afad784e16",
+        "superseded_2026_12_31T0112Z": {"pre_main": "8d338adcf7f5ab280606e9b66bc56d25439cbeff", "candidate": "db30a2c40c7776c9d7abac4e8741415ff5444fe", "note": "the 00:05Z values; PR #1913 is still open, main unchanged at 9144e01c9628"},
         "released_tag_v6_0_0_peeled": "53480e6b13dac13c82e71ec25f568f5e9b4860e9",
         "released_tag_v1_0_0_peeled": "30db685b5337e01063f9bcd12db84e5e2d01eb66"
       },
       "tag_type": "annotated, unsigned",
       "states": {
         "declared": {"state": "YES", "evidence": "pyproject.toml version 6.0.0 at pre-main and at the candidate revision"},
-        "tested": {"state": "IN_PROGRESS_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52847353103 was still in_progress at 9144e01c9628 when measured; last completed/success was 52813946240 at 93a10c15a6a1; Push on pre-main completed/success at 8d338adcf7f5 and at db30a2c40c27", "limit": "per the campaign brief a Push-on-pre-main row is CodeQL-class legs, not suite evidence"},
+        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52847353103 settled completed/success at 9144e01c9628 (measured 01:25Z, dispatched 2026-12-30T21:51:54Z); PR #1913's candidate 9ca241746342 has Pre-merge verification subset 52865915492 completed/success", "limit": "no consolidated-suite run exists at ZARC's own candidate head — only the pre-merge subset — and a Push-on-pre-main row is CodeQL-class legs, not suite evidence"},
+        "tested_2026_12_31T0005Z": {"state": "IN_PROGRESS_AT_MAIN_TIP", "evidence": "Consolidated main verification run 52847353103 was still in_progress at 9144e01c9628 when measured; last completed/success was 52813946240 at 93a10c15a6a1; Push on pre-main completed/success at 8d338adcf7f5 and at db30a2c40c27", "limit": "per the campaign brief a Push-on-pre-main row is CodeQL-class legs, not suite evidence", "superseded_by": "the same run id settled between 00:05Z and 01:25Z; recorded as a sibling, not rewritten"},
         "approved": {"state": "NO", "evidence": "architecture baseline is a draft; no human release approval located"},
         "published": {"state": "PARTIAL", "evidence": "v1.0.0 published with 8 assets; declared 6.0.0 has no release and no artifact"}
       },
@@ -225,8 +255,9 @@
       "dependency_surface": "1 runtime dependency, 0 devDependencies, no node_modules committed (kickoff measurement, relied on for scope only)",
       "exact_source_revisions": {
         "main": "648f671a005265bd51a17b5a1397ea41e54b4360",
-        "pre_main": "4286b4ad343657459018ff1a55fa96d4982f25ee",
-        "candidate": "4286b4ad343657459018ff1a55fa96d4982f25ee",
+        "pre_main": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659",
+        "candidate": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659",
+        "superseded_2026_12_31T0112Z": {"pre_main": "4286b4ad343657459018ff1a55fa96d4982f25ee", "candidate": "4286b4ad343657459018ff1a55fa96d4982f25ee", "note": "the 00:05Z values; PR #1099 is still open, main unchanged at 648f671a0052"},
         "released_tag_v6_0_0_peeled": "7df5df3ff32f1af3686f7fb5072967a674da0cf2",
         "released_tag_v1_0_0_peeled": "ff791807d560bf997780f740a1fa5927b6fa16d4"
       },
@@ -269,21 +300,24 @@
       "component_release_version": null,
       "exact_source_revisions": {
         "main": "e8e16b5ffcbead85b5fb1e5116259d5cf912aefe",
-        "pre_main": "ebf33f58f070008b6a4445416e33d9193f5dbb47",
+        "pre_main": "f9df1c49ce07ce3bbb831446f17347fe86679b83",
+        "superseded_2026_12_31T0112Z": {"pre_main": "ebf33f58f070008b6a4445416e33d9193f5dbb47", "note": "advanced by 7d9d6c6 (gap re-evaluation), f9cc293 (fail-closed checker + genesis-coordination.yml, 01:00:40Z) and f9df1c4 (revision and blob-identity hardening, 01:03:23Z); PR #31 still open"},
         "kickoff_candidate": "cc153ee82a900eb03768d6e6d2618fd70799cb81"
       },
-      "tracked_files": {"main_tip": 13, "pre_main_tip": 17, "note": "the 4-file delta is genesis/, added by the kickoff burst; a lane citing '13 tracked files' is citing main, not its base"},
+      "tracked_files": {"main_tip": 13, "pre_main_tip": 30, "note": "the 4-file delta is genesis/, added by the kickoff burst; a lane citing '13 tracked files' is citing main, not its base", "superseded_2026_12_31T0112Z": {"pre_main_tip": 17, "note": "measured at ebf33f58f070; genesis/ plus .github/workflows/genesis-coordination.yml now make 30 at f9df1c49ce07"}},
       "tag_type": "no tags, no releases",
       "states": {
         "declared": {"state": "NOT_APPLICABLE", "evidence": "coordination repository carries no version identity"},
-        "tested": {"state": "YES_AT_MAIN_TIP", "evidence": "Security citation integrity run 52772012918 completed/success at e8e16b5ffcbe", "limit": "0 runs on pre-main: the workflow is path-filtered to SECURITY.md, CODE_OF_CONDUCT.md, security/citations.json, scripts/check-security-citations.py and its own file, so genesis/ and README.md changes never reach it"},
+        "tested": {"state": "YES_AT_CANDIDATE_HEAD", "evidence": "Genesis coordination checks: push run 52875481887 and pull_request run 52875487348, both completed/success at f9df1c49ce07 (and 52875117837 / 52875124205 at f9cc293dc5a8). Security citation integrity run 52772012918 completed/success at e8e16b5ffcbe.", "limit": "the new job executes the comparator self-test, parses every genesis/**/*.json and asserts manifest structure; it gates the coordination records, not any component release, and it cannot establish compatibility, installation or conformance"},
+        "tested_2026_12_31T0005Z": {"state": "YES_AT_MAIN_TIP", "evidence": "Security citation integrity run 52772012918 completed/success at e8e16b5ffcbe", "limit": "0 runs on pre-main: the workflow is path-filtered to SECURITY.md, CODE_OF_CONDUCT.md, security/citations.json, scripts/check-security-citations.py and its own file, so genesis/ and README.md changes never reach it", "superseded_by": "genesis-coordination.yml, added at f9cc293 01:00:40Z"},
         "approved": {"state": "NO", "evidence": "main protection requires required_approving_review_count 1 with empty required status contexts, and this repository has no CODEOWNERS, so no reviewer is nominated"},
         "published": {"state": "NO", "evidence": "0 releases, 0 tags"}
       },
       "distribution_artifacts": [],
       "known_limitations": [
         "Presentation content here cannot gate any product repository; the citation workflow declares no workflow_call.",
-        "Genesis documents in this repository are not covered by any hosted check."
+        "Genesis documents in this repository are not covered by any hosted check.",
+        "The limitation above was recorded at 2026-12-31T00:05Z and is superseded as of 01:12Z: genesis-coordination.yml (added at f9cc293, 01:00:40Z) runs on every push and pull_request touching genesis/** and executes the manifest checker self-test, a JSON parse of every genesis/**/*.json and manifest structure assertions. The residue that stays true is that these checks validate the coordination records only — they cannot gate a component repository, and no check in this repository measures runtime, installation or conformance."
       ],
       "authorization_reference": null,
       "compatibility_status": "NOT_APPLICABLE"
@@ -328,7 +362,21 @@
       {"repository": "zarc-labs/ZARC", "workflow": "Consolidated main verification", "run_id": 52847353103, "revision": "9144e01c9628f38a42fcc83344a6c36887ae826a", "result": "in_progress", "meaning": "the only suite-class record at the current main tip had not settled"},
       {"repository": "zarc-labs/ZARC", "workflow": "Consolidated main verification", "run_id": 52813946240, "revision": "93a10c15a6a1", "result": "completed/success", "meaning": "last settled suite run, at an older revision"},
       {"repository": "zarc-labs/ZARC-Studio", "workflow": "Consolidated main verification", "run_id": 52846794524, "revision": "648f671a005265bd51a17b5a1397ea41e54b4360", "result": "completed/success"},
-      {"repository": "zarc-labs/.github", "workflow": "Security citation integrity", "run_id": 52772012918, "revision": "e8e16b5ffcbead85b5fb1e5116259d5cf912aefe", "result": "completed/success"}
+      {"repository": "zarc-labs/.github", "workflow": "Security citation integrity", "run_id": 52772012918, "revision": "e8e16b5ffcbead85b5fb1e5116259d5cf912aefe", "result": "completed/success"},
+      {"repository": "zarc-labs/zarc-master-srs", "workflow": "Consolidated verification", "run_id": 52867754940, "revision": "58d7211f4fac69c8f00433996f58965bda67f315", "event": "pull_request", "result": "completed/success", "meaning": "candidate-head evidence; the only candidate head of the six reporting the required context Required consolidated verification verdict"},
+      {"repository": "zarc-labs/OAIF", "workflow": "Edition 6 contract checks", "run_id": 52876075914, "revision": "fea70f26b26c7299fc52a4ed6bd29c1549001029", "event": "pull_request", "result": "completed/success", "meaning": "current OAIF candidate head; 52876069043 (PR #528 dynamic) and 52876067209 (Push on pre-main dynamic) are also completed/success at the same head"},
+      {"repository": "zarc-labs/OAIF-verification", "workflow": "OAIF external reference verification", "run_id": 52869338073, "revision": "97aeb11c7831c779ea85cf0e5fe7920b7a56be6f", "event": "pull_request", "result": "completed/success", "meaning": "all four legs at the candidate head; earlier heads dee97f0883ee (52865866779) and 18aa3e5f8e85 (52868510842) failed and were superseded"},
+      {"repository": "zarc-labs/ZARC", "workflow": "Pre-merge verification subset", "run_id": 52865915492, "revision": "9ca24174634273b834cedcc80b5ae5afad784e16", "event": "pull_request", "result": "completed/success", "limit": "subset, not the 97-job consolidated suite; ZARC has no consolidated run at its own candidate head"},
+      {"repository": "zarc-labs/ZARC-Studio", "workflow": "Generated-surface drift gate", "run_id": 52865696319, "revision": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659", "event": "pull_request", "result": "completed/success", "meaning": "together with Regenerate every published surface and compare; 52865968950 is the PR #1099 roll-up"},
+      {"repository": "zarc-labs/.github", "workflow": "Genesis coordination checks", "run_id": 52875481887, "revision": "f9df1c49ce07ce3bbb831446f17347fe86679b83", "event": "push", "result": "completed/success", "meaning": "first ever pre-main run in this repository; paired pull_request run 52875487348 at the same head. Workflow added by f9cc293 at 01:00:40Z, outside this lane"},
+      {"repository": "zarc-labs/zarc-master-srs", "workflow": "Consolidated verification", "run_id": 52875988202, "revision": "7adb9838d155d37488a12ea2875e1fbe1d778417", "event": "push", "result": "in_progress at 01:12Z", "meaning": "recorded as dispatched, NOT as verification of the merged tip; the carried evidence is the tree-identical candidate run 52867754940"},
+      {"repository": "zarc-labs/OAIF-verification", "workflow": "OAIF external reference verification", "run_id": 52876099772, "revision": "598dfcc7e982ef454daf44cf3f6c5f6cc1449378", "event": "push", "result": "in_progress at 01:12Z", "meaning": "recorded as dispatched, NOT as verification; carried from tree-identical candidate run 52869338073", "settled": "completed/success, measured 01:25Z"},
+      {"repository": "zarc-labs/OAIF-verification", "workflow": "OAIF external reference verification", "run_id": 52876694869, "revision": "193e990074aca64c6f8d867435a70cc132c35fbd", "event": "pull_request", "result": "completed/success", "meaning": "PR #19 head evidence before the 01:15:25Z merge"},
+      {"repository": "zarc-labs/OAIF-verification", "workflow": "OAIF external reference verification", "run_id": 52877120139, "revision": "67e2ba6e903bb028879295cd1bc87dbda3f7497f", "event": "push", "result": "completed/success", "meaning": "the verifier main tip now has its own green run, so its verdict is no longer carried-only; the workflow still triggers on main alone"},
+      {"repository": "zarc-labs/zarc-master-srs", "workflow": "Consolidated verification", "run_id": 52876558329, "revision": "d9ae5a265ab6", "event": "pull_request", "result": "completed/failure", "meaning": "first head of PR #7 red; superseded by fe2ba76 and then 3c9cc72867ba"},
+      {"repository": "zarc-labs/zarc-master-srs", "workflow": "Consolidated verification", "run_id": 52876873331, "revision": "fe2ba76b0073", "event": "pull_request", "result": "completed/failure", "meaning": "all four legs failed on the post-suite dirty-tree gate printing ' M SRS.md' while the Node suite itself was clean (78 tests, 77 pass, 0 fail, 1 skipped). Reported on PR #7 as comment 8240405751; the register was regenerated at 3c9cc72867ba rather than the assertion relaxed."},
+      {"repository": "zarc-labs/zarc-master-srs", "workflow": "Consolidated verification", "run_id": 52877610779, "revision": "3c9cc72867baf9e5658278d401f62097a703cb04", "event": "pull_request", "result": "completed/success", "meaning": "PR #7 green at its repaired head, with required context Required consolidated verification verdict completed/success and Kilo Code Review action_required (not an approval)"},
+      {"repository": "zarc-labs/ZARC", "workflow": "Consolidated main verification", "run_id": 52847353103, "revision": "9144e01c9628f38a42fcc83344a6c36887ae826a", "event": "push", "result": "completed/success", "meaning": "settled between the 00:05Z read (in_progress) and 01:25Z; supersedes the in_progress row above"}
     ],
     "absent_evidence": [
       "No run of any kind exists on pre-main for zarc-master-srs, OAIF-verification or .github.",
@@ -347,6 +395,14 @@
         "zarc-master-srs@58d7211f4fac registers/genesis-classification.csv classifies all 1183 rows across seven classes, with twelve registers/genesis-*.csv derived registers and approved: false retained.",
         "The Interfaces divergence is a stale vendor pin, not a mis-vendored file: git -C OAIF rev-parse 154a7585881b:edition6/release.json equals the blob ZARC and Studio carry (3869a4c4eac2), while OAIF pre-main names 3f3b6f9c69d8 with release 6.0.1 and verifier e46f7f6dbc40."
       ]
+    },
+    "absent_evidence_recheck_2026_12_31T0125Z": {
+      "predicate": "git ls-remote tips, gh api actions/runs?branch=pre-main and per-revision check-runs measured 2026-12-31T01:21–01:25Z. The 00:50Z grading above is left verbatim; only what changed in the last 35 minutes is recorded here.",
+      "item_1": "Now FALSE for all three repositories, with a residual: .github has 4 pre-main runs, 2 of them push-triggered (Genesis coordination checks at f9cc293dc5a8 and f9df1c49ce07, all completed/success); zarc-master-srs has 5 pre-main runs and OAIF-verification 4, but every one of those 9 is pull_request-triggered, so push-triggered pre-main coverage is still 0 for srs and the verifier.",
+      "item_2": "Still FALSE, and now stronger: the three promoted tips each settled a green run at their own revision (srs 52875988202 at 7adb9838d155, verifier 52876099772 at 598dfcc7e982 and 52877120139 at 67e2ba6e903b) and ZARC's main tip 9144e01c9628 settled completed/success on consolidated run 52847353103, so the 00:50Z 'no settled suite at ZARC main' reading is superseded. TRUE residue: ZARC's promotion candidate 9ca241746342 still carries only the Pre-merge verification subset, never its 97-job consolidated suite, and Studio's candidate carries the drift gate plus roll-up, not consolidated.",
+      "new_evidence_bound_to_the_released_subject": "OAIF-verification@67e2ba6e903b now contains verification-runs/oaif-6.0.1-release/1114e5a2ac7ad6d445b9a4d613cb460302673de8/ (verification-summary.md, verification-report.json, vectors.json, decision-check.json, SHA256SUMS). Legs declared 16, executed 13, matched 13, measured-only 1, NOT_RUN 2, mismatch 0, overall APPLICABLE_LEG_RUNS_MATCHED_WITH_UNEXECUTED_GAPS. The run names seven scope identities separately, including that release 6.0.1 still declares format oaif/6.0.0 and that the release record's own verifier pin e46f7f6dbc40 is NOT the tested revision. This is the first verifier artifact in the estate bound to the published OAIF subject rather than to a branch tip.",
+      "what_that_run_does_not_close": "It ran against a specification working tree (its own reproduce line points at --spec C:/workspace/tmp/gen-spec-601), not at the published OAIF-6.0.1.zip, so the published-archive content gap is untouched: result_cases_json_loaded=false and unexercised_published_corpus_vectors=35 inside that very report, and the earlier measurement that the shipped ZIP carries 34 of 177 paths still stands. decision-check.json is a negative-path record: verdict REFUSED, expectation_met=true, because the retained evidence directory has no decisions.json. It is evidence that a gate refuses, not evidence of approval.",
+      "srs_pr_7_red_then_green": "Two heads of srs PR #7 were red (52876558329 at d9ae5a265ab6, 52876873331 at fe2ba76b0073) for the same cause: the post-suite dirty-tree gate rejecting an unregenerated SRS.md while the Node suite was clean. The lane fixed the artifact (3c9cc72867ba, 01:19:00Z) rather than the assertion, and 52877610779 is completed/success. Recorded because a repaired red is different from a red that was never substantive."
     }
   },
 
@@ -412,6 +468,11 @@
     {"kind": "tracked_file_count_at_least", "repo": ".github", "revision": "ebf33f58f070008b6a4445416e33d9193f5dbb47", "expected_min": 17},
     {"kind": "revision_is_ancestor_of_revision", "repo": "ZARC", "revision": "db30a2c40c27776c9d7abac4e8741415ff5444fe", "upstream": "8d338adcf7f5ab280606e9b66bc56d25439cbeff", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"},
     {"kind": "revision_is_ancestor_of_revision", "repo": "zarc-master-srs", "revision": "41a38a8e07c421b73bfd525f6fa2d48ad2fe763e", "upstream": "b59af9fee9b2f56902b89a99fe615b8857052d4a", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"},
-    {"kind": "revision_is_ancestor_of_revision", "repo": ".github", "revision": "cc153ee82a900eb03768d6e6d2618fd70799cb81", "upstream": "ebf33f58f070008b6a4445416e33d9193f5dbb47", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"}
+    {"kind": "revision_is_ancestor_of_revision", "repo": ".github", "revision": "cc153ee82a900eb03768d6e6d2618fd70799cb81", "upstream": "ebf33f58f070008b6a4445416e33d9193f5dbb47", "note": "kickoff candidate revision is a strict ancestor of the current pre-main tip, not the tip itself"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "zarc-master-srs", "revision": "58d7211f4fac69c8f00433996f58965bda67f315", "upstream": "7adb9838d155d37488a12ea2875e1fbe1d778417", "note": "carry proof for the 01:07:04Z merge of PR #6: the green-verified candidate head is an ancestor of the new main. Ancestry alone; tree identity (0766c9f7bc1c on both sides) is recorded in promotion_2026_12_31T0107Z because this register has no tree-equality assertion kind"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "OAIF-verification", "revision": "97aeb11c7831c779ea85cf0e5fe7920b7a56be6f", "upstream": "598dfcc7e982ef454daf44cf3f6c5f6cc1449378", "note": "carry proof for the 01:07:54Z merge of PR #18: candidate ancestor of the new main, tree ca27bdb63b04 identical on both sides"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "OAIF-verification", "revision": "598dfcc7e982ef454daf44cf3f6c5f6cc1449378", "upstream": "67e2ba6e903bb028879295cd1bc87dbda3f7497f", "note": "the first promoted verifier tip stays an ancestor of main after the 01:15:25Z merge of PR #19; no promotion was unwound"},
+    {"kind": "file_content_matches", "repo": "OAIF-verification", "revision": "67e2ba6e903bb028879295cd1bc87dbda3f7497f", "path": "verification-runs/oaif-6.0.1-release/1114e5a2ac7ad6d445b9a4d613cb460302673de8/verification-summary.md", "expected_substring": "Legs declared 16; executed 13; matched 13", "note": "the verifier main tip carries a verification run bound to the released OAIF subject 1114e5a2ac7a, and the report itself states the 2 NOT_RUN legs are gaps rather than passes"},
+    {"kind": "revision_is_ancestor_of_revision", "repo": "zarc-master-srs", "revision": "58d7211f4fac69c8f00433996f58965bda67f315", "upstream": "3c9cc72867baf9e5658278d401f62097a703cb04", "note": "the promoted srs candidate remains an ancestor of the live pre-main tip, so PR #7 stacks on the promoted work rather than replacing it"}
   ]
 }

@@ -31,6 +31,63 @@ exactly **one** head is unique work not already in a candidate: ZARC `048a8d5349
 Its content therefore landed except for one follow-up commit; it is reported, not pruned, because the head belongs
 to another lane.
 
+> **Amended 2026-12-31T01:05Z, kept as a dated sibling rather than a rewrite of the row above.** The `.github`
+> candidate advanced twice after this table was measured: `7d9d6c6` (this record's own commit), then `f9cc293`
+> (01:00:40Z) and `f9df1c4` (01:03:23Z), both from outside this lane. `.github` is therefore no longer a
+> zero-run repository at its candidate head — see §3 item 6 for the run ids, the re-verification of the hardened
+> checker, and the limits of what the new job actually gates.
+>
+> **Amended again 2026-12-31T01:12Z — two of the six candidates merged, so two rows above are historical.** The owner
+> merged srs PR **#6** at 01:07:04Z (`main` → `7adb9838d155`, tree `0766c9f7bc1c` = the candidate tree) and verifier PR
+> **#18** at 01:07:54Z (`main` → `598dfcc7e982`, tree `ca27bdb63b04` = the candidate tree); both carry `0` reviews,
+> both are tree-identical so the green verdicts carry without re-derivation, and the post-merge push runs
+> (`52875988202`, `52876099772`) were still in progress when measured and are not cited as evidence. OAIF's candidate
+> also advanced to `fea70f26b26c` (01:07:35Z, 12 commits / 19 files / +2,478 / −42, 185 tracked paths) with
+> `Edition 6 contract checks` `52876075914`, `PR #528 dynamic` `52876069043` and `Push on pre-main dynamic`
+> `52876067209` all completed/success at that head. Gate verdicts are unchanged: the merges moved publication state,
+> not evidence, and PASS is still zero. The ecosystem manifest was refreshed to these tips at 01:12Z — every stale
+> `pre_main`/`candidate` value replaced with its live value and the superseded one kept beside it, `.github` `tested`
+> moved from `YES_AT_MAIN_TIP` to `YES_AT_CANDIDATE_HEAD` with the old row retained, the nine new run ids added to
+> `verification_evidence_references.runs`, and **two carry-proof assertions added (28 → 30)**, so the register now
+> machine-checks that each merged `main` contains the candidate whose suite went green.
+>
+> **Amended a third time 2026-12-31T01:31Z — a third merge, one red that closed itself, and one piece of evidence that
+> changes what the estate can claim about its verifier.** Verifier PR **#19** merged at 01:15:25Z, so `main` is
+> `67e2ba6e903bb028879295cd1bc87dbda3f7497f` with tree `7b6c23d788b6…` **identical to `pre-main`'s**, `main..pre-main`
+> = 0, and its own green push run `52877120139`; the two commits in `pre-main..main` are the merges, not lost work.
+> Both 01:12Z post-merge runs then settled **completed/success** (`52875988202`, `52876099772`), so all three promoted
+> tips now carry a green run at their own revision instead of relying on the tree-identity argument alone.
+>
+> The substantive one: PR #19 put a verification run **bound to the published OAIF subject** inside the verifier's
+> `main` tree —
+> `verification-runs/oaif-6.0.1-release/1114e5a2ac7ad6d445b9a4d613cb460302673de8/`, 16 legs declared, 13 executed, 13
+> matched, 1 measured-only, 2 `NOT_RUN`, 0 mismatch. For the first time a hosted-object claim in this estate has a
+> verifier artifact naming the exact released revision. It does **not** close the published-archive gap: the run
+> executed against a spec working tree (its own `reproduce` line says `--spec C:/workspace/tmp/gen-spec-601`), not the
+> shipped `OAIF-6.0.1.zip`, and the same report records `result_cases_json_loaded: false` and
+> `unexercised_published_corpus_vectors: 35`. Its `decision-check.json` is a negative-path record —
+> `verdict: REFUSED`, `expectation_met: true`, refusal `FileNotFoundError` on a missing `decisions.json` — which is
+> proof the approval gate refuses, i.e. evidence *for* the EXTERNAL DECISION REQUIRED row, not against it.
+>
+> srs PR **#7** went red twice and green once while I was drafting: `52876558329` at `d9ae5a265ab6` and
+> `52876873331` at `fe2ba76b0073` both failed the post-suite dirty-tree gate (` M SRS.md`) with a clean Node suite
+> (78 tests, 77 pass, 0 fail, 1 skipped); the lane's own commit `3c9cc72867ba` at 01:19:00Z regenerated the derived
+> annex — **one line of `SRS.md`, 12 → 13 Genesis register names** — and `52877610779` is completed/success. That
+> repair landed 25 seconds before my diagnostic comment `8240405751`, so it is coincidence and I record it as
+> coincidence. The lesson for the checklist is the general one: in this estate a gate that refuses a stale derived
+> artifact is the gate working, and fixing the artifact is the only honest response.
+>
+> Manifest refreshed again at 01:31Z on the same rule (live value plus superseded sibling, never an overwrite):
+> verifier `main`, srs `pre_main`, ZARC `tested` (its `main`-tip consolidated row moved from `IN_PROGRESS_AT_MAIN_TIP`
+> to `YES_AT_MAIN_TIP`, with the old row retained as `tested_2026_12_31T0005Z`), seven new run-register rows including
+> both srs reds, and **three new assertions (30 → 33)**. `--check-manifest` returns **33 pass, 0 fail, 0 skip of 33**,
+> exit 0. `--self-test` prints **8** comparator assertions, not the 7 the kickoff record documents: the two external
+> hardening commits at 01:00:40Z and 01:03:23Z added the derived-versus-declared Studio blob case and changed the
+> manifest-checker line to stop reporting a fake-assertion count. That is a real contract change to a tool this
+> campaign's own evidence depends on, and it is why the method document now states the current output instead of the
+> promised one. Two lane PRs also appeared outside this lane (ZARC #1914, Studio #1100); both were censused and left
+> untouched.
+
 ## 2. The strategy assessment's premises, corrected with today's numbers
 
 | strategy assertion (at its reading) | measured now | effect |
@@ -82,6 +139,19 @@ artifact, so the closure is checkable and not a status claim.
    3, both `pull_request`-triggered at the candidate heads and both green. The accurate measured statement is:
    **no `push`-triggered run on `pre-main` exists for srs (0), the verifier (0) or `.github` (0)**, and `.github` has
    no run of any kind on `pre-main`. Compare OAIF 599 (357 push), ZARC 1,096 (137), Studio 684 (360).
+6. **Corrected 2026-12-31T01:05Z — `.github` now has `pre-main` CI, and the sixth candidate head has green evidence.**
+   Two commits arrived on this repository's `pre-main` from outside the lane that wrote rows 4, 5 and the table above.
+   `f9cc293` (01:00:40Z) added `.github/workflows/genesis-coordination.yml` and made the manifest checker fail closed
+   on an empty or malformed assertion inventory; `f9df1c4` (01:03:23Z) rejects a `file_absent` assertion whose revision
+   does not resolve — a vacuity that previously reported PASS — and derives the Studio declared blob from the
+   reconstructed content instead of trusting the declaration. Re-measured at `f9df1c4`: push run `52875481887` and
+   pull-request run `52875487348` both completed/success; `--self-test` reports 8 comparator assertions plus the
+   manifest self-tests including empty and malformed inputs; `--check-manifest` still reports **28 pass, 0 fail,
+   0 skip of 28** (the register carried two further assertions by 01:12Z, the merge carry proofs named in the second
+   amendment below). So "**five of six** candidate heads have green evidence" is now **six of six**, of which two are
+   partial (ZARC's is the pre-merge subset, `.github`'s gates the coordination records only). Still true:
+   **0 push-triggered runs on `pre-main` for srs and the verifier** (2 and 3 pull-request runs respectively), and
+   `Kilo Code Review` sits at `completed/action_required` at every one of the six candidate heads.
 
 ## 4. Gaps that remain open, with the specific missing thing
 
@@ -140,6 +210,8 @@ unmeasured).
    is therefore a raw SHA in every consumer, including the carried copy in item 2.
 9. **`pre-main` push-triggered CI is absent in srs, the verifier and `.github`** (§3 item 5 for the exact split), so
    the branch Genesis is assembled on is guarded by PR runs only in two of them and by nothing in `.github`.
+   **Partly superseded 2026-12-31T01:05Z:** `.github` gained `genesis-coordination.yml` at `f9cc293` and has green
+   push + pull-request runs at `f9df1c4` (§3 item 6); srs and the verifier remain push-uncovered.
 10. **Performance coverage is Studio-only and single-host**; no measurement exists for ZARC's runtime, and no GPU
     qualification is claimed anywhere (correctly — one unmasked ANGLE string is not qualification).
 
@@ -167,8 +239,9 @@ unmeasured).
 2. **Owner: the release decision** — publish at the declared version, or declare 1.0.0 as the supported line
    (§4 item 1). Either closes two gates; silence closes none.
 3. **Coordinator: re-derive the affected registers once at the merged tips** — the ecosystem manifest's
-   `checkable_assertions` (measured **PASS — 28 pass, 0 fail, 0 skip of 28** at today's state, so currency holds
-   until the merges move the tips), gate rows 2/3/6/8/10/13, and the drift figures.
+   `checkable_assertions` (**PASS — 33 pass, 0 fail, 0 skip of 33** at the 01:31Z refresh; 30 after the 01:12Z refresh,
+   and 28 before the two merges added their carry proofs), gate rows 2/3/6/8/10/13, and the drift figures. For srs and
+   the verifier this step is now due because their tips moved under the register.
 4. **Agent, after merges: re-vendor + re-pin** ZARC/Studio onto the shipped OAIF release, then re-run
    `compare-reference.mjs` expecting `MATCH` on four of five inputs rather than `DIFFERENT` (§4 item 2).
 5. **Agent, after merges: the installed-surface pass** on the seven named defects in §4 item 7, since the clean-install
@@ -206,7 +279,9 @@ node genesis/compare-reference.mjs --check-manifest genesis/ecosystem-release-ma
 
 Note on `--check-manifest`: its third argument is the **directory holding the six checkouts**, not one repository.
 Pointed at a single repo it resolves nothing and reports `1 pass, 27 fail` — a failed read, not a finding; the
-in-block control is that the same manifest returns `28 pass, 0 fail, 0 skip of 28` from the estate root.
+in-block control is that the same manifest returns the full-pass row for its whole assertion inventory from the estate
+root (`28 pass, 0 fail, 0 skip of 28` at this writing, `30 of 30` after the 01:12Z carry proofs, `33 of 33` after the
+01:31Z refresh — the count is the register's size, so quote it with its revision).
 
 ---
 
