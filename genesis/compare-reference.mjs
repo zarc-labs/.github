@@ -5,6 +5,9 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+
+const gitBlob = text => {const bytes=Buffer.from(text,'utf8');return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');};
 
 const inputs = [
  ['edition6/genesis-zonal.json','src/engineering/integration/oaif/contract/edition6/genesis-zonal.json'],
@@ -32,9 +35,10 @@ export function compareRow({path,oaif,zarc,studio,inventoryBlob}) {
  const studioTextMatches=studio.text===oaif;
  const zarcTextMatches=zarc===null?null:zarc===oaif;
  const inventoryMatchesStudioDeclaration=inventoryBlob===studio.declaredBlob;
- const status=!studioTextMatches||zarcTextMatches===false||!inventoryMatchesStudioDeclaration
+ const studioBlobMatchesContent=gitBlob(studio.text)===studio.declaredBlob;
+ const status=!studioTextMatches||zarcTextMatches===false||!inventoryMatchesStudioDeclaration||!studioBlobMatchesContent
    ?'DIFFERENT':zarc===null?'INVENTORY_ONLY':'MATCH';
- return {path,status,studioTextMatches,zarcTextMatches,inventoryMatchesStudioDeclaration};
+ return {path,status,studioTextMatches,zarcTextMatches,inventoryMatchesStudioDeclaration,studioBlobMatchesContent};
 }
 
 export function compareSources(oaifRoot,zarcRoot,studioRoot) {
@@ -112,6 +116,7 @@ export function evaluateAssertion(a,git){
      :fail('substring '+JSON.stringify(a.expected_substring)+' absent');
   }
   case 'file_absent':{
+   if(git(a.repo,['rev-parse',a.revision+'^{commit}'])!==a.revision) return fail('revision does not resolve; absence cannot be verified');
    const out=git(a.repo,['rev-parse',a.revision+':'+a.path]);
    return out===null?{verdict:'PASS',detail:'path is absent as recorded'}
      :fail('path resolves to '+out+', so the "no version identity" claim is wrong');
@@ -187,6 +192,7 @@ function manifestSelfTest(){
  eq({kind:'file_content_matches',repo:'r',revision:SHA,path:'v2.txt',expected_substring:'absent text'},'FAIL');
  eq({kind:'file_absent',repo:'r',revision:SHA,path:'gone.json'},'PASS');
  eq({kind:'file_absent',repo:'r',revision:SHA,path:'p.json'},'FAIL');
+ eq({kind:'file_absent',repo:'r',revision:'missing',path:'gone.json'},'FAIL');
  eq({kind:'tracked_file_count_at_least',repo:'r',revision:SHA,expected_min:3},'PASS');
  eq({kind:'tracked_file_count_at_least',repo:'r',revision:SHA,expected_min:4},'FAIL');
  eq({kind:'revision_is_ancestor_of_revision',repo:'r',revision:SHA,upstream:OTHER},'PASS');
@@ -202,7 +208,7 @@ function manifestSelfTest(){
 }
 
 function selfTest(){
- const path='edition6/example.json',blob='a'.repeat(40);
+ const path='edition6/example.json',blob=gitBlob('a\nb');
  const fixture=JSON.stringify(path)+': {blob: "'+blob+'", source: ["a\\n","b"].join(\'\')}';
  const studio=extractStudio(fixture,path);
  assert.deepEqual(studio,{declaredBlob:blob,text:'a\nb'});
@@ -213,7 +219,8 @@ function selfTest(){
  assert.equal(compareRow({...row,zarc:null}).status,'INVENTORY_ONLY');
  assert.equal(compareRow({...row,oaif:'changed'}).status,'DIFFERENT');
  assert.equal(compareRow({...row,inventoryBlob:'b'.repeat(40)}).status,'DIFFERENT');
- console.log('Genesis static comparator: 7 assertions passed');
+ assert.equal(compareRow({...row,studio:{...studio,declaredBlob:'c'.repeat(40)},inventoryBlob:'c'.repeat(40)}).status,'DIFFERENT');
+ console.log('Genesis static comparator: 8 assertions passed');
  manifestSelfTest();
 }
 
