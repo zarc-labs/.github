@@ -136,7 +136,17 @@ export function evaluateAssertion(a,git){
 }
 
 export function checkManifest(manifest,git){
- const checks=manifest.checkable_assertions.map((a,i)=>({index:i,kind:a.kind,repo:a.repo||null,...evaluateAssertion(a,git)}));
+ const assertions=manifest?.checkable_assertions;
+ if(!Array.isArray(assertions)||assertions.length===0){
+  return {scope:'Manifest assertions evaluated against local git objects; no runtime, installation or conformance verdict',
+   verdict:'INCOMPLETE',summary:{total:0,pass:0,fail:0,skip:0},checks:[],reason:'No assertions to verify'};
+ }
+ const checks=assertions.map((a,i)=>{
+  if(!a||typeof a!=='object'||Array.isArray(a)||typeof a.kind!=='string'||!a.kind){
+   return {index:i,kind:'INVALID',repo:null,verdict:'FAIL',detail:'Malformed assertion'};
+  }
+  return {index:i,kind:a.kind,repo:a.repo||null,...evaluateAssertion(a,git)};
+ });
  const pass=checks.filter(x=>x.verdict==='PASS').length;
  const fail=checks.filter(x=>x.verdict==='FAIL').length;
  const skip=checks.filter(x=>x.verdict==='SKIP').length;
@@ -162,7 +172,6 @@ function manifestSelfTest(){
   ['merge-base --is-ancestor '+SHA+' '+OTHER]:""
  };
  const git=(repo,args)=>{const k=args.join(' ');return Object.prototype.hasOwnProperty.call(objects,k)?objects[k]:null;};
- const ok=(a)=>({verdict:'PASS'});
  const eq=(a,want)=>assert.equal(evaluateAssertion(a,git).verdict,want,JSON.stringify(a));
  eq({kind:'revision_is_commit',repo:'r',revision:SHA},'PASS');
  eq({kind:'revision_is_commit',repo:'r',revision:'missing'},'FAIL');
@@ -185,8 +194,11 @@ function manifestSelfTest(){
  const report=checkManifest({checkable_assertions:[{kind:'revision_is_commit',repo:'r',revision:SHA},{kind:'invented_kind'}]},git);
  assert.equal(report.verdict,'INCOMPLETE');
  assert.deepEqual(report.summary,{total:2,pass:1,fail:0,skip:1});
- assert.equal(ok({}).verdict,'PASS');
- console.log('Genesis manifest checker: 20 assertions passed');
+ assert.equal(checkManifest({checkable_assertions:[]},git).verdict,'INCOMPLETE');
+ assert.equal(checkManifest({},git).verdict,'INCOMPLETE');
+ assert.equal(checkManifest({checkable_assertions:[null]},git).verdict,'FAIL');
+ assert.equal(checkManifest({checkable_assertions:[{}]},git).verdict,'FAIL');
+ console.log('Genesis manifest checker: self-tests passed (including empty and malformed inputs)');
 }
 
 function selfTest(){
@@ -220,7 +232,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   if(pos.length!==3){ console.error(USAGE); process.exitCode=2; }
   else{
    const manifest=JSON.parse(readFileSync(pos[1],'utf8'));
-   if(!Array.isArray(manifest.checkable_assertions)){
+   if(!Array.isArray(manifest.checkable_assertions)||manifest.checkable_assertions.length===0){
     console.error('Manifest has no checkable_assertions array; nothing was verified.'); process.exitCode=2;
    }else{
     const report=checkManifest(manifest,makeGitRunner(pos[2]));
