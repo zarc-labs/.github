@@ -123,3 +123,34 @@ file records ZARC as untagged.
 
 Provenance: `DELEGATED_AGENT_GENESIS_RELEASE_PREP_2026-12-31`. Review status NOT_RECORDED — an agent
 measurement is not an independent human review and cannot satisfy a human review requirement.
+
+## Dated update, 2026-12-31T04:41Z — the ZARC half of this act executed
+
+The 04:10Z reading above is preserved verbatim and stays the record of what was true then. At 04:41:18Z the
+wait condition resolved and the ZARC component release was published:
+
+- Annotated tag `v6.0.1` (object `5fba3ac02ccb…`, tagger `ZARC Labs Agent`) peels to `cff09ef6ea69…`, the tip
+  whose verdict had already settled. `v1.0.0`/`v6.0.0` untouched.
+- GitHub Release [`v6.0.1`](https://github.com/zarc-labs/ZARC/releases/tag/v6.0.1) (id `504915331`,
+  draft=false, prerelease=false), 8 CI-produced assets from run `52892952883`, `sha256sum -c` exit 0, the
+  distribution unsigned per its own `signature-status.json` (`"signed": false`).
+- ZARC records act (the ordered list's remaining steps): governance files flipped and prose re-dated, PR
+  #1922 → `pre-main 43d911b5`, #1923 → `main cae6e5f5`; tree `ca0e625b…` identical on the tested head,
+  `pre-main`, and `main` at both merges (no third tree); reviews = 0, a bypass recorded as one.
+
+The project rows "ZARC v6.0.1 is not: tagged, published, or carrying a verdict" therefore describe the
+04:10Z snapshot only, not the present state. The ecosystem-level conclusion of this act is unchanged:
+`publication_disposition` remains NOT_AUTHORIZED — two component Releases published under the DELEGATED_AGENT
+token do not authorize a coordinated ecosystem release, and the artifact-level findings (missing conformance
+vectors and schemas, the APPROVED/GRANTED portal assert, the unsatisfiable review gate) stand.
+
+## Dated update, 2026-12-31T05:02Z — the Studio promoted-tip verdict settled
+
+The Studio sentence above said its promoted-tip consolidated run was "monitored and cited to its own
+conclusion". That conclusion arrived: run [`52899460549`](https://github.com/zarc-labs/ZARC-Studio/actions/runs/52899460549)
+completed `success`, 35/35 jobs at exactly `c8c1e1275ae2`, portal publish leg succeeded, and the served page
+digest equals `public-site/index.html` at that tip. Both halves of the wait condition are now settled
+measurements; the ZARC tip-run follow-up (run `52904808625` at `cae6e5f5`, push-triggered) remains
+dispatched-not-cited until it settles.
+
+Provenance: DELEGATED_AGENT_GENESIS_RELEASE_PREP_2026-12-31.
