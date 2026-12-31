@@ -11,7 +11,9 @@
 > measurement differs from what is written below. Nothing below was edited; each superseded value stays where
 > it was recorded. Issue dispositions under directive §20, including four corrections — to a paged job count, to a
 > conflated metric predicate, to counting a skipped job as a pass, and to one claim this act itself published — are in
-> [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md).
+> [issue-dispositions-2026-12-31.md](issue-dispositions-2026-12-31.md). Directive §12's executed cross-repository
+> run, including the one leg that measurement shows does not connect, is in
+> [cross-repo-demonstration-2026-12-31.md](cross-repo-demonstration-2026-12-31.md).
 
 ## Starting inventory
 

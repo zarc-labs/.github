@@ -187,7 +187,7 @@ treat the inter-repository story as described rather than shown (gate 13, INCOMP
 
 ## 12. Hardware and integration roadmap
 
-[genesis/hardware-roadmap.md](genesis/hardware-roadmap.md) covers eight categories — laboratory
+[hardware-roadmap.md](hardware-roadmap.md) covers eight categories — laboratory
 instruments, embedded boards, automotive reference platforms, communication lab interfaces,
 GPU/accelerator platforms, controlled virtual+physical integration, engineering workstations, and HIL —
 each with engineering purpose, current limitation, planned activity, expected deliverable, integration
