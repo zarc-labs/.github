@@ -121,6 +121,55 @@ surface. Deletion before that proof is how 61 files became 0 in a merge nobody i
 - **D3 — retirement of the legacy surfaces.** Per the instruction "without cluttering it": port, then
   delete the legacy module, with its tests moved in the same commit. No deprecated aliases.
 
+## Estate-wide sweep, measured 2026-12-31T02:45Z — one act, not one artifact
+
+Because the loss mechanism was proven rather than guessed, the same predicate was run over the whole
+Studio history: *a path present in a merge's parent tree, absent from the merge result, and absent from
+every live tip.* Script: `genesis/merge-loss-scan.sh` (kept with this record, because the script outlives
+the refs it checks).
+
+| measurement | value |
+|---|---|
+| merges reachable from `main` + `pre-main` | 1,156 |
+| merge/parent pairs with a silent drop | 191 |
+| distinct merges involved | 55 |
+| unique dropped paths | 349 |
+| …with **no** deletion commit for that path anywhere in `--all` | **108** |
+| …whose deletion IS recorded by a commit | 241 |
+
+The 108 unrecorded ones group as: `v0-workbench/` **61**, `.github/workflows/` **27**, `studio/` **7**,
+`lab/` **6**, `runtime/` **3**, `tests/` **2**, `tools/` **1**, `docs/` **1**. Of those 27 workflows, 25
+are literally named `temporary-*-verification.yml` — one-off campaign scaffolding whose disappearance is
+the desired end state, not a loss.
+
+**Renamed-successor test, because "absent under that name" is not "absent".** Counting live tracked paths
+matching each dropped name's stem: `host-router` 1, `runtime-bridge` 6, `assistant-policy` 3, `cockpit` 7,
+`dbc-profile` 2, `diagnostic-lifecycle` 1, `native_core` 1 — those concepts live on under other paths, so
+their drops are reconciliations. Four stems return **zero** live matches and are therefore genuinely
+absent from the working tree today: `stream-pipeline`, `native_scenario`, and, inside the octopus,
+`genesis-demo` (`docs/GENESIS-DEMO.md`) and `supplier-demo` (`studio/supplier-demo{,-model}.mjs`,
+`studio/supplier-demo.css`, `tests/supplier-demo.test.mjs`).
+
+The other two merges the sweep named are early-history reconciliations, not releases:
+`c080f5a856d5` (2026-12-11, whole-tree 128 files, subject *"retain configurable core scenario and actual
+QEMU gate"*, dropped `runtime/native_scenario.c` from parent 2) and `0a7ba8c6b1f4` (2026-12-17, 1,421
+files, dropped `tests/de-stream-pipeline.test.mjs` from parent 1). Both have successor surfaces live today.
+
+### The recovery ref is complete, and that was measured
+
+Every path the octopus dropped from **parent 2** (8) and **parent 3** (3) also exists at `245ee709` —
+tested per path with `git ls-tree -r --name-only 245ee709 -- <path>`, all returning 1. So
+`archive/v0-workbench-245ee709` preserves all **70** unique paths that merge discarded, not just the 61
+application files: the v0 workbench, `docs/GENESIS-DEMO.md`, the `studio/cockpit*` prototype and the
+`studio/supplier-demo*` surface. One ref, no second recovery branch needed.
+
+### The detection signature, which is the reusable part
+
+The merge's result tree has **3,132** entries and parent 1's tree has **3,132** — the octopus did not
+combine four histories, it **adopted parent 1 wholesale**. That is what to look for: `git rev-list --merges`
+× per-parent `git ls-tree -r --name-only` counts, and any merge whose result tree equals a single parent's
+tree while other parents are larger. The subject line is not evidence; the tree is.
+
 ## Reproduction
 
 ```bash
@@ -130,9 +179,15 @@ git cat-file -p 11839987 | grep -c '^parent'                              # 4
 for c in 11839987^1 11839987^2 11839987^3 11839987^4 11839987; do
   printf "%s %s\n" "$c" "$(git ls-tree -r --name-only $c -- v0-workbench | wc -l)"; done   # 0 0 0 61 0
 git ls-tree -r --name-only archive/v0-workbench-245ee709 -- v0-workbench | wc -l           # 61
+git ls-tree -r --name-only 245ee709 -- docs/GENESIS-DEMO.md | wc -l                        # 1
 git ls-files studio core cli services | wc -l                             # 140
 git show 245ee709:v0-workbench/package.json | grep -A16 dependencies
 ```
+
+The sweep is two scripts, kept beside this record: `merge-loss-scan.sh <repo> <findings>` applies the
+parent-present / result-absent / live-absent predicate over `git rev-list --merges`, and
+`merge-loss-adjudicate.sh <repo> <findings> <out>` splits the dropped paths into `SILENT` (no deletion
+commit exists for that path anywhere in `--all`) versus a recorded deletion.
 
 Provenance: DELEGATED_AGENT_GENESIS_COORDINATOR_2026-12-31. Internal engineering review by an AI
 agent; no reviewer, approval or independent qualification is recorded or implied. No tip, tag or
