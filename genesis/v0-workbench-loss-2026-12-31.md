@@ -252,3 +252,74 @@ come back behind a build gate. `docs/GENESIS-DEMO.md`, the `studio/cockpit*` pro
 `studio/supplier-demo*` surface are preserved at `archive/v0-workbench-245ee709` and stay there — they are
 legacy demonstration surfaces under D3 (port, then delete), not part of the v0 concept. Nothing in the
 restored app cites `GENESIS-DEMO`: `grep -rl GENESIS-DEMO v0-workbench` returns nothing.
+
+## Dated extension, 2026-12-31T03:35Z — the same sweep in ZARC and OAIF, and why neither produced a v0
+
+The predicate that found the Studio loss was applied to two more repositories, with the same rule: a path
+present in at least one parent of a merge, absent from that merge's own tree, and carrying **no** deletion
+commit anywhere under `--all --full-history` is `SILENT`; a path with a deletion commit is `recorded`.
+
+| repo | merges that dropped >=1 path | unique dropped paths | recorded deletion | **SILENT** |
+|---|---|---|---|---|
+| ZARC | 112 | 1,730 | 1,693 | **37** |
+| OAIF | 28 | 1,210 | 1,208 | **2** |
+
+Measured 03:11:53Z and 03:22:55Z; scripts `genesis/merge-loss-scan.sh`, `genesis/merge-loss-adjudicate.sh`.
+
+**None of the 39 silent rows is at risk, and none is unrecovered engineering.** Three readings per path:
+
+1. *Absent from the working trees* — all 37 ZARC paths are in neither `origin/main` nor `origin/pre-main`
+   (both 3,393 tracked paths, identical counts). Both OAIF paths are absent too.
+2. *The bytes are still in history* — each has a carrier commit whose tree contains it, so
+   `git show <carrier>:<path>` returns it. 37 live carriers, **372,656 bytes**.
+3. *The carriers sit on the published trunk* — `git merge-base --is-ancestor <carrier> origin/main` is true
+   for **37 of 37**. This is the whole difference from `v0-workbench`, which needed a minted `archive/*` ref
+   because its carrier sat on a branch that no longer exists.
+
+**Two harness faults that first produced the opposite answer, recorded because they are easy to repeat.**
+
+- `git log --all --diff-filter=A -- <path>` returned nothing for **every** path, which I nearly read as
+  "these files never existed on any reachable commit". The control in that same block — the identical form
+  for `tools/licence.mjs` — returned `076b2c52e` ("Initialize ZARC desktop-first development baseline",
+  a path not tracked at today's tip), and dropping `--diff-filter` while adding `--full-history` returned
+  commits for the "missing" paths. Default history simplification discards the merge that swallowed a path,
+  so there is no add-event left to filter. Uniform emptiness across 37 rows is a broken predicate, not a
+  finding.
+- My first carrier search took the newest commit from that list. For a dropped path the newest commit that
+  *touches* it is the losing merge, whose tree does not contain it — so 37 rows read `blob GONE, 0 bytes`.
+  The carrier is the newest commit on the list **whose tree actually has the path**. That single correction
+  turned 37 `GONE` into 37 `live`.
+
+A third near-miss: a basename census reported `NO-SUCCESSOR` for
+`src/runtime/core/cmake/ZarcNativeConfig.cmake.in`, but `src/runtime/core/cmake/zarc-native-config.cmake.in`
+is tracked today — the estate's file-naming law lower-cased it. **Successors arrive as renames, so a name
+match must be case- and separator-insensitive before a path is called lost.**
+
+### Disposition of the 37, by measured class
+
+| class | rows | evidence | act |
+|---|---|---|---|
+| Transient CI scaffolding | 5 | `.github/workflows/{prepare-claim-zl-zr-aud-zr-20261216-06, temporary-apache-header-migration, temporary-consolidated-ci-repair, temporary-register-1329-verification, temporary-scoped-candidate-verification}.yml` — named `temporary-*` by their own authors | none; restoring them re-adds legs the current consolidation law forbids |
+| Superseded by a renamed or relocated successor | 19 | p01-network `journal.h`, `journal_codec.h`, `src/journal.c`, `test_journal.c`, `persistent.conf` -> `src/runtime/core/include/zarc/diagnostic_journal.h` + `applications/p01-network/test_diagnostic_journal.c`, with `persistent.conf` split into `front/rear/variant-25.conf` **in the same directory**; `ZarcNativeConfig.cmake.in` -> `zarc-native-config.cmake.in`; `requirements-gap-analysis.md` -> `docs/verification/requirements-gap-analysis.md`; `requirements/system.json` -> `docs/requirements/{manifest.json, clauses.csv, needs.csv, …}`; `master-task-register.md` -> `master-task-register.csv`; `p01_scenario_executor.py` -> `p01_scenario_runner.py` (same directory); `generate_evidence_package.py` -> `src/engineering/tooling/evidence/{collect_vhl_evidence, execution_evidence}.py`; `simulation/virtual-lab/verification/{protocol_validation, protocol_validation_report, test_protocol_validation_report}.py` -> `test_protocol_validation.py` at that path, retargeted to `engineering.simulation.communication_{can, canfd, flexray, isotp}`; `tools/lab/mdf_export.py` + `tests/mdf_export_test.py` -> `src/engineering/simulation/oaif6_mdf_records.py` + `tests/simulation/test_oaif6_mdf_records.py` | none |
+| Retired tooling, or code that cannot run as written | 4 | `tools/apache_migrate_first_party.py` targets a migration the estate resolved a different way — `docs/governance/license-aggregate-disposition-2026-12-17.md:50` records "**Option (b) is adopted, and option (a) is rejected as premature**", confirming the `REUSE.toml` MIT aggregate as an intentional dual posture, and `docs/governance/license-clearance-queue.md:26` states "Blanket header insertion without per-file provenance review is prohibited"; 116 tracked files still carry `SPDX-License-Identifier: MIT` at today's tip, so the migration was **not** completed — it was declined; `docs/strategy/verify_rewrite_candidate.py` belongs to the retired rewrite review; `simulation/virtual-lab/tests/run_all_tests.py` is a per-directory runner superseded by consolidated CI; `tools/vhl_orchestrator_enhanced.py` imports `models.vehicle_plant.p01_integrated_vehicle` while the tree carries `simulation/virtual-lab/models/vehicle-plant/p01_integrated_vehicle.py` — hyphenated, therefore not an importable package name | none |
+| Historical review prose whose subject no longer exists | 7 | `FIX-REPORT.md`, `simulation/virtual-lab/IMPLEMENTATION_COMPLETE.md`, `docs/strategy/{SEMANTIC-REVIEW, INDUSTRY-NEEDS-FREEZE-REVIEW, REQUIREMENTS-REWRITE-REVIEW}.md`, `docs/strategy/Z12-INDUSTRY-REVIEW-INVENTORY.csv`, `docs/design/engineering-services/periodic-supervision.md` | none — restoring `IMPLEMENTATION_COMPLETE.md` over a restructured tree would manufacture an evidence claim |
+| **Real residue** | **2** | `tools/verify_exact_main_summary.py` (1,829 B) and `tests/test_dependency_exact_main_summary.py` (1,129 B): validate an aggregate verification record against a 40-hex commit, a `terminal` flag, `verdict PASS` and `acceptance: NOT RUN`. No successor by concept — `grep -ic exact_main` over the 3,393 tracked paths -> **0**. Its only dependency survives (`EXPECTED` at `src/engineering/tooling/verification/aggregate_verification.py:48`), so recovery is an import retarget plus a test, not a rewrite | open, own change |
+
+### The two OAIF rows, and the asymmetry left behind in ZARC
+
+`governance/decision-records/2026-12-18-006-branch-protection-anchor-refresh.md` (13,109 B) and
+`governance/relocation/review-census-65820ce.csv` (78,690 B) are held by carriers on `origin/main`. They are
+not individual losses: **`governance/decision-records/` and `governance/relocation/` do not exist as
+concepts at today's tip at all** (`git ls-tree -r --name-only origin/main -- governance` lists flat files and
+`governance/evidence/` only), and nothing in the tree cites either path — `git grep -l 2026-12-18-006` and
+`git grep -l 65820ce` both return nothing. A whole-layout retirement is a different fact from an unobserved
+merge drop, and it is recorded as the former.
+
+The residue is the asymmetry the sweep leaves in ZARC: dropping `tools/vhl_orchestrator_enhanced.py` removed
+the only consumer of the integrated vehicle model, and today `git grep -l p01_integrated_vehicle origin/main`
+returns `REUSE.toml`, a traceability CSV and three audit-snapshot registers — **no `.py` file imports it**.
+Whether an orphaned live module is a defect is the dead-code law's question, not this record's, so it
+travels with the exact-main residue above instead of being asserted here.
+
+Provenance: `DELEGATED_AGENT_GENESIS_COORDINATOR_2026-12-31`. No reviewer, approval or independent
+qualification is recorded or implied.
