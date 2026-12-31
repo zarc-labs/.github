@@ -57,20 +57,24 @@ prefix).
 compares it: the rebuilt digest equals the published one. Reproducibility of the older cut is a measured fact
 inside the release basis, not a claim in prose.
 
-### The committed record
+**The committed record**
 
 `evidence/release-publication-register-2026-12-24.json` in ZARC-Studio at head
 `98bf3118b3ee8c1bcbd6422e720c93519618e6fb` (blob `6d2e14a90eb709e28e0dcf5f57b2163f22049212`) gains
 `publishedReleases[1]`, a flipped `productVersionLine` with the 2026-12-24…12-30 reading preserved beside it,
 `tag_namespace_2026_12_31`, the basis row in `verificationRuns`, and dated `superseded_on_2026-12-31`
-sub-blocks instead of rewritten measurements. That head reaches `pre-main` through PR
-[#1106](https://github.com/zarc-labs/ZARC-Studio/pull/1106); suite evidence for it is dispatched run
-`52897314639` (`workflow_dispatch` at exactly that head) and is cited as **dispatched, not green** — Studio
-runs no `pull_request` pilot CI and a `Push on pre-main` row is CodeQL legs only.
+sub-blocks instead of rewritten measurements. That head reached `pre-main` through PR
+[#1106](https://github.com/zarc-labs/ZARC-Studio/pull/1106) — merged 04:11:03Z on dispatched run
+`52897314639` (`workflow_dispatch` at exactly that head, `completed`/`success`, 34 jobs success plus the one
+designed skip `public-information-site / publish`) — and `pre-main` onto `main` through PR
+[#1108](https://github.com/zarc-labs/ZARC-Studio/pull/1108), merged 04:12:10Z with
+`git merge-tree --write-tree origin/main origin/pre-main` equal to `origin/pre-main^{tree}`
+(`2523621130af39b1435be0b247ed338854b1217b`) on both predictions, so **neither merge produced a third tree**:
+the merge trees are the tree run `52897314639` verified. `main` moved to `c8c1e1275ae2` with that tree, so the
+tag names an ancestor whose tree is the current tip's tree. The push-triggered consolidated run at the
+promoted tip is monitored and is cited to its own conclusion, not before it settles.
 
-Both merges that put the tagged tree on the trunks — PR #1103 onto `pre-main` and PR #1105 onto `main` — were
-performed with `git merge-tree --write-tree` equal to the tested head tree, so neither produced a third
-unverified tree, and both carry `reviews = 0` against controls this repository cannot satisfy
+Both merges carry `reviews = 0` against controls this repository cannot satisfy
 (`check-suite / verify-required-context` plus a code-owner review on `main`). **That is a bypass of a control,
 recorded as one.** It is not a satisfied gate and it grants no approval, review or acceptance.
 

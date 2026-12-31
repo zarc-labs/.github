@@ -402,6 +402,7 @@
         "pre_main": "c457c67a1625640a6fdebadcf78be2180ae309ee",
         "main_tip_note": "re-read 2026-12-31T04:10Z with `git ls-remote https://github.com/zarc-labs/ZARC-Studio refs/heads/main refs/heads/pre-main`; the tag v6.0.1 names exactly this main tip",
         "superseded_2026_12_31T0410Z": {"main": "ef22b1828f23b86ae728afbf62de27abb157f365", "main_tree": "d60edf988473261cc6e6d5829bc19f46adfde72b", "pre_main": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659", "candidate": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659", "note": "the 01:55Z values, preserved verbatim"},
+        "main_2026_12_31T0412Z": "c8c1e1275ae26f6059720074495090200a4483e9 — `main` after PR #1108 merged the records onto it at 04:12:10Z, tree 2523621130af39b1435be0b247ed338854b1217b identical to the pre-merge tip tree, so the v6.0.1 tag names an ancestor of this tip and the certified tree is unchanged",
         "candidate": "c5dd1ac3c3f738c152055a7e43ab39dfe7e70659",
         "candidate_status": "promoted to main by PR #1099 at 01:43:07Z, tree-identical (main..pre-main = 0); consolidated main verification 52880748411 was still in_progress at 01:53Z, so the carried verdict is the drift gate plus surface regeneration, not the consolidated suite",
         "superseded_2026_12_31T0155Z": {"main": "648f671a005265bd51a17b5a1397ea41e54b4360", "note": "the main recorded at 01:45Z, whose green consolidated run 52846794524 is now one promotion behind the tip"},
