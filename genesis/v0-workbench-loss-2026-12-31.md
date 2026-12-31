@@ -192,3 +192,63 @@ commit exists for that path anywhere in `--all`) versus a recorded deletion.
 Provenance: DELEGATED_AGENT_GENESIS_COORDINATOR_2026-12-31. Internal engineering review by an AI
 agent; no reviewer, approval or independent qualification is recorded or implied. No tip, tag or
 release was moved by this file.
+
+## Dated correction, 2026-12-31T03:25Z — blocker 1 was measured too broadly, and D1 is answered
+
+The section "Why it is not simply re-merged onto `main`" above is kept as written, because its second
+half is still true and its first half was accurate about the **root** manifests. What it did not say is
+that the gate never looks at a nested application, and that omission changed the decision. Measured at
+`origin/pre-main f8f91e7b` with the tool's own exported predicate:
+
+```
+node -e "import('./tools/dependency-change-gate.mjs').then(m => …)"
+  package.json                     true
+  v0-workbench/package.json        false
+  v0-workbench/pnpm-lock.yaml      false
+  contracts/x.json                 true
+  architecture/boundaries.json     true
+```
+
+`SENSITIVE_EXACT` is an exact-path list (`package.json`, `package-lock.json`,
+`architecture/boundaries.json`) and `SENSITIVE_PREFIXES` covers `contracts/` and `schemas/`. So
+`isSensitivePath` cannot fire on a nested manifest, and the 13-dependency question that made a separate
+repository look necessary is not gated at all. The `DELEGATED_AGENT` half was checked too and **is**
+correct, with the mechanism now pinpointed: `evaluateChange` builds
+`uncovered = sensitive.filter(path => !ownerRecords.some(…))` — only OWNER records authorize, and an
+agent-only record yields `OWNER_APPROVAL_OUTSTANDING`.
+
+The CI-model objection survives, but it is smaller than "needs owner approval". Restoring the lost
+workflow as-is is refused for two concrete, fixable reasons — `tests/ci-main-consolidation.test.mjs`
+requires every file in `.github/workflows/` to be reachable from the pilot (its one advisory exemption is
+already taken), and every checkout step must set `persist-credentials: false`. Admitting a fresh leg costs
+three numbers, all of them machine-checked: `main-verification-pilot.yml:187` (`if len(results) != 28`),
+`tests/ci-main-consolidation.test.mjs:126` (the same literal matched against the caller) and `:379`
+(`assert.equal(admitted.length, 28, …)`).
+
+**D1, therefore, is answered: `v0-workbench` is nested in Studio, not split into its own repository.**
+The reasoning is the directive's own wording — *"all older and legacy features must be ported to this new
+concept"*. A separate repository leaves Studio's 46,009 legacy lines exactly where they are and makes every
+port a cross-repo change, so "only v0-workbench" could never be reached inside Studio. Nested, the port is a
+same-tree refactor under one CI graph, and the legacy surfaces retire behind their own moved tests.
+Implemented as `zarc-labs/ZARC-Studio#1104` (67 files, +10,841/−7, base `pre-main f8f91e7b`, head
+`ea3215b12bed`), which restores the 61 files, adds a compliant `v0-workbench.yml` leg admitted as the 29th,
+and adds no legacy deletion.
+
+**Two costs of that choice are recorded rather than deferred:**
+
+1. **The licence and SBOM inventories do not see the application.** `tools/licence.mjs` parses
+   `package-lock.json` as JSON at the repository root, so after the restore `docs/licences.md` still reads
+   *"1 dependencies"* — measured on that branch, its regeneration moves exactly one line, the workflow
+   count 31 → 32. `v0-workbench/pnpm-lock.yaml` holds **395 snapshot entries** behind 11 runtime + 7
+   development declarations. Neither the licence report nor the npm-shaped SBOM enumerates any of them.
+2. **A network-bound leg now sits inside the verdict.** The pilot's advisory exemption exists precisely
+   because *"an upstream edit or a free-quota refusal could turn consolidated verification red"*; admitting
+   `pnpm install --frozen-lockfile` accepts that exposure on purpose, because an unobservable application is
+   the condition that lost it once.
+
+**One correction to the recovery inventory above, from the same measurement.** The section "The recovery ref
+is complete" is right about the objects, but restoring them is not symmetric across paths: the 61 app files
+come back behind a build gate. `docs/GENESIS-DEMO.md`, the `studio/cockpit*` prototype and the
+`studio/supplier-demo*` surface are preserved at `archive/v0-workbench-245ee709` and stay there — they are
+legacy demonstration surfaces under D3 (port, then delete), not part of the v0 concept. Nothing in the
+restored app cites `GENESIS-DEMO`: `grep -rl GENESIS-DEMO v0-workbench` returns nothing.
