@@ -22,7 +22,9 @@
   ],
   "documents": [
     "SECURITY.md",
-    "CODE_OF_CONDUCT.md"
+    "CODE_OF_CONDUCT.md",
+    "README.md",
+    "profile/README.md"
   ],
   "semantics": {
     "anchors": "A line anchor passes when the end line is within the resolved file's line count.",
@@ -669,6 +671,105 @@
       "quotes": [],
       "blocking": true,
       "note": "The workflow that runs the checker, printed in the wave-9 section together with its trigger set."
+    },
+    {
+      "id": "oaif-release-7-0-0-commit",
+      "source": "SECURITY.md",
+      "asserts": "commit-object",
+      "repo": "OAIF",
+      "path": null,
+      "revision": "1afe750752a7501aa4808703b4e66c90703f5c52",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": true,
+      "commit": "1afe750752a7501aa4808703b4e66c90703f5c52",
+      "note": "The published 7.0.0 release commit named in the OAIF row's 2027-01-01 re-read. Pinned object, so it cannot decay the way the two branch tips above it did."
+    },
+    {
+      "id": "oaif-security-at-7-0-0",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "OAIF",
+      "path": "SECURITY.md",
+      "revision": "1afe750752a7501aa4808703b4e66c90703f5c52",
+      "revision_kind": "pinned",
+      "blob": "05090062ea4843f2a95b054f8e58578d4d579ee7",
+      "size": 354,
+      "anchors": [
+        "3"
+      ],
+      "quotes": [
+        {
+          "anchor": "3",
+          "text": "if available"
+        }
+      ],
+      "blocking": true,
+      "note": "The released file, read at the release rather than at a branch: the 354-byte blob whose :3 routes a reporter through private vulnerability reporting 'if available'. Quoted as present, which is the opposite of the retraction the two rows above verify at their own revisions."
+    },
+    {
+      "id": "route-oaif-verification-pvr",
+      "source": "SECURITY.md",
+      "asserts": "platform-route",
+      "repo": "OAIF-verification",
+      "path": null,
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "One of the two repositories the four-repository census missed. Reported every run because enablement is an owner setting; the row states the measured value rather than publishing a route that is not open."
+    },
+    {
+      "id": "route-zarc-master-srs-pvr",
+      "source": "SECURITY.md",
+      "asserts": "platform-route",
+      "repo": "zarc-master-srs",
+      "path": null,
+      "revision": null,
+      "revision_kind": null,
+      "blob": null,
+      "size": null,
+      "anchors": [],
+      "quotes": [],
+      "blocking": false,
+      "note": "The other missed repository. Same reason for being advisory, and same reason the row names no address."
+    },
+    {
+      "id": "oaif-release-scope-at-7-0-0",
+      "source": "SECURITY.md",
+      "asserts": "file-at-revision",
+      "repo": "OAIF",
+      "path": "release.json",
+      "revision": "1afe750752a7501aa4808703b4e66c90703f5c52",
+      "revision_kind": "pinned",
+      "blob": null,
+      "size": null,
+      "anchors": [
+        "173-175",
+        "90-91"
+      ],
+      "quotes": [
+        {
+          "anchor": "173-175",
+          "text": "not-claimed"
+        },
+        {
+          "anchor": "90-91",
+          "text": "NOT RUN; owner waived independent evidence for this contract-only publication"
+        },
+        {
+          "anchor": "90-91",
+          "text": "NOT CLAIMED; NOT RUN"
+        }
+      ],
+      "blocking": true,
+      "note": "The production-qualification refusal read at the published release rather than at the superseded governance file: release.json carries it at v7.0.0, where governance/release-gates.json no longer exists."
     }
   ]
 }

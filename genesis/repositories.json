@@ -1,16 +1,56 @@
 {
+  "schema": "zarc-labs.genesis.repositories/1",
+  "measuredAt": "2027-01-01",
+  "measure": "gh repo list zarc-labs --json name,defaultBranchRef,pushedAt,isArchived, plus gh api per-repository tags and releases",
   "contract": {
     "repository": "zarc-labs/OAIF",
+    "version": "7.0.0",
     "commit": "1afe750752a7501aa4808703b4e66c90703f5c52",
     "tree": "07983564aec0d049e909a1e5623234d87ad20be1",
     "versionSource": "VERSION"
   },
   "repositories": [
-    {"name": "OAIF", "responsibility": "Normative contract"},
-    {"name": "OAIF-verification", "responsibility": "Contract regression and reference checks"},
-    {"name": "ZARC", "responsibility": "Engineering tools and simulation"},
-    {"name": "ZARC-Studio", "responsibility": "Visual engineering and simulation"},
-    {"name": "zarc-master-srs", "responsibility": "Requirements and traceability"},
-    {"name": ".github", "responsibility": "Organization coordination and community policy"}
+    {
+      "name": "OAIF",
+      "responsibility": "Normative contract",
+      "defaultBranch": "main",
+      "archived": false,
+      "publishedRelease": "v7.0.0"
+    },
+    {
+      "name": "OAIF-verification",
+      "responsibility": "Contract regression and reference checks",
+      "defaultBranch": "main",
+      "archived": false,
+      "publishedRelease": null
+    },
+    {
+      "name": "ZARC",
+      "responsibility": "Engineering tools and simulation",
+      "defaultBranch": "main",
+      "archived": false,
+      "publishedRelease": "v6.0.1"
+    },
+    {
+      "name": "ZARC-Studio",
+      "responsibility": "Visual engineering and simulation",
+      "defaultBranch": "main",
+      "archived": false,
+      "publishedRelease": "v6.0.1"
+    },
+    {
+      "name": "zarc-master-srs",
+      "responsibility": "Requirements and traceability",
+      "defaultBranch": "main",
+      "archived": false,
+      "publishedRelease": "v5.0.0"
+    },
+    {
+      "name": ".github",
+      "responsibility": "Organization coordination and community policy",
+      "defaultBranch": "main",
+      "archived": false,
+      "publishedRelease": null
+    }
   ]
 }
