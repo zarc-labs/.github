@@ -9,6 +9,12 @@ contact_links:
   - name: OAIF issues
     url: https://github.com/zarc-labs/OAIF/issues
     about: OAIF specification, conformance, and documentation matters.
+  - name: OAIF-verification issues
+    url: https://github.com/zarc-labs/OAIF-verification/issues
+    about: Companion checker, source lock, and verification workflow matters.
+  - name: zarc-master-srs issues
+    url: https://github.com/zarc-labs/zarc-master-srs/issues
+    about: Requirements and traceability matters.
   - name: Security reporting
     url: https://github.com/zarc-labs/.github/blob/main/SECURITY.md
     about: Do not open public issues for vulnerabilities; see the per-repository reporting routes.

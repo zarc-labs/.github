@@ -9,8 +9,9 @@ name: Security citation integrity
 # GET. Nothing here writes a setting, a permission, a rule or a comment.
 #
 # Triggers, stated exactly:
-#   push            -- only to main, and only when a file the check depends on changed
-#   pull_request    -- only against main, same path filter, so a dead citation is visible before merge
+#   push            -- only to main and to the 7.0.0 release candidate, and only when a file the check
+#                      depends on changed
+#   pull_request    -- against those same two, same path filter, so a dead citation is visible before merge
 #   schedule        -- weekly; the citations themselves are pinned and cannot decay, but the branch
 #                      tips the documents label as live do, and this is the detector for that
 #   workflow_dispatch -- manual re-derivation
@@ -20,6 +21,7 @@ on:
   push:
     branches:
       - main
+      - release/7.0.0-rc
     paths:
       - SECURITY.md
       - CODE_OF_CONDUCT.md
@@ -29,6 +31,7 @@ on:
   pull_request:
     branches:
       - main
+      - release/7.0.0-rc
     paths:
       - SECURITY.md
       - CODE_OF_CONDUCT.md
