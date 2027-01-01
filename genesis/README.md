@@ -18,4 +18,6 @@ runtime and hardware verification have separate requirements and evidence.
   require separate evidence and decisions.
 
 The [repository inventory](repositories.json) defines the coordinated estate and
-the frozen contract identity. No aggregate release or qualification is claimed.
+the frozen contract identity. The coordination check resolves the official release tag, verifies its
+commit and tree, and checks the contract version exactly. An aggregate release or qualification
+is not claimed before the product gates are satisfied.

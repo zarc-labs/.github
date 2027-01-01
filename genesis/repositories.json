@@ -1,16 +1,35 @@
 {
   "contract": {
     "repository": "zarc-labs/OAIF",
+    "version": "7.0.0",
     "commit": "1afe750752a7501aa4808703b4e66c90703f5c52",
     "tree": "07983564aec0d049e909a1e5623234d87ad20be1",
     "versionSource": "VERSION"
   },
   "repositories": [
-    {"name": "OAIF", "responsibility": "Normative contract"},
-    {"name": "OAIF-verification", "responsibility": "Contract regression and reference checks"},
-    {"name": "ZARC", "responsibility": "Engineering tools and simulation"},
-    {"name": "ZARC-Studio", "responsibility": "Visual engineering and simulation"},
-    {"name": "zarc-master-srs", "responsibility": "Requirements and traceability"},
-    {"name": ".github", "responsibility": "Organization coordination and community policy"}
+    {
+      "name": "OAIF",
+      "responsibility": "Normative contract"
+    },
+    {
+      "name": "OAIF-verification",
+      "responsibility": "Contract regression and reference checks"
+    },
+    {
+      "name": "ZARC",
+      "responsibility": "Engineering tools and simulation"
+    },
+    {
+      "name": "ZARC-Studio",
+      "responsibility": "Visual engineering and simulation"
+    },
+    {
+      "name": "zarc-master-srs",
+      "responsibility": "Requirements and traceability"
+    },
+    {
+      "name": ".github",
+      "responsibility": "Organization coordination and community policy"
+    }
   ]
 }

@@ -21,6 +21,7 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
+          import re
           from pathlib import Path
           m=json.loads(Path("genesis/repositories.json").read_bytes())
           names=[row["name"] for row in m["repositories"]]
@@ -29,21 +30,26 @@ jobs:
           assert all(row["responsibility"] for row in m["repositories"])
           c=m["contract"]
           assert c["repository"]=="zarc-labs/OAIF" and c["versionSource"]=="VERSION"
+          assert c["version"]=="7.0.0"
+          assert all(re.fullmatch(r"[0-9a-f]{40}", c[k]) for k in ("commit", "tree"))
+          print("version="+c["version"])
+          print("tag=v"+c["version"])
           print("commit="+c["commit"])
           print("tree="+c["tree"])
           PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: zarc-labs/OAIF
-          ref: ${{ steps.contract.outputs.commit }}
+          ref: refs/tags/${{ steps.contract.outputs.tag }}
           path: specification
           persist-credentials: false
       - name: Verify frozen contract identity
         env:
+          EXPECTED_VERSION: ${{ steps.contract.outputs.version }}
           EXPECTED_COMMIT: ${{ steps.contract.outputs.commit }}
           EXPECTED_TREE: ${{ steps.contract.outputs.tree }}
         run: |
           set -euo pipefail
           test "$(git -C specification rev-parse HEAD)" = "$EXPECTED_COMMIT"
           test "$(git -C specification rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
-          test -s specification/VERSION
+          test "$(cat specification/VERSION)" = "$EXPECTED_VERSION"
