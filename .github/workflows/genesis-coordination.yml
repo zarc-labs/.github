@@ -2,9 +2,9 @@
 name: Genesis coordination checks
 on:
   push:
-    branches: [main, pre-main]
+    branches: [main, pre-main, release/7.0.0-rc]
   pull_request:
-    branches: [main, pre-main]
+    branches: [main, pre-main, release/7.0.0-rc]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,14 +24,26 @@ jobs:
           import re
           from pathlib import Path
           m=json.loads(Path("genesis/repositories.json").read_bytes())
-          names=[row["name"] for row in m["repositories"]]
+          rows=m["repositories"]
+          names=[row["name"] for row in rows]
           assert len(names)==len(set(names))==6
           assert set(names)=={"OAIF","OAIF-verification","ZARC","ZARC-Studio","zarc-master-srs",".github"}
-          assert all(row["responsibility"] for row in m["repositories"])
+          assert all(row["responsibility"] for row in rows)
+          # The inventory is a measurement, so it has to say when it was taken.
+          assert re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", m["measuredAt"]), "stale or missing measuredAt"
+          for row in rows:
+              assert re.fullmatch(r"[A-Za-z0-9._/-]+", row["defaultBranch"]), row["name"]
+              assert isinstance(row["archived"], bool), row["name"]
+              release=row["publishedRelease"]
+              assert release is None or re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", release), row["name"]
           c=m["contract"]
           assert c["repository"]=="zarc-labs/OAIF" and c["versionSource"]=="VERSION"
           assert c["version"]=="7.0.0"
           assert all(re.fullmatch(r"[0-9a-f]{40}", c[k]) for k in ("commit", "tree"))
+          # Only a release matrix whose contract row agrees with the pinned identity describes the estate.
+          contract_row=next(row for row in rows if row["name"]=="OAIF")
+          assert contract_row["publishedRelease"]=="v"+c["version"]
+          assert not contract_row["archived"]
           print("version="+c["version"])
           print("tag=v"+c["version"])
           print("commit="+c["commit"])
